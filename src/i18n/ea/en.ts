@@ -17,7 +17,7 @@ export const eaEn = {
   // The public name of the offer, used by tests to prove that every surface in every language names it the same way.
   offerName: "Launch offer",
   meta: {
-    pricingDescription: "Every plan has the full AICC product. Regular prices: Solo {priceSolo}, Studio {priceStudio}, Agency {priceAgency} per year, priced by store count. No automatic renewal.",
+    pricingDescription: "Every plan has the full AICC product. Regular prices: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} per month, priced by store count. No automatic renewal.",
   },
   // The slim announcement bar under the header, on every page. P34 (owner wording): one short line. The bar names the last day only; its link leads to the explanation, and the plan
   // cards and the explanation state the exact end instant (22:00 UTC on {lastDay}) and that requests are reviewed.
@@ -75,7 +75,7 @@ export const eaEn = {
     regular: "Planned regular price, not charged during the launch offer",
     // Used when the strike-through is off (the default): the regular price as a plain fact, never as a reduction.
     planned: "Planned regular price",
-    regularPer: "a year",
+    regularPer: "a month",
     approved: "Approved stores only",
     noCard: "No credit card required",
     noAuto: "No automatic renewal",
@@ -122,10 +122,10 @@ export const eaEn = {
     who: {
       a: "WooCommerce stores that can connect to AICC (WordPress 6.0, WooCommerce 7.0 and PHP 7.4 or newer).",
       b: "Every approved store ends at the same moment, 22:00 UTC on {lastDay}, whatever day it joined.",
-      c: "One launch offer per account, and we may check that a store does not receive it twice. Store limits follow the plan you ask for: Solo 1 store, Studio up to 3, Agency up to 10. Before the end you can ask us to change the plan (see the questions below).",
+      c: "One launch offer per account, and we may check that a store does not receive it twice. Store limits follow the plan you ask for: Solo 1 store, Growth up to 2, Scale up to 10. Before the end you can ask us to change the plan (see the questions below).",
       d: "We review each request and not every request will be approved. The launch offer can close to new requests at any time, and it is not granted in the final 24 hours before it ends.",
       dExtended: "We review each request and not every request will be approved. The launch offer can close to new requests at any time. It is not granted in the final 24 hours before the original end date, and new requests are closed from that date.",
-      cClosed: "Store limits follow the plan: Solo 1 store, Studio up to 3, Agency up to 10. Before the end you can ask us to change the plan (see the questions below).",
+      cClosed: "Store limits follow the plan: Solo 1 store, Growth up to 2, Scale up to 10. Before the end you can ask us to change the plan (see the questions below).",
       dClosed: "New requests are closed. The launch offer is no longer open to new stores.",
     },
     endTitle: "What happens when it ends",
@@ -154,7 +154,7 @@ export const eaEn = {
   // P37 SELF-SERVICE FREE TRIAL (NEXT_PUBLIC_AICC_SELFSERVICE=on; src/lib/selfService.ts). The sign-up itself is on the Control Plane (/start/), which always shows the truthful state (open, waitlist, closed, paused).
   // These strings are rendered ONLY by a self-service build. Rules (scripts/lib/early-access-truth.mjs, SS_EXTRA_RULES; they replace the launch-offer rules for this block): the words "free trial" are allowed here and
   // nowhere else; no card wording (the only payment sentence is "no payment method is required for the trial"); no renewal, subscription, discount, urgency, count or day-length wording; UTC only, no geography;
-  // the only store counts are the ones the Backend enforces: trial 1 store, paid Solo 1, Studio up to 3, Agency up to 10. he/es/ru are machine drafts (not reviewed by native speakers).
+  // the only store counts are the ones the Backend enforces: trial 1 store, paid Solo 1, Growth up to 2, Scale up to 10. he/es/ru are machine drafts (not reviewed by native speakers).
   ss: {
     bar: {
       label: "Free trial announcement",
@@ -182,15 +182,15 @@ export const eaEn = {
       leadClosed: "Free trial registration has closed. Every plan has every feature; you choose how many stores to connect.",
       fit: {
         solo: "For independent stores ready to make smarter recommendations",
-        studio: "For growing merchants managing multiple storefronts",
-        agency: "For teams managing a portfolio of client stores",
+        growth: "For growing merchants managing multiple storefronts",
+        scale: "For teams managing a portfolio of client stores",
       },
       badge: "Recommended",
       priceLabel: "Planned regular price",
-      per: "per year",
-      perShort: "/ year",
+      per: "per month",
+      perShort: "/ month",
       afterOffer: "Planned to start after the launch offer",
-      strikeLabel: "Planned regular annual price after the launch offer, not a current or past price.",
+      strikeLabel: "Planned regular monthly price after the launch offer, not a current or past price.",
       strikeNote: "Nothing has been charged at this price yet. Trial access ends {until} at\u00a022:00\u00a0UTC. No payment method needed; nothing is charged automatically.",
       strikeSr: "Planned price after the launch offer, not currently charged:",
       free: "FREE",
@@ -235,7 +235,7 @@ export const eaEn = {
     },
     link: "How the free trial works",
     meta: {
-      pricingDescription: "Every plan has the full AICC product. Free trial for 1 store, with no payment method required for the trial. Paid plans: Solo {priceSolo}, Studio {priceStudio}, Agency {priceAgency} per year, for 1, up to 3 and up to 10 stores. Paid purchases are not open yet.",
+      pricingDescription: "Every plan has the full AICC product. Free trial for 1 store, with no payment method required for the trial. Paid plans: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} per month, for 1, up to 2 and up to 10 stores. Paid purchases are not open yet.",
     },
     terms: {
       label: "Free trial terms",
@@ -248,7 +248,7 @@ export const eaEn = {
     lead: "Nine steps from choosing a plan to recommendations on your own WooCommerce store. No payment method is needed and nothing is charged along the way.",
     phase: { account: "Your account", store: "Your store", recs: "Recommendations" },
     steps: {
-      s1: { t: "Choose a plan", b: "Pick Solo, Studio or Agency. It is only your preference for later: the free trial is the same for every plan and covers 1 store." },
+      s1: { t: "Choose a plan", b: "Pick Solo, Growth or Scale. It is only your preference for later: the free trial is the same for every plan and covers 1 store." },
       s2: { t: "Create your account", b: "Enter your e-mail address and accept the Terms. We send a confirmation link that works once and expires after 24 hours. Open it and choose a password." },
       s3: { t: "Your free trial starts", b: "Your account and your free trial for 1 store are created automatically. No payment method is asked for, nothing is charged, and nothing turns into a paid plan on its own." },
       s4: { t: "Download the plugin", b: "Sign in and open Plans & Stores. The AICC plugin is available to download from your account." },

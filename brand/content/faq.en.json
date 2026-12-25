@@ -14,19 +14,23 @@
     { "id": "merchant", "title": "Merchant controls and measurement" },
     { "id": "setup", "title": "Setup and compatibility" },
     { "id": "plans", "title": "Plans and stores" },
-    { "id": "billing", "title": "Billing, renewal and refunds" },
+    { "id": "billing", "title": "Billing, canceling and refunds" },
     { "id": "safety", "title": "Reliability" },
     { "id": "data", "title": "Data and privacy" }
   ],
-  "mostAskedBeforeBuying": ["q01", "q60", "q41", "q58", "q59", "q62", "q44", "q45", "q05", "q56"],
+  "mostAskedBeforeBuying": ["q01", "q60", "q41", "q65", "q67", "q58", "q59", "q44", "q45", "q56"],
   "selection": {
-    "home": ["q01", "q41", "q58", "q59", "q62", "q42", "q05"],
+    "home": ["q01", "q41", "q65", "q67", "q58", "q59", "q05"],
     "product": ["q42", "q02", "q44", "q45", "q47", "q49", "q31", "q06", "q39", "q33"],
-    "pricing": ["q09", "q55", "q13", "q12", "q18", "q19", "q63", "q26", "q54", "q22"],
+    "pricing": ["q09", "q65", "q67", "q66", "q55", "q12", "q68", "q70", "q26", "q69"],
     "questions": "all"
   },
   "retired": {
-    "q07": { "mergedInto": "q51", "reason": "Setup timing is answered once, in q51." }
+    "q07": { "mergedInto": "q51", "reason": "Setup timing is answered once, in q51." },
+    "q20": { "mergedInto": "q66", "reason": "Billing moved from a fixed 365-day plan to a monthly subscription; this answer is now part of q66." },
+    "q27": { "mergedInto": "q26", "reason": "Billing moved from a fixed 365-day plan to a monthly subscription; this answer is now part of q26." },
+    "q28": { "mergedInto": "q26", "reason": "Billing moved from a fixed 365-day plan to a monthly subscription; this answer is now part of q26." },
+    "q54": { "mergedInto": "q26", "reason": "Billing moved from a fixed 365-day plan to a monthly subscription; this answer is now part of q26." }
   },
   "items": {
     "q01": {
@@ -131,13 +135,14 @@
     },
     "q62": {
       "layer": "sales", "topic": "setup",
-      "q": "What happens after I buy?",
-      "a": "First you create your AICC account and choose a plan; the 14-day money-back guarantee starts when payment is received and your plan is issued, and renewal is manual. Then you install and activate the AICC plugin on your WooCommerce site and connect it from the AICC screen. Normally there is no license key to paste and no code to write.\n\nAICC then prepares your catalog in the background. Once your store is ready, recommendations start with relevant in-stock products from your catalog and move to real bought-together pairs as orders are counted. Importing your past orders (up to 24 months) is optional and only happens if you choose it. Your dashboard, rules and Reco are then available in WordPress. [Plans and pricing](route:pricing)."
+      "q": "What happens after I sign up?",
+      "a": "First you create your AICC account and start the 30-day free trial; no payment details are needed. Then you install and activate the AICC plugin on your WooCommerce site and connect it from the AICC screen. Normally there is no license key to paste and no code to write.\n\nAICC then prepares your catalog in the background. Once your store is ready, recommendations start with relevant in-stock products from your catalog and move to real bought-together pairs as orders are counted. Importing your past orders (up to 24 months) is optional and only happens if you choose it. Your dashboard, rules and Reco are then available in WordPress. [Plans and pricing](route:pricing)."
     },
     "q63": {
-      "layer": "account", "topic": "billing", "legalReview": true,
-      "q": "What happens on refund, revocation, suspension or expiry?",
-      "a": "In each case AICC is designed to stop on the affected storefront, and the store stops sending business data. Your WooCommerce store keeps selling: its products, orders, customers and checkout are unaffected, and WooCommerce's own related products return.\n\nIf your plan expired, renew the same plan and your stores return without reconnecting. After a full refund the plan is revoked permanently and is not revived; buy a new plan and connect the store again. If a plan was revoked or suspended and you think that is a mistake, contact support. A disconnected store stops sending data and its slot becomes free.\n\nYour store history is not deleted automatically today; it is kept until it is deleted on request. [Data and trust](route:data-and-trust) has the details."
+      "layer": "account", "topic": "billing",
+      "legalReview": true,
+      "q": "What happens on refund, canceling, suspension or expiry?",
+      "a": "In each case AICC is designed to stop on the affected storefront, and the store stops sending business data. Your WooCommerce store keeps selling: its products, orders, customers and checkout are unaffected, and WooCommerce's own related products return.\n\nIf you cancel, your plan stays active until the end of the month you paid for. If your trial ended or a subscription ended, subscribe again and your stores return without reconnecting. After a refund, access for that subscription ends. If a plan was suspended and you think that is a mistake, contact support. A disconnected store stops sending data and its slot becomes free.\n\nYour store history is not deleted automatically today; it is kept until it is deleted on request. [Data and trust](route:data-and-trust) has the details."
     },
     "q64": {
       "layer": "sales", "topic": "why",
@@ -181,8 +186,8 @@
     },
     "q09": {
       "layer": "account", "topic": "plans",
-      "q": "What's the difference between Solo, Studio and Agency?",
-      "a": "Only how many stores you can connect: 1, 3 or 10. Everything else is identical."
+      "q": "What's the difference between Solo, Growth and Scale?",
+      "a": "Only how many stores you can connect: Solo 1, Growth 2 and Scale 10. Every plan has every feature. Solo is $9.99, Growth is $19.99 and Scale is $49.99 per month, billed in US dollars."
     },
     "q10": {
       "layer": "account", "topic": "plans",
@@ -191,7 +196,7 @@
     },
     "q55": {
       "layer": "account", "topic": "plans",
-      "q": "What counts as a store?",
+      "q": "What counts as a connected store?",
       "a": "Each website address you connect uses one store slot. Staging and production are separate stores, and so are the www and non-www versions of an address, and http and https. Disconnecting a store frees its slot immediately."
     },
     "q11": {
@@ -202,7 +207,7 @@
     "q12": {
       "layer": "account", "topic": "plans",
       "q": "What happens when all my store slots are used?",
-      "a": "Disconnect a store you no longer need, or buy a larger plan. A larger plan is a separate purchase with its own 365-day term and store slots; it does not credit or replace your current plan. More than 10 stores? Contact support."
+      "a": "Disconnect a store you no longer need, or move to a larger plan. A plan change shows its effective date and what you will be charged before you confirm it. More than 10 stores? Contact support."
     },
     "q13": {
       "layer": "account", "topic": "plans",
@@ -215,14 +220,15 @@
       "a": "Yes, as long as your plan is active and has a free slot. You don't buy again, and normally you don't need a key."
     },
     "q15": {
-      "layer": "account", "topic": "plans", "legalReview": true,
+      "layer": "account", "topic": "plans",
+      "legalReview": true,
       "q": "What happens to the disconnected store?",
       "a": "AICC stops there: no widget on the storefront, and the plugin sends no orders, catalog or shopper data. It can still register the store with AICC when an administrator opens its settings page ([what it sends](route:data-and-trust)). WooCommerce works as normal. The store's AICC history is not deleted automatically: it is kept until it is deleted on request, and reconnecting can pick up where it left off. [Exact retention](route:data-and-trust)."
     },
     "q22": {
       "layer": "account", "topic": "plans",
       "q": "If I leave and come back later, do I start from zero?",
-      "a": "Not necessarily. If your plan expired, renew it and your stores return without reconnecting. If it was refunded, buy a new plan and connect the same store: AICC can recognize it if the store still has its AICC connection, and your earlier history may be available again. A refunded plan is never revived.\n\nWhen you return, AICC catches up on products from the gap using your real WooCommerce store, and never invents activity for the time it wasn't running. Orders from the gap are imported only if you chose to import your order history; if you didn't, AICC won't import them without asking, and you can opt in later."
+      "a": "Not necessarily. If your trial or subscription ended and you come back, your stores can return without reconnecting: AICC can recognize a store that still has its AICC connection, and your earlier history may be available again.\n\nWhen you return, AICC catches up on products from the gap using your real WooCommerce store, and never invents activity for the time it wasn't running. Orders from the gap are imported only if you chose to import your order history; if you didn't, AICC won't import them without asking, and you can opt in later."
     },
     "q24": {
       "layer": "account", "topic": "plans",
@@ -236,58 +242,42 @@
     },
     "q53": {
       "layer": "sales", "topic": "billing",
-      "q": "Can I try AICC without committing to automatic renewal?",
-      "a": "Yes. A plan is a fixed 365 days, renewal is manual, and AICC never charges you automatically. An eligible paid purchase also includes a 14-day money-back guarantee. See the [refund policy](route:refund-policy) for full terms."
+      "q": "Can I try AICC without paying first?",
+      "a": "Yes. Every new account gets a 30-day free trial, and you don't need a credit card or any payment details to start. The trial never turns into a paid subscription on its own: nothing is charged unless you choose a plan and agree to monthly billing."
     },
     "q56": {
-      "layer": "sales", "topic": "billing", "legalReview": true,
+      "layer": "sales", "topic": "billing",
+      "legalReview": true,
       "q": "What if I try AICC and it isn't right for my store?",
-      "a": "An eligible paid purchase of a plan includes a 14-day money-back guarantee. The 14 days start when payment is received and your plan is issued. See the [refund policy](route:refund-policy) for full terms.\n\nAfter a full refund the plan is revoked and AICC is designed to stop on your stores; WooCommerce carries on as before, and there is nothing else to cancel."
+      "a": "Let the trial end. Nothing is charged, because you never gave payment details. If you have subscribed and it isn't right, you can cancel future renewals from your account. Refund details are described in the [Terms](route:terms) and the [refund policy](route:refund-policy)."
     },
     "q17": {
       "layer": "account", "topic": "billing",
-      "q": "What happens if my plan expires?",
-      "a": "After 365 days the plan ends and AICC pauses on your stores; WooCommerce is unaffected. Renew the same plan and your stores return without reconnecting."
+      "q": "What happens when my trial or subscription ends?",
+      "a": "When a free trial ends without a subscription, or a canceled subscription reaches the end of the month you paid for, AICC pauses on your stores and WooCommerce is unaffected. Subscribe again and your stores return without reconnecting."
     },
     "q18": {
       "layer": "account", "topic": "billing",
-      "q": "Does my plan renew automatically?",
-      "a": "No. You stay in control: a plan is a fixed 365 days, and AICC never renews it for you. You renew by hand from Plans & Stores when you choose to."
+      "q": "Does my subscription renew automatically?",
+      "a": "A paid subscription renews every month until you cancel, and only after you chose a plan and agreed to monthly billing. A free trial never renews and never turns into a paid plan by itself."
     },
     "q19": {
       "layer": "account", "topic": "billing",
-      "q": "Will AICC store permission to charge me again?",
-      "a": "No. AICC does not charge you unless you place a new order, and AICC stores no card number. Each renewal is a purchase you start yourself."
-    },
-    "q20": {
-      "layer": "account", "topic": "billing",
-      "q": "How do I renew?",
-      "a": "From Plans & Stores in your account. Renewing early keeps your unused time: a renewal adds 365 days to the later of today and your current end date."
+      "legalReview": true,
+      "q": "Who handles my payment details?",
+      "a": "Payments are handled by an external payment provider, and AICC does not store your card number. You enter payment details only when you choose a plan, never to start the free trial."
     },
     "q26": {
-      "layer": "account", "topic": "billing", "legalReview": true,
-      "q": "What is the 14-day refund policy?",
-      "a": "An eligible paid purchase of a plan includes a 14-day money-back guarantee. The 14 days start when payment is received and your plan is issued. A refund goes to the original payment method where the payment provider allows it. See the [refund policy](route:refund-policy) for full terms."
-    },
-    "q27": {
       "layer": "account", "topic": "billing",
-      "q": "When do the 14 days start?",
-      "a": "When payment is received and your plan is issued."
-    },
-    "q28": {
-      "layer": "account", "topic": "billing",
-      "q": "Does the 14-day guarantee apply to renewals?",
-      "a": "The guarantee does not automatically apply to later manual renewals; a refund request about a renewal is handled manually by support."
-    },
-    "q54": {
-      "layer": "account", "topic": "billing", "legalReview": true,
-      "q": "What happens after the first 14 days?",
-      "a": "Your plan simply runs for the rest of its 365 days. Nothing renews or charges automatically, so you decide whether to renew as the end approaches. The guarantee does not affect any rights you have by law."
+      "legalReview": true,
+      "q": "What is the refund policy?",
+      "a": "Refund details are described in the [Terms](route:terms) and the [refund policy](route:refund-policy). You can also start with the 30-day free trial, which needs no payment details."
     },
     "q29": {
       "layer": "account", "topic": "billing",
-      "q": "What happens after a full refund?",
-      "a": "The plan is revoked and AICC is designed to stop on your stores. The refund goes to the original payment method where the payment provider allows it. Your WooCommerce store is unaffected."
+      "legalReview": true,
+      "q": "What happens after a refund?",
+      "a": "Access for that subscription ends and AICC is designed to stop on your stores. The refund goes to the original payment method where the payment provider allows it. Your WooCommerce store is unaffected. See the [refund policy](route:refund-policy)."
     },
     "q30": {
       "layer": "account", "topic": "billing",
@@ -315,7 +305,8 @@
       "a": "Yes. AICC doesn't edit WooCommerce's products, prices or templates; by default it only hides WooCommerce's related-products block while its widget shows. Disconnect the store in Plans & Stores first to free its slot, then deactivate AICC and the native recommendations return.\n\nUninstalling removes AICC's settings, credential and license state from your site. It leaves the private visitor and session fields it added to orders, and it does not delete data AICC already holds. [Data and trust](route:data-and-trust) covers what stays with AICC."
     },
     "q33": {
-      "layer": "account", "topic": "data", "legalReview": true,
+      "layer": "account", "topic": "data",
+      "legalReview": true,
       "q": "What data does AICC use?",
       "a": "AICC uses the catalog and order facts it needs to understand product relationships. The plugin does not collect payment details or raw shopper contact details (email, name, phone, address) by design. Text a shopper types into your store's search box (with statistics consent), the address of the page they came from, and product names in orders are passed on as typed; AICC does not look for or ask for personal details in them. Visitor-level measurement is consent-gated: it needs your cookie consent tool to allow statistics.\n\n[See exactly what AICC uses](route:data-and-trust). The legal detail is in the [privacy policy](route:privacy)."
     },
@@ -330,19 +321,62 @@
       "a": "Not by design. Each store has its own credential, and everything AICC stores is scoped to the one store it belongs to. A credential is meant to work only for its own store."
     },
     "q36": {
-      "layer": "account", "topic": "data", "legalReview": true,
+      "layer": "account", "topic": "data",
+      "legalReview": true,
       "q": "How can I request deletion or export of my data?",
       "a": "Write to the support address from your account email; deletion requests are handled by hand. For the store data it covers, we delete or de-link what the request covers: visitor events, widget impressions, clicks and conversions, and the identifiers that link orders to a person (visitor ID, session ID, WordPress user ID and the hashed email). Our answer says what we deleted and what remains. Order records, the store record, account and purchase records, audit records, our note of the deletion request and copies in backups are not removed by default. There is no self-service export; ask us what we can provide. [Data and trust](route:data-and-trust) has the details."
     },
     "q21": {
-      "layer": "account", "topic": "data", "legalReview": true,
+      "layer": "account", "topic": "data",
+      "legalReview": true,
       "q": "What happens to my data if my plan expires?",
       "a": "AICC can preserve your store history when access pauses, so you can continue instead of starting from zero. We do not currently delete store data automatically: it is kept until it is deleted on request. Account and purchase records follow separate rules. [Exact retention](route:data-and-trust)."
     },
     "q23": {
-      "layer": "account", "topic": "data", "legalReview": true,
+      "layer": "account", "topic": "data",
+      "legalReview": true,
       "q": "Is my previous store history retained?",
       "a": "Possibly. We do not currently delete store data automatically: it is kept until it is deleted on request. [Exact retention](route:data-and-trust)."
+    },
+    "q65": {
+      "layer": "sales", "topic": "billing",
+      "legalReview": true,
+      "q": "How does billing work?",
+      "a": "Plans are billed monthly in US dollars, with one subscription per account. You start with the 30-day free trial and no payment details. When you choose to subscribe, you pick a plan and agree to recurring monthly billing; your first verified payment starts your paid month, and the subscription renews each month until you cancel. There is no commission on your sales, no usage-based charge and no annual plan."
+    },
+    "q66": {
+      "layer": "account", "topic": "billing",
+      "legalReview": true,
+      "q": "Can I cancel?",
+      "a": "Yes. You can cancel future renewals from your account. Canceling stops the next charge, and your plan stays active until the end of the month you already paid for."
+    },
+    "q67": {
+      "layer": "sales", "topic": "billing",
+      "q": "What happens after the 30-day trial?",
+      "a": "Nothing is charged. If you haven't chosen a plan, AICC pauses on your stores when the trial ends and WooCommerce keeps selling as usual. You can subscribe whenever you are ready, and your stores can return without reconnecting. A trial never turns into a paid subscription by itself."
+    },
+    "q68": {
+      "layer": "account", "topic": "plans",
+      "legalReview": true,
+      "q": "Can I upgrade or downgrade?",
+      "a": "Yes, between Solo, Growth and Scale. An upgrade shows its effective date and what you will be charged before you confirm it. A downgrade never silently removes a connected store: if your new plan has fewer slots than you have connected stores, you choose which stores to keep before the change takes effect."
+    },
+    "q69": {
+      "layer": "account", "topic": "billing",
+      "legalReview": true,
+      "q": "Are taxes included in the price?",
+      "a": "Taxes may apply depending on your location. If they do, they are shown before you pay."
+    },
+    "q70": {
+      "layer": "sales", "topic": "billing",
+      "q": "Does AICC take a commission on my sales?",
+      "a": "No. Your plan is a flat monthly price. AICC takes no percentage of your revenue, no per-order commission and no usage-based charge, and adds no hidden fees. Taxes may apply depending on your location and are shown before you pay."
+    },
+    "q71": {
+      "layer": "account", "topic": "billing",
+      "legalReview": true,
+      "q": "Can the price change?",
+      "a": "Plan prices are set in US dollars per month. If a price changes, we will tell you before the change takes effect, and it will not apply to a month you have already paid for."
     }
   }
 }

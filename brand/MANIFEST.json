@@ -7,8 +7,8 @@
       "bytes": 22909
     },
     "aicc-brand.css": {
-      "sha256": "0fd7f14ab74ee653651eb36c44f878288be017e29c7609ba3584b71e7e91f16f",
-      "bytes": 112654
+      "sha256": "efeaa57528e17d123ed96847fbefcbeeeaa6dc7c1d96839f7dbc0eb92cebeb3b",
+      "bytes": 112653
     },
     "aicc-tokens.css": {
       "sha256": "bcf951af272e0adb914b154a811047c3d5224ff6d33179b7e9f9fcc792592955",
@@ -83,24 +83,24 @@
       "bytes": 1135
     },
     "content/facts.json": {
-      "sha256": "b9a2baf28ac54970ab8b4095ec9dc7b1d043db1590a6d006f913aaadc958de6d",
-      "bytes": 4399
+      "sha256": "6ad2c3fc5cb1947ad3bdc0b3b2970ad4c8a27ac9d6f4e114fedb64c7af6f2197",
+      "bytes": 5350
     },
     "content/faq.en.json": {
-      "sha256": "48ff3de07be5d7d8138932f757d511d9aca4f641ea647612119f7af529626bbc",
-      "bytes": 31004
+      "sha256": "84ba41f1e0d5d0db2b5d71ab654377ba6467fbb102dc053dc9766ef4ecbbf08f",
+      "bytes": 33275
     },
     "content/faq.es.json": {
-      "sha256": "3951d9ececa8676ba677ba820529196b9aafd198986d272a133d90135f057c00",
-      "bytes": 31068
+      "sha256": "16fd390560f132acf8919f5ff829af5dab1a5c9af82ba4ddf5cf49bbb5cc5b03",
+      "bytes": 24095
     },
     "content/faq.he.json": {
-      "sha256": "726e8dae4bb0feca323685481a5a348bee4aa074d92755c0136cd9077f3fc3aa",
-      "bytes": 37853
+      "sha256": "e3a430e3df7236e552f34672cdde3efdecb7465ee60c087f72fc3cf3331d07e3",
+      "bytes": 29172
     },
     "content/faq.ru.json": {
-      "sha256": "4d1598c5521a1cc31c342f2c08df5d0b63cc35f846603570e567e0aa7acc4eca",
-      "bytes": 50673
+      "sha256": "7191d249603c32b5e460247c287ecf66fa149661a188d44f5a0bfc3f61c07da9",
+      "bytes": 38818
     },
     "content/header-nav.json": {
       "sha256": "a31b9c29336087771731384c61ed17ac5950e3f4922ad9056a7b34c58ca1a0bb",

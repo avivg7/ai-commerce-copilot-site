@@ -15,7 +15,6 @@
       "merchant": "Controles para el comerciante y medición",
       "setup": "Configuración y compatibilidad",
       "plans": "Planes y tiendas",
-      "billing": "Facturación, renovación y reembolsos",
       "safety": "Fiabilidad",
       "data": "Datos y privacidad"
     }
@@ -101,14 +100,6 @@
       "q": "¿Qué significa «Disponible para WooCommerce»?",
       "a": "AICC está creado para tiendas WooCommerce. Funciona como plugin de WordPress con un servicio alojado, lee su catálogo y sus pedidos de WooCommerce y muestra sus recomendaciones en sus páginas de producto y de carrito de WooCommerce. Declara como mínimos WordPress 6.0, WooCommerce 7.0 y PHP 7.4, y es compatible con el almacenamiento de pedidos de alto rendimiento (HPOS) de WooCommerce.\n\nHoy WooCommerce es la plataforma admitida. Vea más abajo la pregunta sobre otras plataformas."
     },
-    "q62": {
-      "q": "¿Qué ocurre después de comprar?",
-      "a": "Primero crea su cuenta de AICC y elige un plan; la garantía de devolución del dinero de 14 días empieza cuando se recibe el pago y se emite su plan, y la renovación es manual. Después instala y activa el plugin de AICC en su sitio WooCommerce y lo conecta desde la pantalla de AICC. Normalmente no hay clave de licencia que pegar ni código que escribir.\n\nA continuación, AICC prepara su catálogo en segundo plano. Cuando su tienda está lista, las recomendaciones empiezan con productos relevantes con stock de su catálogo, y pasan a pares realmente comprados juntos a medida que se cuentan los pedidos. Importar sus pedidos anteriores (hasta 24 meses) es opcional y solo ocurre si usted lo decide. Su panel, sus reglas y Reco quedan entonces disponibles en WordPress. [Planes y precios](route:pricing)."
-    },
-    "q63": {
-      "q": "¿Qué ocurre con un reembolso, una revocación, una suspensión o el vencimiento?",
-      "a": "En cada caso, AICC está diseñado para detenerse en la tienda online afectada, y la tienda deja de enviar datos de negocio. Su tienda WooCommerce sigue vendiendo: sus productos, pedidos, clientes y proceso de pago no se ven afectados, y vuelven los productos relacionados propios de WooCommerce.\n\nSi su plan venció, renueve el mismo plan y sus tiendas vuelven sin reconectar. Tras un reembolso completo, el plan se revoca de forma permanente y no se reactiva; compre un plan nuevo y vuelva a conectar la tienda. Si un plan fue revocado o suspendido y cree que es un error, contacte con soporte. Una tienda desconectada deja de enviar datos y su cupo queda libre.\n\nEl historial de su tienda no se elimina automáticamente hoy; se conserva hasta que se elimine a petición. [Datos y confianza](route:data-and-trust) tiene los detalles."
-    },
     "q64": {
       "q": "¿AICC funciona con plataformas distintas de WooCommerce?",
       "a": "AICC está creado para WooCommerce. Lee sus pedidos y su catálogo de WooCommerce y funciona como plugin para WooCommerce con un servicio alojado. No se admite ni se ha anunciado ninguna otra plataforma, así que le pedimos que no dé por hecho que se admite otra."
@@ -141,25 +132,13 @@
       "q": "¿Tengo que pegar una clave de licencia?",
       "a": "Normalmente, no. Usted inicia sesión en su cuenta de AICC y conecta cada tienda desde su propia pantalla de AICC en WordPress. En su cuenta hay una clave de recuperación de un solo uso para casos avanzados poco habituales."
     },
-    "q09": {
-      "q": "¿Cuál es la diferencia entre Solo, Studio y Agency?",
-      "a": "Únicamente cuántas tiendas puede conectar: 1, 3 o 10. Todo lo demás es idéntico."
-    },
     "q10": {
       "q": "¿Los planes tienen funciones distintas?",
       "a": "No. Todos los planes tienen todas las funciones: el widget, el panel y las observaciones, las reglas, Ask Reco y la importación opcional del historial de pedidos. Solo cambia el número de tiendas."
     },
-    "q55": {
-      "q": "¿Qué cuenta como una tienda?",
-      "a": "Cada dirección de sitio web que conecta usa un cupo de tienda. La tienda de pruebas y la de producción son tiendas distintas, igual que las versiones con www y sin www de una dirección, y http y https. Desconectar una tienda libera su cupo al instante."
-    },
     "q11": {
       "q": "¿Cómo conecto una segunda o tercera tienda?",
       "a": "Abra AICC en la administración de WordPress de la otra tienda, inicie sesión en la misma cuenta de AICC y elija el plan. Usa un cupo libre de su plan."
-    },
-    "q12": {
-      "q": "¿Qué pasa cuando todos mis cupos de tienda están en uso?",
-      "a": "Desconecte una tienda que ya no necesite o compre un plan mayor. Un plan mayor es una compra aparte, con sus propios 365 días de duración y sus propios cupos de tienda; no se descuenta del precio ni sustituye su plan actual. ¿Más de 10 tiendas? Contacte con soporte."
     },
     "q13": {
       "q": "¿Tengo que pagar otra vez para mover una tienda a otro cupo libre?",
@@ -173,10 +152,6 @@
       "q": "¿Qué pasa con la tienda desconectada?",
       "a": "AICC se detiene allí: no hay widget en la tienda online, y el plugin no envía pedidos, catálogo ni datos de compradores. Aun así, puede registrar la tienda en AICC cuando un administrador abre su página de ajustes ([qué envía](route:data-and-trust)). WooCommerce funciona con normalidad. El historial de AICC de la tienda no se elimina automáticamente: se conserva hasta que se elimine a petición, y al reconectar puede retomarse donde se dejó. [Conservación exacta](route:data-and-trust)."
     },
-    "q22": {
-      "q": "Si me voy y vuelvo más tarde, ¿empiezo desde cero?",
-      "a": "No necesariamente. Si su plan venció, renuévelo y sus tiendas vuelven sin reconectar. Si se reembolsó, compre un plan nuevo y conecte la misma tienda: AICC puede reconocerla si la tienda aún conserva su conexión con AICC, y su historial anterior puede volver a estar disponible. Un plan reembolsado nunca se reactiva.\n\nCuando vuelve, AICC se pone al día con los productos del periodo de pausa usando su tienda real de WooCommerce y nunca inventa actividad del tiempo en que no estuvo funcionando. Los pedidos del periodo de pausa solo se importan si eligió importar su historial de pedidos; si no lo hizo, AICC no los importará sin preguntar, y puede aceptar más adelante."
-    },
     "q24": {
       "q": "¿Qué pasa con los productos y pedidos creados mientras AICC estuvo inactivo?",
       "a": "Cuando vuelve, AICC actualiza su copia del catálogo (incluidos los productos que eliminó). Si había elegido importar su historial de pedidos, también importa los pedidos del periodo de pausa; si no, la importación sigue siendo decisión suya."
@@ -184,50 +159,6 @@
     "q25": {
       "q": "¿Inventará AICC historial del tiempo en que estuvo inactivo?",
       "a": "No. Los pedidos anteriores que decida importar se importan como pedidos. No se crean impresiones, clics ni ingresos atribuidos para un tiempo en que AICC no estaba funcionando."
-    },
-    "q53": {
-      "q": "¿Puedo probar AICC sin comprometerme a renovar automáticamente?",
-      "a": "Sí. Un plan dura 365 días fijos, la renovación es manual y AICC nunca le cobra automáticamente. Una compra de pago admisible incluye además una garantía de devolución del dinero de 14 días. Consulte la [política de reembolso](route:refund-policy) para ver las condiciones completas."
-    },
-    "q56": {
-      "q": "¿Y si pruebo AICC y no encaja con mi tienda?",
-      "a": "Una compra de pago admisible de un plan incluye una garantía de devolución del dinero de 14 días. Los 14 días empiezan cuando se recibe el pago y se emite su plan. Consulte la [política de reembolso](route:refund-policy) para ver las condiciones completas.\n\nTras un reembolso completo, el plan se revoca y AICC está diseñado para detenerse en sus tiendas; WooCommerce sigue como antes, y no hay nada más que cancelar."
-    },
-    "q17": {
-      "q": "¿Qué pasa si mi plan vence?",
-      "a": "Pasados 365 días, el plan termina y AICC se pausa en sus tiendas; WooCommerce no se ve afectado. Renueve el mismo plan y sus tiendas vuelven sin reconectar."
-    },
-    "q18": {
-      "q": "¿Mi plan se renueva automáticamente?",
-      "a": "No. Usted mantiene el control: un plan dura 365 días fijos, y AICC nunca lo renueva por usted. Usted renueva a mano desde Planes y tiendas cuando lo decide."
-    },
-    "q19": {
-      "q": "¿Guardará AICC un permiso para volver a cobrarme?",
-      "a": "No. AICC no le cobra a menos que usted haga un pedido nuevo, y AICC no guarda ningún número de tarjeta. Cada renovación es una compra que usted inicia."
-    },
-    "q20": {
-      "q": "¿Cómo renuevo?",
-      "a": "Desde Planes y tiendas en su cuenta. Renovar antes conserva su tiempo sin usar: una renovación suma 365 días a la más tardía de estas dos fechas: hoy o su fecha de fin actual."
-    },
-    "q26": {
-      "q": "¿Qué es la política de reembolso de 14 días?",
-      "a": "Una compra de pago admisible de un plan incluye una garantía de devolución del dinero de 14 días. Los 14 días empiezan cuando se recibe el pago y se emite su plan. Un reembolso se hace al método de pago original cuando el proveedor de pagos lo permite. Consulte la [política de reembolso](route:refund-policy) para ver las condiciones completas."
-    },
-    "q27": {
-      "q": "¿Cuándo empiezan los 14 días?",
-      "a": "Cuando se recibe el pago y se emite su plan."
-    },
-    "q28": {
-      "q": "¿La garantía de 14 días se aplica a las renovaciones?",
-      "a": "La garantía no se aplica automáticamente a las renovaciones manuales posteriores; una solicitud de reembolso relativa a una renovación la gestiona manualmente el soporte."
-    },
-    "q54": {
-      "q": "¿Qué pasa después de los primeros 14 días?",
-      "a": "Su plan sigue su curso durante el resto de sus 365 días. Nada se renueva ni se cobra automáticamente, así que usted decide si renueva al acercarse el final. La garantía no afecta a ningún derecho que tenga por ley."
-    },
-    "q29": {
-      "q": "¿Qué pasa después de un reembolso completo?",
-      "a": "El plan se revoca y AICC está diseñado para detenerse en sus tiendas. El reembolso se hace al método de pago original cuando el proveedor de pagos lo permite. Su tienda WooCommerce no se ve afectada."
     },
     "q30": {
       "q": "¿Un reembolso afecta a mi tienda WooCommerce?",

@@ -11,7 +11,7 @@
  *   {companyDetails} {supportEmail} {governingLaw} {paymentProcessor} {hostingRegion}   ({legalName} and {address} feed {companyDetails})
  *                            -> owner-supplied values; until set they render ONE plain muted line (pending.line / pending.detail)
  * Terminology follows content-source.md section 8 (Control Plane repo, docs/unified-experience/). US English.
- * Never translate: AICC, Reco, WooCommerce, WordPress, Solo, Studio, Agency, prices.
+ * Never translate: AICC, Reco, WooCommerce, WordPress, Solo, Growth, Scale, prices.
  * Every claim here is listed in docs/claims-inventory-content-pass.md with its evidence.
  */
 import { eaEn } from "./ea/en";
@@ -24,7 +24,7 @@ export const en = {
       home: {
         title: "AI Commerce Copilot: recommendations for WooCommerce",
         description:
-          "AI Commerce Copilot turns your store data into relevant product and cart recommendations, with the insight and control to steer them. For WooCommerce.",
+          "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More. Designed for WooCommerce, starting at {priceSolo}/month, no sales commissions.",
       },
       product: {
         title: "How AICC works: recommendations you can explain and control",
@@ -32,9 +32,9 @@ export const en = {
           "See what shoppers see, how AICC decides what to recommend, what you can measure and control, and how it stays out of your checkout's way.",
       },
       pricing: {
-        title: "Pricing: Solo, Studio and Agency plans for AICC",
+        title: "Pricing: Solo, Growth and Scale monthly plans for AICC",
         description:
-          "Every plan has the full AICC product. Solo {priceSolo}, Studio {priceStudio}, Agency {priceAgency} per year, priced by store count. Manual renewal, 14-day money-back guarantee.",
+          "Every plan has the full AICC product. Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} per month by store count. 30-day free trial, no credit card, no commission.",
       },
       dataTrust: {
         title: "Data and trust: what AICC reads and what it does not",
@@ -62,7 +62,7 @@ export const en = {
       questions: {
         title: "Questions about AICC, answered plainly",
         description:
-          "Straight answers about what AICC does, how recommendations work, plans and stores, renewal and refunds, data and what happens when access pauses.",
+          "Straight answers about what AICC does, how recommendations work, plans, billing and canceling, refunds, data and what happens when access pauses.",
       },
       notFound: {
         title: "Page not found",
@@ -154,22 +154,30 @@ export const en = {
     // Pre-commercial truth (round 3): shown instead of any purchase CTA while NEXT_PUBLIC_AICC_COMMERCE_OPEN is not "true".
     soon: {
       label: "Purchases open soon",
-      note: "Plans and prices are final, but purchases and new accounts are not open yet.",
+      note: "Plans and prices are final, but purchases are not open yet.",
       contact: "Questions in the meantime? Write to {contactEmail}.",
-      band: "Plans and prices are final. Purchases and new accounts open soon.",
+      band: "Plans and prices are final. Purchases open soon.",
       faqNote: "Plans and prices are final, but purchases are not open yet. The answers below describe how plans work once they are.",
     },
+    // The free trial (monthly model): shown where a purchase button used to be. The state words are about SIGN-UP of the free trial, never about paying.
+    trial: {
+      start: "Start free trial",
+      noCard: "30 days, no credit card",
+      opens: "Free trial sign-up opens soon",
+      statusOpen: "Start your 30-day free trial now. Paid plans open soon.",
+      statusSoon: "Free trial sign-up and paid plans open soon.",
+      choose: "Start free trial ({plan})",
+    },
     plan: {
-      perYear: "per year",
+      perMonth: "per month",
       oneStore: "1 store",
       upToStores: "Up to {n} stores",
       choose: "Choose {plan}",
-      recommended: "Built for multiple stores",
       sameFeatures: "Every feature, on every plan",
-      countHelper: "Count the stores you want to connect. Solo covers 1, Studio up to 3, Agency up to 10.",
-      term: "Fixed 365-day plan. Renewal is manual.",
-      renewal: "You stay in control: AICC never renews your plan automatically.",
-      guarantee: "14-day money-back guarantee on your initial plan purchase",
+      countHelper: "Count the stores you want to connect. Solo covers 1, Growth 2, Scale up to 10.",
+      billing: "Billed monthly in US dollars. No sales commission.",
+      renews: "Renews each month until you cancel. Canceling stops future renewals.",
+      trial: "30-day free trial, no credit card needed",
       usd: "All prices are in US dollars (USD).",
     },
     toc: "On this page",
@@ -509,12 +517,14 @@ export const en = {
 
   home: {
     hero: {
-      eyebrow: "Available for WooCommerce",
-      // P24 (owner decision, final): outcome headline, one scannable subtitle, two actions. No disclosure line in the Hero: the no-guarantee wording lives in the Terms (section 14) and is not repeated here.
+      eyebrow: "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More",
+      // Monthly model (owner decision, final): the primary message is the price promise; the five supporting facts are the highlights list. No performance or revenue claim anywhere in the Hero.
       // "Try Live Demo" scrolls to the interactive demo on this page (#demo); the recorded video stays on the Product page.
-      titleLead: "Sell More",
-      titleAccent: "From Every Visit",
-      lead: "Automate your merchandising and uncover hidden revenue with an AI copilot you fully control.",
+      titleLead: "Smarter Recommendations.",
+      titleAccent: "One Simple Monthly Price.",
+      lead: "Turn your WooCommerce store data into product recommendations you can see, explain and control.",
+      highlights: ["Starting at {priceSolo}/month", "No sales commissions", "Designed for WooCommerce", "Actionable recommendation insights", "Simple setup and predictable pricing"],
+      highlightsLabel: "Why merchants choose AICC",
       ctaDemo: "Try Live Demo",
       ctaPlans: "See Pricing",
     },
@@ -596,7 +606,7 @@ export const en = {
       steps: {
         connect: {
           title: "Connect",
-          body: "Create your AICC account and choose a plan, install and activate the AICC plugin on your WooCommerce site, then connect your store from the AICC screen. Normally there is no license key to paste and no code to write.",
+          body: "Create your AICC account and start your free trial, install and activate the AICC plugin on your WooCommerce site, then connect your store from the AICC screen. Normally there is no license key to paste and no code to write.",
         },
         learn: {
           title: "Learn",
@@ -624,13 +634,13 @@ export const en = {
     },
     pricing: {
       confidence: {
-        price: "Plans from {priceSolo} a year",
-        guarantee: "14-day money-back guarantee on your initial plan purchase",
-        renewal: "No automatic renewal",
+        price: "From {priceSolo} a month",
+        trial: "30-day free trial, no credit card needed",
+        renewal: "No sales commission",
       },
       title: "One full product. Priced by how many stores.",
       lead:
-        "Every plan includes the storefront recommendations, the dashboard and insights, your rules, Ask Reco and an optional import of past orders. You only choose how many stores to connect. You stay in control: AICC never renews your plan automatically.",
+        "Every plan includes the storefront recommendations, the dashboard and insights, your rules, Ask Reco and an optional import of past orders. You only choose how many stores to connect. Billed monthly; you can cancel future renewals.",
       link: "See what every plan includes",
     },
     questions: {
@@ -639,8 +649,8 @@ export const en = {
     },
     final: {
       title: "Start on your own store.",
-      body: "Create your account, choose a plan and connect your first store.",
-      guarantee: "Your initial plan purchase includes a 14-day money-back guarantee. The 14 days start when payment is received and your plan is issued. See the [Refund Policy](route:refund-policy) for full terms.",
+      body: "Create your account, start the 30-day free trial and connect your first store.",
+      billing: "No credit card is needed to start. Nothing is charged unless you choose a plan and agree to monthly billing, and you can cancel future renewals.",
     },
   },
 
@@ -819,14 +829,14 @@ export const en = {
     },
     stores: {
       title: "More than one store.",
-      lead: "Every plan has every feature. The only difference is how many stores you connect: 1, up to 3 or up to 10.",
+      lead: "Every plan has every feature. The only difference is how many stores you connect: 1, 2 or up to 10.",
       solo: "Solo",
-      studio: "Studio",
-      agency: "Agency",
+      growth: "Growth",
+      scale: "Scale",
       slots: "{n} store slots",
       slotsOne: "1 store slot",
       p1: "Each website address you connect uses one slot, and staging and production count as separate stores. Disconnecting a store frees its slot immediately.",
-      link: "See Solo, Studio and Agency plans",
+      link: "See Solo, Growth and Scale plans",
     },
     compare: {
       title: "Why AICC and not another related-products plugin?",
@@ -872,19 +882,29 @@ export const en = {
       },
     },
     questions: { title: "Common questions about how it works." },
-    safetyCta: { title: "See it on your own store.", body: "Create your account, choose a plan and connect your first store." },
-    cta: { title: "Ready to see it on your store?", body: "Create your account, choose a plan and connect your first store." },
+    safetyCta: { title: "See it on your own store.", body: "Create your account, start the free trial and connect your first store." },
+    cta: { title: "Ready to see it on your store?", body: "Create your account, start the free trial and connect your first store." },
   },
 
   pricing: {
     hero: {
-      title: "One full product. Pick how many stores.",
-      lead: "Solo {priceSolo}, Studio {priceStudio} or Agency {priceAgency} a year. Every plan includes everything AICC does; the only difference is how many stores you can connect.",
+      title: "One simple monthly price. Pick how many stores.",
+      lead: "Solo {priceSolo}, Growth {priceGrowth} or Scale {priceScale} per month. Every plan includes everything AICC does; the only difference is how many stores you can connect. Start with a 30-day free trial, no credit card needed.",
+    },
+    assure: {
+      label: "How pricing works",
+      items: {
+        trial: "30-day free trial",
+        noCard: "No credit card to start",
+        commission: "No sales commission",
+        monthly: "Billed monthly in USD",
+        cancel: "Cancel future renewals",
+      },
     },
     plans: {
       solo: { name: "Solo", fit: "One live store. A staging site counts as a second store." },
-      studio: { name: "Studio", fit: "A shop plus staging, or a few client stores." },
-      agency: { name: "Agency", fit: "A portfolio of client stores." },
+      growth: { name: "Growth", fit: "Two stores, such as a live shop plus staging." },
+      scale: { name: "Scale", fit: "A portfolio of up to 10 stores." },
     },
     included: {
       title: "Every plan includes the full AICC product.",
@@ -903,23 +923,23 @@ export const en = {
       outro: "Plans differ only by store capacity.",
     },
     plansSection: {
-      title: "Three plans, priced by store capacity.",
-      note: "All prices are in US dollars (USD). You confirm your plan in your AICC account.",
+      title: "Three monthly plans, priced by store capacity.",
+      note: "All prices are in US dollars (USD) per month. There is no commission on your sales and no usage-based charge. Taxes may apply depending on your location and are shown before you pay.",
     },
     slots: {
       title: "How store slots work",
-      p1: "Each plan has a number of store slots: 1, 3 or 10. Connecting a store uses a slot; disconnecting it frees the slot at once.",
+      p1: "Each plan has a number of store slots: 1, 2 or 10. Connecting a store uses a slot; disconnecting it frees the slot at once.",
       p2: "Staging and production count as separate stores. So do the www and bare-domain spellings of an address, and http and https.",
       p3: "To move your plan from one store to another: disconnect the old store, connect the new one. There is no transfer fee.",
-      p4: "If all slots are used, disconnect a store you no longer need or buy a larger plan. There is no in-place upgrade: a larger plan is a separate purchase with its own 365-day term and store slots, and it does not credit or replace your current plan.",
+      p4: "If all slots are used, disconnect a store you no longer need or move to a larger plan. An upgrade shows its effective date and what you will be charged before you confirm it. A downgrade never silently removes a connected store: if the new plan has fewer slots, you choose which stores to keep first.",
     },
     which: {
       title: "Which plan?",
       lead: "Count the stores you want to connect.",
       items: {
         solo: "1 store",
-        studio: "Up to 3 stores",
-        agency: "Up to 10 stores",
+        growth: "Up to 2 stores",
+        scale: "Up to 10 stores",
       },
       outro: "Features are identical, so you are only choosing capacity. More than 10 stores? Contact support; no larger plan exists yet. Support address: {supportEmail}",
     },
@@ -929,30 +949,30 @@ export const en = {
       error: "Enter a whole number from 1 to 10.",
       many: "More than 10 stores? Contact support; no larger plan exists yet.",
       resultSolo: "Solo covers 1 store in one plan.",
-      resultStudio: "Studio covers up to 3 stores in one plan.",
-      resultAgency: "Agency covers up to 10 stores in one plan.",
+      resultGrowth: "Growth covers up to 2 stores in one plan.",
+      resultScale: "Scale covers up to 10 stores in one plan.",
       empty: "Your suggestion appears here.",
       suggestion: "Smallest plan that fits",
     },
     terms: {
-      title: "Term, renewal and refunds",
+      title: "Trial, billing and canceling",
       try: {
-        title: "Money-back guarantee",
-        body: "Your initial plan purchase includes a 14-day money-back guarantee. The 14 days start when payment is received and your plan is issued. Import your past orders (optional) on day one to see learned partners sooner. See the [Refund Policy](route:refund-policy) for full terms.",
+        title: "30-day free trial",
+        body: "Start without a credit card. The trial never turns into a paid subscription on its own: you choose a plan and agree to monthly billing before anything is charged. Import your past orders (optional) on day one to see learned partners sooner.",
       },
       renewal: {
-        title: "Renewal",
-        body: "You stay in control: AICC never renews your plan automatically. A plan is a fixed 365 days from purchase. To renew, you buy it from Plans & Stores in your account, and it adds 365 days to the later of today and your current end date, so renewing early keeps your unused time. AICC keeps no payment authorization for future charges.",
+        title: "Monthly billing",
+        body: "Once you subscribe, your plan renews every month until you cancel. You can cancel future renewals from your account, and your plan stays active until the end of the month you paid for.",
       },
       back: {
-        title: "Coming back",
-        body: "AICC can preserve your store history when access pauses, so returning merchants can continue instead of starting from zero. If your plan expired, renew the same plan and your stores return without reconnecting. If it was refunded, the old plan stays revoked: buy a new plan and connect the same store. AICC can recognize it if the store kept its connection.",
+        title: "Changing plans and coming back",
+        body: "An upgrade shows its effective date and what you will be charged before you confirm it. A downgrade never silently removes a connected store. If your trial or subscription ended, your stores can return without reconnecting: AICC can preserve your store history when access pauses.",
         link: "Exact retention, today and as our target",
       },
-      account: "You need an AICC account to buy. Normally there is no license key to paste: you connect each store from its own AICC screen.",
+      account: "Refund details are described in the [Terms](route:terms) and the [Refund Policy](route:refund-policy). You need an AICC account to start. Normally there is no license key to paste: you connect each store from its own AICC screen.",
     },
     questions: {
-      title: "Questions about plans and refunds",
+      title: "Questions about plans and billing",
     },
     cta: {
       title: "Choose your plan",
@@ -964,7 +984,7 @@ export const en = {
     },
     final: {
       title: "Start with one store.",
-      body: "Create your account, choose a plan and connect your first store.",
+      body: "Create your account, start the 30-day free trial and connect your first store.",
     },
   },
 
@@ -1103,8 +1123,8 @@ export const en = {
           a: "A plan lasts 365 days from purchase. Each plan lets you connect a number of stores:",
           b: [
             "Solo: 1 store, {priceSolo} per year.",
-            "Studio: up to 3 stores, {priceStudio} per year.",
-            "Agency: up to 10 stores, {priceAgency} per year.",
+            "Growth: up to 3 stores, {priceGrowth} per year.",
+            "Scale: up to 10 stores, {priceScale} per year.",
           ],
           c: "Every plan has every feature. Staging and production count as separate stores. You can disconnect a store to free its slot and connect another. There is no in-place upgrade: a larger plan is a separate purchase with its own 365-day term and store slots; it does not credit or replace your current plan.",
         },

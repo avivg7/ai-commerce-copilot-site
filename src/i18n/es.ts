@@ -20,17 +20,9 @@ export const es: DeepPartial<Dictionary> = {
     siteName: "AI Commerce Copilot",
     ogImageAlt: "AICC: recomendaciones de producto, información para el comerciante y control del merchandising para WooCommerce. Un boceto sencillo de una página de producto con un paquete recomendado.",
     pages: {
-      home: {
-        title: "AI Commerce Copilot: recomendaciones y merchandising para WooCommerce",
-        description: "AI Commerce Copilot convierte los datos de su tienda en recomendaciones relevantes en sus páginas de producto y de carrito, con la información y el control para orientarlas. Disponible para WooCommerce.",
-      },
       product: {
         title: "Cómo funciona AICC: recomendaciones que puede explicar y controlar",
         description: "Vea lo que ven los compradores, cómo decide AICC qué recomendar, qué puede medir y controlar, y cómo evita interferir con su proceso de pago.",
-      },
-      pricing: {
-        title: "Precios: planes Solo, Studio y Agency de AICC",
-        description: "Todos los planes incluyen el producto AICC completo. Plan Solo {priceSolo}, Studio {priceStudio}, Agency {priceAgency} al año, según el número de tiendas. Renovación manual y garantía de devolución del dinero de 14 días.",
       },
       dataTrust: {
         title: "Datos y confianza: qué lee AICC y qué no",
@@ -51,10 +43,6 @@ export const es: DeepPartial<Dictionary> = {
       accessibility: {
         title: "Declaración de accesibilidad",
         description: "Cómo aspiramos a cumplir el nivel AA de WCAG 2.2 en este sitio web, qué hemos hecho, las limitaciones conocidas y cómo informar de una barrera.",
-      },
-      questions: {
-        title: "Preguntas sobre AICC, con respuestas claras",
-        description: "Respuestas directas sobre qué hace AICC, cómo funcionan las recomendaciones, planes y tiendas, renovación y reembolsos, datos y qué ocurre cuando se pausa el acceso.",
       },
       notFound: {
         title: "Página no encontrada",
@@ -144,22 +132,14 @@ export const es: DeepPartial<Dictionary> = {
     // Pre-commercial truth (round 3): shown instead of any purchase CTA while NEXT_PUBLIC_AICC_COMMERCE_OPEN is not "true".
     soon: {
       label: "Las compras abrirán pronto",
-      note: "Los planes y los precios son definitivos, pero las compras y las cuentas nuevas aún no están abiertas.",
       contact: "¿Preguntas mientras tanto? Escriba a {contactEmail}.",
-      band: "Los planes y los precios son definitivos. Las compras y las cuentas nuevas abrirán pronto.",
       faqNote: "Los planes y los precios son definitivos, pero las compras aún no están abiertas. Las respuestas siguientes describen cómo funcionan los planes cuando se abran.",
     },
     plan: {
-      perYear: "al año",
       oneStore: "1 tienda",
       upToStores: "Hasta {n} tiendas",
       choose: "Elegir {plan}",
-      recommended: "Pensado para varias tiendas",
       sameFeatures: "Todas las funciones, en todos los planes",
-      countHelper: "Cuente las tiendas que quiere conectar. El plan Solo cubre 1, Studio hasta 3 y Agency hasta 10.",
-      term: "Plan fijo de 365 días. La renovación es manual.",
-      renewal: "Usted mantiene el control: sin cobros automáticos. AICC nunca renueva su plan por su cuenta.",
-      guarantee: "Garantía de devolución del dinero de 14 días en la compra inicial de su plan",
       usd: "Todos los precios están en dólares estadounidenses (USD).",
     },
     toc: "En esta página",
@@ -491,14 +471,6 @@ export const es: DeepPartial<Dictionary> = {
 
   home: {
     connectorNote: "Un panel de ejemplo con el estilo de la administración de AICC",
-    hero: {
-      eyebrow: "Disponible para WooCommerce",
-      titleLead: "Venda más",
-      titleAccent: "con cada visita",
-      lead: "Automatice su merchandising y descubra ingresos ocultos con un copiloto de IA que usted controla por completo.",
-      ctaDemo: "Pruebe la demo en vivo",
-      ctaPlans: "Ver precios",
-    },
 
     pillars: {
       label: "Lo que le ofrece AI Commerce Copilot",
@@ -515,24 +487,6 @@ export const es: DeepPartial<Dictionary> = {
       merchant: { title: "Lo que ve y controla usted", body: "Por qué está cada producto, qué hacen los compradores con él y las reglas que cambian lo que aparece." },
     },
 
-    how: {
-      title: "Conectar, aprender, recomendar.",
-      lead: "Usted da el primer paso. AICC hace el resto en segundo plano.",
-      steps: {
-        connect: {
-          title: "Conectar",
-          body: "Cree su cuenta de AICC y elija un plan, instale y active el plugin de AICC en su tienda WooCommerce y conecte su tienda desde la pantalla de AICC. Normalmente no hay clave de licencia que pegar ni código que escribir.",
-        },
-        learn: {
-          title: "Aprender",
-          body: "AICC prepara su catálogo en segundo plano. Cuando su tienda está lista, las recomendaciones empiezan con productos relevantes con stock de su catálogo, y pasan a pares realmente comprados juntos a medida que se cuentan los pedidos. Importe sus pedidos anteriores (opcional) para empezar con pares ya aprendidos.",
-        },
-        recommend: {
-          title: "Recomendar",
-          body: "En las páginas de producto y de carrito, el widget «Comprados juntos con frecuencia» muestra lo que sus clientes compraron juntos. Los pedidos nuevos siguen enseñando a AICC, y sus reglas ajustan el resultado.",
-        },
-      },
-    },
     why: {
       title: "Los productos relacionados se eligen por categoría. AICC parte de la cesta de compra.",
       lead: "Los productos relacionados de WooCommerce son una opción por defecto razonable: emparejan productos por categoría y etiquetas. No pueden decirle qué productos compra la gente junta de verdad.",
@@ -598,24 +552,9 @@ export const es: DeepPartial<Dictionary> = {
       link: "Cómo se tratan sus datos",
       more: "Qué ocurre si AICC no está disponible",
     },
-    pricing: {
-      confidence: {
-        price: "Planes desde {priceSolo} al año",
-        guarantee: "Garantía de devolución del dinero de 14 días en la compra inicial de su plan",
-        renewal: "Renovación manual, sin cobros automáticos",
-      },
-      title: "Un producto completo. El precio depende de cuántas tiendas.",
-      lead: "Todos los planes incluyen las recomendaciones en la tienda online, el panel y las observaciones, sus reglas, Ask Reco y una importación opcional de pedidos anteriores. Usted solo elige cuántas tiendas conectar. Usted mantiene el control: AICC nunca renueva su plan automáticamente.",
-      link: "Vea qué incluye cada plan",
-    },
     questions: {
       title: "Preguntas que los comerciantes hacen antes de comprar.",
       lead: "Primero, respuestas breves. La lista completa cubre planes, datos y qué ocurre cuando vuelve.",
-    },
-    final: {
-      title: "Empiece con su propia tienda.",
-      body: "Cree su cuenta, elija un plan y conecte su primera tienda.",
-      guarantee: "La compra inicial de su plan incluye una garantía de devolución del dinero de 14 días. Los 14 días empiezan cuando se recibe el pago y se emite su plan. Consulte la [política de reembolso](route:refund-policy) para ver las condiciones completas.",
     },
   },
 
@@ -780,17 +719,6 @@ export const es: DeepPartial<Dictionary> = {
       flowTitle: "Si decide importar",
       flow: ["Pedidos anteriores de los últimos 24 meses, si lo decide", "Importados en segundo plano", "Relaciones aprendidas"],
     },
-    stores: {
-      title: "Más de una tienda.",
-      lead: "Todos los planes tienen todas las funciones. La única diferencia es cuántas tiendas conecta: 1, hasta 3 o hasta 10.",
-      solo: "Solo",
-      studio: "Studio",
-      agency: "Agency",
-      slots: "{n} cupos de tienda",
-      slotsOne: "1 cupo de tienda",
-      p1: "Cada dirección de sitio web que conecta usa un cupo, y la tienda de pruebas y la de producción cuentan como tiendas distintas. Desconectar una tienda libera su cupo al instante.",
-      link: "Vea los planes Solo, Studio y Agency",
-    },
     compare: {
       title: "¿Por qué AICC y no otro plugin de productos relacionados?",
       lead: "Los productos relacionados son una buena opción por defecto y siempre están ahí. AICC añade lo que ellos no intentan hacer.",
@@ -835,29 +763,9 @@ export const es: DeepPartial<Dictionary> = {
       },
     },
     questions: { title: "Preguntas habituales sobre cómo funciona." },
-    safetyCta: { title: "Véalo en su propia tienda.", body: "Cree su cuenta, elija un plan y conecte su primera tienda." },
-    cta: { title: "¿Listo para verlo en su tienda?", body: "Cree su cuenta, elija un plan y conecte su primera tienda." },
   },
 
   pricing: {
-    hero: {
-      title: "Un producto completo. Elija cuántas tiendas.",
-      lead: "Plan Solo {priceSolo}, Studio {priceStudio} o Agency {priceAgency} al año. Todos los planes incluyen todo lo que hace AICC; la única diferencia es cuántas tiendas puede conectar.",
-    },
-    plans: {
-      solo: {
-        name: "Solo",
-        fit: "Una tienda en producción. Una tienda de pruebas cuenta como segunda tienda.",
-      },
-      studio: {
-        name: "Studio",
-        fit: "Una tienda más su tienda de pruebas, o unas pocas tiendas de clientes.",
-      },
-      agency: {
-        name: "Agency",
-        fit: "Una cartera de tiendas de clientes.",
-      },
-    },
     included: {
       title: "Todos los planes incluyen el producto AICC completo.",
       lead: "Antes de mirar los precios, esto es lo que compra.",
@@ -874,58 +782,6 @@ export const es: DeepPartial<Dictionary> = {
       },
       outro: "Los planes se diferencian únicamente por la capacidad de tiendas.",
     },
-    plansSection: {
-      title: "Tres planes, con precio según la capacidad de tiendas.",
-      note: "Todos los precios están en dólares estadounidenses (USD). Usted confirma su plan en su cuenta de AICC.",
-    },
-    slots: {
-      title: "Cómo funcionan los cupos de tienda",
-      p1: "Cada plan tiene un número de cupos de tienda: 1, 3 o 10. Conectar una tienda usa un cupo; desconectarla libera el cupo al instante.",
-      p2: "La tienda de pruebas y la de producción cuentan como tiendas distintas. También las variantes con www y sin www de una dirección, y http y https.",
-      p3: "Para pasar su plan de una tienda a otra: desconecte la tienda antigua y conecte la nueva. No hay comisión de traslado.",
-      p4: "Si todos los cupos están en uso, desconecte una tienda que ya no necesite o compre un plan mayor. No se puede ampliar un plan existente: un plan mayor es una compra aparte, con sus propios 365 días de duración y sus propios cupos de tienda, y no se descuenta del precio ni sustituye su plan actual.",
-    },
-    which: {
-      title: "¿Qué plan elegir?",
-      lead: "Cuente las tiendas que quiere conectar.",
-      items: {
-        solo: "1 tienda",
-        studio: "Hasta 3 tiendas",
-        agency: "Hasta 10 tiendas",
-      },
-      outro: "Las funciones son idénticas, así que solo elige capacidad. ¿Más de 10 tiendas? Contacte con soporte; todavía no existe un plan mayor. Dirección de soporte: {supportEmail}",
-    },
-    finder: {
-      label: "¿Cuántas tiendas va a conectar?",
-      hint: "¿En cuántos sitios web se ejecutará AICC? La tienda de pruebas cuenta como una.",
-      error: "Introduzca un número entero del 1 al 10.",
-      many: "¿Más de 10 tiendas? Contacte con soporte; todavía no existe un plan mayor.",
-      resultSolo: "El plan Solo cubre 1 tienda en un solo plan.",
-      resultStudio: "El plan Studio cubre hasta 3 tiendas en un solo plan.",
-      resultAgency: "El plan Agency cubre hasta 10 tiendas en un solo plan.",
-      empty: "Su sugerencia aparecerá aquí.",
-      suggestion: "El plan más pequeño que encaja",
-    },
-    terms: {
-      title: "Duración, renovación y reembolsos",
-      try: {
-        title: "Garantía de devolución del dinero",
-        body: "La compra inicial de su plan incluye una garantía de devolución del dinero de 14 días. Los 14 días empiezan cuando se recibe el pago y se emite su plan. Importe sus pedidos anteriores (opcional) desde el primer día para ver antes los acompañantes aprendidos. Consulte la [política de reembolso](route:refund-policy) para ver las condiciones completas.",
-      },
-      renewal: {
-        title: "Renovación",
-        body: "Usted mantiene el control: AICC nunca renueva su plan automáticamente. Un plan dura 365 días fijos desde la compra. Para renovar, lo compra desde Planes y tiendas en su cuenta y se suman 365 días a la más tardía de estas dos fechas: hoy o su fecha de fin actual, así que renovar antes conserva su tiempo sin usar. No se guarda ninguna autorización de cobro para cargos futuros.",
-      },
-      back: {
-        title: "Si vuelve",
-        body: "AICC puede conservar el historial de su tienda cuando se pausa el acceso, para que los comerciantes que regresan continúen en lugar de empezar desde cero. Si su plan venció, renueve el mismo plan y sus tiendas vuelven sin reconectar. Si se reembolsó, el plan antiguo sigue revocado: compre un plan nuevo y conecte la misma tienda. AICC puede reconocerla si la tienda conservó su conexión.",
-        link: "Conservación exacta, hoy y como objetivo",
-      },
-      account: "Necesita una cuenta de AICC para comprar. Normalmente no hay clave de licencia que pegar: usted conecta cada tienda desde su propia pantalla de AICC.",
-    },
-    questions: {
-      title: "Preguntas sobre planes y reembolsos",
-    },
     cta: {
       title: "Elija su plan",
       body: "Confirmará su plan en su cuenta de AICC.",
@@ -933,10 +789,6 @@ export const es: DeepPartial<Dictionary> = {
     teaser: {
       text: "¿Quiere ver cómo decide el widget? Pruébelo con productos de ejemplo.",
       link: "Abrir la demostración interactiva",
-    },
-    final: {
-      title: "Empiece con una tienda.",
-      body: "Cree su cuenta, elija un plan y conecte su primera tienda.",
     },
   },
 
@@ -1072,8 +924,8 @@ export const es: DeepPartial<Dictionary> = {
           a: "Un plan dura 365 días desde la compra. Cada plan le permite conectar un número de tiendas:",
           b: [
             "Plan Solo: 1 tienda, {priceSolo} al año.",
-            "Plan Studio: hasta 3 tiendas, {priceStudio} al año.",
-            "Plan Agency: hasta 10 tiendas, {priceAgency} al año.",
+            "Plan Growth: hasta 3 tiendas, {priceGrowth} al año.",
+            "Plan Scale: hasta 10 tiendas, {priceScale} al año.",
           ],
           c: "Todos los planes tienen todas las funciones. La tienda de pruebas y la de producción cuentan como tiendas distintas. Puede desconectar una tienda para liberar su cupo y conectar otra. No se puede ampliar un plan existente: un plan mayor es una compra aparte, con sus propios 365 días de duración y sus propios cupos de tienda; no se descuenta del precio ni sustituye su plan actual.",
         },

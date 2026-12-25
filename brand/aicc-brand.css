@@ -1088,7 +1088,7 @@ html.aicc-scroll-lock { overflow: hidden; scrollbar-gutter: stable; }
 .aicc-tier__incl { display: flex; align-items: center; gap: 0.5rem; padding: 0.875rem var(--aicc-tier-px); border-block-start: 1px solid var(--aicc-border); font-size: 0.875rem; line-height: 1.35; color: var(--aicc-text-muted); }
 .aicc-tier__incl-icon { display: inline-flex; flex: none; color: var(--aicc-success); }
 
-/* Studio = Recommended: gradient border (the primary gradient, AA), a blue wash on the plan zone, a deeper shadow, the badge. Solo and Agency stay quiet but complete. */
+/* Growth = Recommended: gradient border (the primary gradient, AA), a blue wash on the plan zone, a deeper shadow, the badge. Solo and Scale stay quiet but complete. */
 .aicc-tier--featured {
   border: 2px solid transparent; margin-inline: -1px;
   background: linear-gradient(var(--aicc-surface), var(--aicc-surface)) padding-box, var(--aicc-gradient-action-aa) border-box;
@@ -1120,7 +1120,7 @@ html.aicc-scroll-lock { overflow: hidden; scrollbar-gutter: stable; }
   .aicc-tier__launch { grid-area: launch; justify-content: center; }
   .aicc-tier__incl { grid-area: incl; }
 }
-/* Desktop: three columns. Studio is raised by 0.625rem above and below its neighbours without moving its content (padding added to the zones, offset by the negative margin). */
+/* Desktop: three columns. Growth is raised by 0.625rem above and below its neighbours without moving its content (padding added to the zones, offset by the negative margin). */
 @media (min-width: 62rem) {
   .aicc-tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--aicc-space-5); row-gap: 0; }
   .aicc-pricing { --aicc-tier-px: min(1.375rem, 5vw); }
@@ -1144,7 +1144,7 @@ html.aicc-scroll-lock { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 /* ── The state-aware control (Site: src/lib/ssStatus.ts; Control Plane: AICC_LM_Signup::public_mode()) ───────────────────────────
-   link states = a real <a class="aicc-btn ..."> (Studio primary, others outline). status states = a NON-interactive region: dashed tinted pill + icon + words, second line says what happens. ── */
+   link states = a real <a class="aicc-btn ..."> (Growth primary, others outline). status states = a NON-interactive region: dashed tinted pill + icon + words, second line says what happens. ── */
 .aicc-pcta { display: grid; gap: 0.625rem; align-content: end; }
 .aicc-pcta__note { font-size: 0.875rem; line-height: 1.4; color: var(--aicc-text-muted); text-align: center; text-wrap: pretty; }
 .aicc-pcta .aicc-btn { min-block-size: 3.625rem; padding-inline: min(2rem, 4vw); border-radius: min(var(--aicc-radius-pill), 1.75rem); } /* 3.625rem = the lg button's natural height: a status pill and the link that replaces it share ONE box height */

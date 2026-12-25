@@ -13,7 +13,7 @@ import type { DeepPartial } from "../merge";
 export const eaEs: DeepPartial<EaDict> = {
   offerName: "Oferta de lanzamiento",
   meta: {
-    pricingDescription: "Todos los planes incluyen el producto AICC completo. Precios regulares: Solo {priceSolo}, Studio {priceStudio}, Agency {priceAgency} al año, según el número de tiendas. Sin renovación automática.",
+    pricingDescription: "Todos los planes incluyen el producto AICC completo. Precios regulares: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} al mes, según el número de tiendas. Sin renovación automática.",
   },
   bar: {
     label: "Anuncio de la oferta de lanzamiento",
@@ -57,8 +57,8 @@ export const eaEs: DeepPartial<EaDict> = {
     freeWord: "GRATIS",
     freeUntil: "hasta el {until}",
     regular: "Precio regular previsto, no se cobra durante la oferta de lanzamiento",
-    planned: "Precio anual previsto",
-    regularPer: "al año",
+    planned: "Precio mensual previsto",
+    regularPer: "al mes",
     approved: "Solo tiendas aprobadas",
     noCard: "No hace falta tarjeta de crédito",
     noAuto: "Sin renovación automática",
@@ -102,10 +102,10 @@ export const eaEs: DeepPartial<EaDict> = {
     who: {
       a: "Tiendas WooCommerce que pueden conectarse a AICC (WordPress 6.0, WooCommerce 7.0 y PHP 7.4 o posterior).",
       b: "Todas las tiendas aprobadas terminan en el mismo momento, a las 22:00 UTC del {lastDay}, sea cual sea el día en que empezaron.",
-      c: "Una oferta de lanzamiento por cuenta, y podemos verificar que una tienda no la reciba dos veces. El número de tiendas depende del plan que solicite: Solo 1 tienda, Studio hasta 3, Agency hasta 10. Antes del final puede pedirnos que cambiemos el plan (vea las preguntas más abajo).",
+      c: "Una oferta de lanzamiento por cuenta, y podemos verificar que una tienda no la reciba dos veces. El número de tiendas depende del plan que solicite: Solo 1 tienda, Growth hasta 2, Scale hasta 10. Antes del final puede pedirnos que cambiemos el plan (vea las preguntas más abajo).",
       d: "Revisamos cada solicitud y no todas se aprobarán. La oferta de lanzamiento puede cerrarse a nuevas solicitudes en cualquier momento, y no se concede en las últimas 24 horas antes de que termine.",
       dExtended: "Revisamos cada solicitud y no todas se aprobarán. La oferta de lanzamiento puede cerrarse a nuevas solicitudes en cualquier momento. No se concede en las últimas 24 horas antes de la fecha de fin original, y las solicitudes nuevas están cerradas desde esa fecha.",
-      cClosed: "El número de tiendas depende del plan: Solo 1 tienda, Studio hasta 3, Agency hasta 10. Antes del final puede pedirnos que cambiemos el plan (vea las preguntas más abajo).",
+      cClosed: "El número de tiendas depende del plan: Solo 1 tienda, Growth hasta 2, Scale hasta 10. Antes del final puede pedirnos que cambiemos el plan (vea las preguntas más abajo).",
       dClosed: "Las solicitudes nuevas están cerradas. La oferta de lanzamiento ya no está abierta a tiendas nuevas.",
     },
     endTitle: "Qué ocurre cuando termina",
@@ -158,15 +158,15 @@ export const eaEs: DeepPartial<EaDict> = {
       leadClosed: "El registro de la prueba gratuita está cerrado. Todos los planes tienen todas las funciones; usted elige cuántas tiendas conectar.",
       fit: {
         solo: "Para tiendas independientes listas para recomendar mejor",
-        studio: "Para comerciantes en crecimiento que gestionan varias tiendas",
-        agency: "Para equipos que gestionan una cartera de tiendas de clientes",
+        growth: "Para comerciantes en crecimiento que gestionan varias tiendas",
+        scale: "Para equipos que gestionan una cartera de tiendas de clientes",
       },
       badge: "Recomendado",
-      priceLabel: "Precio anual previsto",
-      per: "al año",
-      perShort: "/ año",
+      priceLabel: "Precio mensual previsto",
+      per: "al mes",
+      perShort: "/ mes",
       afterOffer: "Previsto para empezar después de la oferta de lanzamiento",
-      strikeLabel: "Precio anual previsto después de la oferta de lanzamiento, no un precio actual ni pasado.",
+      strikeLabel: "Precio mensual previsto después de la oferta de lanzamiento, no un precio actual ni pasado.",
       strikeNote: "Todavía no se ha cobrado nada a este precio. El acceso de prueba termina el {until} a las\u00a022:00\u00a0UTC. No hace falta método de pago; no se cobra nada automáticamente.",
       strikeSr: "Precio previsto después de la oferta de lanzamiento, no se cobra actualmente:",
       free: "GRATIS",
@@ -193,7 +193,7 @@ export const eaEs: DeepPartial<EaDict> = {
         noAuto: "No pasa automáticamente a un plan de pago. Seguir es decisión suya.",
       },
       foot: {
-        paid: "Las compras de pago aún no están abiertas. Los precios anuales previstos se aplicarán cuando se abran.",
+        paid: "Las compras de pago aún no están abiertas. Los precios mensuales previstos se aplicarán cuando se abran.",
         paidOpen: "Los planes de pago están abiertos a la compra.",
       },
     },
@@ -211,7 +211,7 @@ export const eaEs: DeepPartial<EaDict> = {
     },
     link: "Cómo funciona la prueba gratuita",
     meta: {
-      pricingDescription: "Todos los planes incluyen el producto AICC completo. Prueba gratuita para 1 tienda, sin método de pago para la prueba. Planes de pago: Solo {priceSolo}, Studio {priceStudio}, Agency {priceAgency} al año, para 1, hasta 3 y hasta 10 tiendas. Las compras de pago aún no están abiertas.",
+      pricingDescription: "Todos los planes incluyen el producto AICC completo. Prueba gratuita para 1 tienda, sin método de pago para la prueba. Planes de pago: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} al mes, para 1, hasta 2 y hasta 10 tiendas. Las compras de pago aún no están abiertas.",
     },
     terms: {
       label: "Condiciones de la prueba gratuita",
@@ -225,7 +225,7 @@ export const eaEs: DeepPartial<EaDict> = {
     lead: "Nueve pasos desde elegir un plan hasta tener recomendaciones en su propia tienda WooCommerce. No hace falta método de pago y no se cobra nada por el camino.",
     phase: { account: "Su cuenta", store: "Su tienda", recs: "Recomendaciones" },
     steps: {
-      s1: { t: "Elija un plan", b: "Elija Solo, Studio o Agency. Es solo su preferencia para más adelante: la prueba gratuita es igual en todos los planes y cubre 1 tienda." },
+      s1: { t: "Elija un plan", b: "Elija Solo, Growth o Scale. Es solo su preferencia para más adelante: la prueba gratuita es igual en todos los planes y cubre 1 tienda." },
       s2: { t: "Cree su cuenta", b: "Escriba su correo electrónico y acepte las Condiciones. Le enviamos un enlace de confirmación que funciona una vez y caduca a las 24 horas. Ábralo y elija una contraseña." },
       s3: { t: "Empieza su prueba gratuita", b: "Su cuenta y su prueba gratuita para 1 tienda se crean automáticamente. No se pide método de pago, no se cobra nada y nada pasa a un plan de pago por sí solo." },
       s4: { t: "Descargue el plugin", b: "Inicie sesión y abra Planes y tiendas. El plugin de AICC se puede descargar desde su cuenta." },
