@@ -2,7 +2,7 @@
 //   node scripts/test-journey-browser.mjs --ss-announce <dir> --ss-off <dir> --ss-link <dir> --shots <dir> [--port-base <n>] [--quick]
 // A  the /get-started/ page exists in every self-service build in four languages (and in NO other build), nine steps in order, one h1, plan chips, the trial terms with the dates ONCE
 // B  state-aware action: not open (off / static / paused / failed answers) = the honest statement + the working Live Demo + See pricing and NO link to /start/; waitlist / open = the real link to /<lang>/start/?plan=<plan>; closed = closed text
-// C  the plan is carried through: ?plan=solo|studio|agency (validated; unknown values and unknown parameters ignored) to the start link; the chips select in place and keep the URL
+// C  the plan is carried through: ?plan=solo|growth|scale (validated; unknown values and unknown parameters ignored) to the start link; the chips select in place and keep the URL
 // D  the pricing cards and the header "Get started" lead to the journey page while registration is not open, and FLIP BY THEMSELVES to the real "Get started free" link (plan + language preserved) when the status route answers open / waitlist
 // E  axe (WCAG 2.x A/AA + best-practice, 2.2 AA tags) zero violations, keyboard order and focus, reduced motion, RTL (Hebrew), 320..1920 px (no horizontal scroll, nothing clipped), 200% text
 import fs from "node:fs";
@@ -30,7 +30,7 @@ const check = (cond, msg) => { total++; if (!cond) { failed++; console.error("  
 const CUT = Date.UTC(2026, 11, 24, 0, 0, 0), BEFORE = Date.UTC(2026, 10, 20, 12);
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const startOf = (l, plan) => `https://www.copilt.org${pre(l)}/start/${plan ? `?plan=${plan}` : ""}`;
-const START_RE = (l) => new RegExp(`^https://www\\.copilt\\.org${pre(l).replace("/", "\\/")}/start/(\\?plan=(solo|studio|agency))?$`);
+const START_RE = (l) => new RegExp(`^https://www\\.copilt\\.org${pre(l).replace("/", "\\/")}/start/(\\?plan=(solo|growth|scale))?$`);
 const J = (l) => D[l].ea.journey, S = (l) => D[l].ea.ss;
 const mocks = { announce: await startMock({ dir: dirs.announce, port: PB }), off: await startMock({ dir: dirs.off, port: PB ? PB + 1 : 0 }), link: await startMock({ dir: dirs.link, port: PB ? PB + 2 : 0 }) };
 const browser = await launch();
@@ -69,7 +69,7 @@ for (const cell of ["announce", "off", "link"]) for (const l of QUICK && cell !=
   const body = r.text.replace(/[ ⁦⁩]/g, " ").replace(/\s+/g, " ");
   const occurrences = (needle) => body.split(needle).length - 1;
   check(got.length === 2 && got[0] === dt[0] && got[1] === dt[1] && occurrences(S(l).plan.regValue.replace(/[ ⁦⁩]/g, " ").replace(/\s+/g, " ").replace(/\{regShort\}.*/, "")) <= 1 && !/Israel|ישראל/.test(r.text), `${cell} ${l}: the two UTC dates are on the page exactly twice-labelled ONCE each (${got.join(" | ")})`);
-  check(r.chips.length === 3 && r.chips.every((c, i) => c.plan === PLANS[i].id), `${cell} ${l}: three plan chips in order Solo, Studio, Agency`);
+  check(r.chips.length === 3 && r.chips.every((c, i) => c.plan === PLANS[i].id), `${cell} ${l}: three plan chips in order Solo, Growth, Scale`);
   const tn = await page.evaluate(() => ({ aside: document.querySelector("aside.aicc-jr__aside").getAttribute("aria-label"), end: (document.querySelector("[data-jr-end]") || { innerText: "" }).innerText.trim(), paid: (document.querySelector("[data-jr-paid]") || { innerText: "" }).innerText.trim(), inTerms: !!document.querySelector("[data-jr-terms] [data-jr-end]") && !!document.querySelector("[data-jr-terms] [data-jr-paid]") }));
   check(tn.aside === j.asideLabel && tn.end === j.terms.end && tn.paid === ss.launch.foot.paid && tn.inTerms, `${cell} ${l}: the terms card says what happens at the end of the trial ("${j.terms.end.slice(0, 50)}...") and that paid plans are not open for purchase yet (ss.launch.foot.paid); the aside is labelled "${j.asideLabel}"`);
   await ctx.close();
@@ -88,11 +88,11 @@ for (const [cell, dir] of [["announce", dirs.announce]]) {
 console.log("== B. the state-aware action: not open = honest statement + working Live Demo + See pricing (NO /start/); waitlist / open = the real link; closed = closed text");
 const STATES = [["off", "soon", false], ["paused", "paused", false], ["http500", "soon", false], ["badjson", "soon", false], ["drop", "soon", false], ["http404", "soon", false], ["inconsistent", "soon", false], ["unknown", "soon", false], ["waitlist", "waitlist", true], ["open", "open", true], ["closed_cutoff", "closed", false]];
 for (const l of QUICK ? ["en", "he"] : LOCALES) for (const [answer, key, real] of STATES) {
-  const { ctx, page, errors } = await view("announce", `${pre(l)}/get-started/?plan=studio`, 1440, { locale: l, signup: answer });
+  const { ctx, page, errors } = await view("announce", `${pre(l)}/get-started/?plan=growth`, 1440, { locale: l, signup: answer });
   const a = await act(page), ss = S(l);
   const lineWant = key === "closed" ? ss.state.closedPaidNote : ss.state.line[key];
   check(errors.length === 0 && a.state === key && a.line === lineWant && a.role === "status", `${l} (${answer}): the status line says "${lineWant}" (role=status), no script error`);
-  if (real) check(a.links.length === 2 && a.links[0].href === startOf(l, "studio") && a.links[0].text.startsWith(key === "open" ? ss.cta.start : ss.cta.waitlist) && a.links[0].cls.includes("aicc-btn--primary"), `${l} (${answer}): the primary action is the REAL link ${startOf(l, "studio")} "${key === "open" ? ss.cta.start : ss.cta.waitlist}" (plan and language preserved)`);
+  if (real) check(a.links.length === 2 && a.links[0].href === startOf(l, "growth") && a.links[0].text.startsWith(key === "open" ? ss.cta.start : ss.cta.waitlist) && a.links[0].cls.includes("aicc-btn--primary"), `${l} (${answer}): the primary action is the REAL link ${startOf(l, "growth")} "${key === "open" ? ss.cta.start : ss.cta.waitlist}" (plan and language preserved)`);
   else check(a.links.every((x) => !/\/start\//.test(x.href)) && a.links.length === 2 && ((key === "closed") ? a.links[0].href === `${pre(l)}/pricing/` && a.links[1].href === `${pre(l)}/#demo` : a.links[0].href === `${pre(l)}/#demo` && a.links[0].text.startsWith(ss.state.demo) && a.links[1].href === `${pre(l)}/pricing/`), `${l} (${answer}): NO link to /start/ while registration is not open; the actions are the working Live Demo (${pre(l)}/#demo) and See pricing (${pre(l)}/pricing/)`);
   await ctx.close();
 }
@@ -104,7 +104,7 @@ for (const l of QUICK ? ["en"] : LOCALES) { // the Live Demo link really lands o
   await ctx.close();
 }
 { // the clock alone closes it, whatever the answer says (a stale page, a late answer of open)
-  const { ctx, page } = await view("announce", "/get-started/?plan=agency", 1440, { signup: "open", now: CUT + 1000 });
+  const { ctx, page } = await view("announce", "/get-started/?plan=scale", 1440, { signup: "open", now: CUT + 1000 });
   const a = await act(page);
   check(a.state === "closed" && a.links.length === 2 && a.links.every((x) => !/\/start\//.test(x.href)), "at or after 2026-12-24T00:00:00Z the action is the closed text (never the sign-up link), even when the answer is open");
   const terms = await page.evaluate(() => document.querySelector("[data-jr-terms]").getClientRects().length);
@@ -126,7 +126,7 @@ for (const l of QUICK ? ["en"] : LOCALES) { // the Live Demo link really lands o
 
 // ───────── C. the plan is carried through
 console.log("== C. ?plan= is validated and carried to the start link; the chips select in place; unknown parameters and values are ignored");
-for (const l of LOCALES) for (const [q, want] of [["?plan=solo", "solo"], ["?plan=studio", "studio"], ["?plan=agency", "agency"], ["?plan=Studio", null], ["?plan=enterprise", null], ["?plan=", null], ["?utm_source=x&plan=agency&foo=1", "agency"], ["?foo=bar", null], ["", null]]) {
+for (const l of LOCALES) for (const [q, want] of [["?plan=solo", "solo"], ["?plan=growth", "growth"], ["?plan=scale", "scale"], ["?plan=Growth", null], ["?plan=enterprise", null], ["?plan=", null], ["?utm_source=x&plan=scale&foo=1", "scale"], ["?foo=bar", null], ["", null]]) {
   if (QUICK && l !== "en" && l !== "he") continue;
   const { ctx, page } = await view("announce", `${pre(l)}/get-started/${q}`, 1440, { locale: l, signup: "open" });
   const a = await act(page), sel = await page.evaluate(() => [...document.querySelectorAll(".aicc-jr__chip[aria-current=true]")].map((e) => e.getAttribute("data-plan")));
@@ -136,9 +136,9 @@ for (const l of LOCALES) for (const [q, want] of [["?plan=solo", "solo"], ["?pla
 for (const l of ["en", "he"]) { // a click on a chip selects it in place, keeps the language, updates the link and the URL; keyboard (Enter) works
   const { ctx, page } = await view("announce", `${pre(l)}/get-started/`, 1440, { locale: l, signup: "open" });
   await page.evaluate(() => { window.__full = 1; });
-  await page.locator('.aicc-jr__chip[data-plan="agency"]').click(); await page.waitForTimeout(250);
+  await page.locator('.aicc-jr__chip[data-plan="scale"]').click(); await page.waitForTimeout(250);
   let a = await act(page); let u = await page.evaluate(() => ({ s: location.search, full: window.__full }));
-  check(a.links[0].href === startOf(l, "agency") && u.s === "?plan=agency" && u.full === 1, `${l}: clicking the Agency chip selects it in place (no reload), the start link becomes ${startOf(l, "agency")} and the URL ${u.s}`);
+  check(a.links[0].href === startOf(l, "scale") && u.s === "?plan=scale" && u.full === 1, `${l}: clicking the Scale chip selects it in place (no reload), the start link becomes ${startOf(l, "scale")} and the URL ${u.s}`);
   await page.locator('.aicc-jr__chip[data-plan="solo"]').focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(250);
   a = await act(page);
   check(a.links[0].href === startOf(l, "solo"), `${l}: Enter on the focused Solo chip selects it (keyboard operable)`);
@@ -159,7 +159,7 @@ for (const l of LOCALES) {
   await page.evaluate(() => { window.__skew += 40000; window.dispatchEvent(new Event("focus")); });
   await page.waitForTimeout(900);
   const after = await ctl(page), ha = await page.evaluate(() => [...document.querySelectorAll("[data-ss-getstarted]")].map((a) => a.getAttribute("href")));
-  check(after.every((c, i) => c.kind === "link" && c.href === startOf(l, PLANS[i].id) && c.text.startsWith(S(l).cta.start) && c.state === "open"), `${l}: the cards flip BY THEMSELVES from "${S(l).cta.how}" to the real "${S(l).cta.start}" link ${startOf(l, "studio")} (plan + language preserved) when the status route answers open (no reload)`);
+  check(after.every((c, i) => c.kind === "link" && c.href === startOf(l, PLANS[i].id) && c.text.startsWith(S(l).cta.start) && c.state === "open"), `${l}: the cards flip BY THEMSELVES from "${S(l).cta.how}" to the real "${S(l).cta.start}" link ${startOf(l, "growth")} (plan + language preserved) when the status route answers open (no reload)`);
   check(ha.every((h) => h === startOf(l)), `${l}: the header "Get started" flips to ${startOf(l)} too`);
   m.set({ signup: "waitlist" }); await page.evaluate(() => { window.__skew += 40000; window.dispatchEvent(new Event("focus")); }); await page.waitForTimeout(900);
   const wl = await ctl(page);
@@ -194,7 +194,7 @@ for (const l of ["en", "he"]) { // header Get started in the off state, the Prod
 console.log("== E. axe (WCAG 2.x A/AA + 2.2 AA), keyboard, reduced motion, RTL, 320..1920 px, 200% text");
 const axe = async (page) => { await page.evaluate(axeSource); return page.evaluate(async (tags) => { const x = await axe.run(document, { runOnly: { type: "tag", values: tags } }); return x.violations.map((v) => `${v.id}: ${v.nodes.length} (${v.nodes[0].target.join(" ")})`); }, TAGS); };
 for (const l of LOCALES) for (const signup of QUICK ? ["off", "open"] : ["off", "open", "waitlist", "closed_cutoff", "paused"]) for (const w of QUICK ? [390, 1440] : [320, 768, 1440]) {
-  const { ctx, page } = await view("announce", `${pre(l)}/get-started/?plan=studio`, w, { locale: l, signup, h: 900, media: { reducedMotion: "reduce" } });
+  const { ctx, page } = await view("announce", `${pre(l)}/get-started/?plan=growth`, w, { locale: l, signup, h: 900, media: { reducedMotion: "reduce" } });
   const v = await axe(page);
   check(v.length === 0, `axe ${l} /get-started/ @${w} (${signup}): zero violations${v.length ? " -> " + v.join(", ") : ""}`);
   await ctx.close();
@@ -230,7 +230,7 @@ for (const l of ["he"]) {
   await ctx.close();
 }
 for (const l of QUICK ? ["en", "ru"] : LOCALES) for (const w of [320, 375, 390, 430, 768, 1024, 1440, 1920]) for (const scale of QUICK && w > 430 ? [1] : [1, 2]) {
-  const { ctx, page } = await view("announce", `${pre(l)}/get-started/?plan=agency`, w, { locale: l, signup: "open", h: 1000, scale, media: { reducedMotion: "reduce" } });
+  const { ctx, page } = await view("announce", `${pre(l)}/get-started/?plan=scale`, w, { locale: l, signup: "open", h: 1000, scale, media: { reducedMotion: "reduce" } });
   const g = await page.evaluate(() => { const vis = (e) => e.getClientRects().length > 0, probs = []; for (const box of [...document.querySelectorAll(".aicc-jr__act, .aicc-jr__terms, .aicc-jr__step")].filter(vis)) { const r = box.getBoundingClientRect(); for (const e of [...box.querySelectorAll("*")].filter(vis)) { const q = e.getBoundingClientRect(); if (q.width && (q.left < r.left - 1.5 || q.right > r.right + 1.5) && !e.closest("svg")) probs.push(`${e.className || e.tagName} leaves ${box.className.split(" ")[0]}`); if (!e.closest("svg") && e.scrollWidth > e.clientWidth + 1.5 && getComputedStyle(e).display !== "inline") probs.push(`${e.className || e.tagName} text overflows`); } } return { over: document.documentElement.scrollWidth - innerWidth, probs, btn: Math.min(...[...document.querySelectorAll("a[data-jr-act]")].map((a) => a.getBoundingClientRect().height)), cols: getComputedStyle(document.querySelector(".aicc-jr")).gridTemplateColumns.split(" ").length }; });
   check((scale > 1.5 ? true : g.over <= 0) && g.probs.length === 0 && g.btn >= 44, `${l} @${w}px ${scale * 100}%: ${scale > 1.5 ? "" : `no horizontal scroll (+${g.over}px), `}nothing leaves its box or overflows its text, the actions are >= 44px tall${g.probs.length ? " -> " + g.probs.slice(0, 2).join("; ") : ""}`);
   if (scale === 1) check(w * scale >= 992 ? g.cols === 2 : g.cols === 1, `${l} @${w}px: ${w >= 992 ? "two columns (steps + sticky status panel)" : "one column (status panel first, then the steps)"} [${g.cols}]`);

@@ -24,8 +24,9 @@ export const TRUTH_RULES = [
   { id: "gdpr-ready", re: /\b(gdpr|ccpa|hipaa)[- ](ready|certified|friendly|approved|safe)\b/i, why: "GDPR / CCPA ready-certified-friendly claim" },
   // No invented social proof.
   { id: "social-proof", re: /\b\d[\d,.]*\+?\s*(merchants|stores|shops|customers|brands|businesses|sellers)\s+(who\s+|that\s+)?(use|trust|rely|already|worldwide|love)\b|\b(thousands|hundreds|millions) of (merchants|stores|shops|customers|businesses)\b|testimonial|case stud(y|ies)|as seen (in|on)\b|\bour customers (say|love)\b/i, why: "invented social proof (customer counts, testimonials, case studies)" },
-  // No recurring billing / auto-renewal wording unless denied.
-  { id: "recurring", re: /\b(recurring|renews? automatically|renewed automatically|automatically renew\w*|auto-?pay)\b/i, why: "recurring billing / automatic renewal wording without a negation", negatable: true, scope: "src" },
+  // Monthly model: a paid subscription DOES renew every month until the merchant cancels, so "recurring monthly billing" is a true, required statement. What stays banned is a charge or a conversion the merchant did not authorize:
+  // auto-pay wording, "automatically charged / billed", and a trial that "converts" to a paid plan by itself (unless denied: "never converts automatically").
+  { id: "recurring", re: /\b(auto-?pay|automatically (charged|billed|converted)|converts? (automatically )?(to|into) a paid)\b/i, why: "automatic charge or automatic trial-to-paid conversion wording without a negation (a trial never becomes a paid plan by itself)", negatable: true, scope: "src" },
   // Cold-start / thin-history truth (owner decision, 2026-10-23). The chain is: product pairs counted from the store's own orders -> relevant in-stock catalog products (internally the same-category
   // tier) -> newest in-stock products -> merchant rules last. It is never positioned as a "same category fallback", and no AI / semantic / ML / embedding claim is made (the semantic cold-start provider is
   // disabled by default and fake-only). WooCommerce's related products really are category/tag based, so a sentence that names WooCommerce / related products may say "same category".
@@ -58,7 +59,7 @@ export const SELF_TEST = {
     "14-day money-back guarantee on your first purchase", "Garantía de devolución del dinero de 14 días en su primera compra", 'title: "Try it",',
     "Install it from the WordPress plugin directory", "Get it on wordpress.org", "Also works for Shopify stores", "A free plan for one store", "Free forever for small stores",
     "SOC 2 certified", "ISO 27001 compliant", "Your data is encrypted at rest", "GDPR ready", "Used by 2,000 merchants who trust AICC", "Over 5,000 stores use AICC",
-    "Thousands of merchants rely on it", "Read our case study", "A recurring annual charge", "Your plan renews automatically",
+    "Thousands of merchants rely on it", "Read our case study", "You will be automatically charged when the trial ends", "Your trial converts automatically to a paid plan",
     "the remaining spots are filled from the same category", "AICC falls back to the same category, then the newest products", "From the same category", "Uses semantic matching to fill thin history",
     "Embeddings pick the products", "Powered by machine learning", "WooCommerce has no cart recommendations", "WooCommerce offers nothing for the cart",
   ],

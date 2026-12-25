@@ -587,7 +587,7 @@ for (const p of M.WP_ONLY_PAGES) { const r = await hit(`https://${CANON}${p}`); 
   ];
   for (const [got, exp] of want) ok(got === exp, `localizeAccountUrl: expected ${exp}, got ${got}`);
   for (const l of LOCALES) {
-    for (const url of [S.getStartedUrl(l), ...["solo", "studio", "agency"].map((pl) => S.planUrl(pl, l))]) {
+    for (const url of [S.getStartedUrl(l), ...["solo", "growth", "scale"].map((pl) => S.planUrl(pl, l))]) {
       if (new URL(url).origin !== ORIGIN_L) continue; // an NEXT_PUBLIC_AICC_ACCOUNT_URL override points somewhere else on purpose
       const r = await hit(url);
       ok(r.status === 200 && r.headers["x-origin"] === "wordpress", `${url}: the site links here, the edge must answer 200 from WordPress without a redirect, got ${r.status} ${r.headers["x-origin"]} ${r.headers.location || ""}`);

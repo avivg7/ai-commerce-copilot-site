@@ -35,7 +35,8 @@ export const WORDING_RULES = [
   ["sentinel-value", /Example Ltd|example\.test|1 Example Street|Example Pay\b|Example (city|region|law)\b|@example\.(com|org|net)|\bexample\.invalid\b|aicc-qa\b|\bAI Commerce Copilot \(QA\)/i, "a test sentinel value (Example Ltd, support@example.test, 1 Example Street, Example Pay ...)"],
   ["loopback-or-stage-text", /\blocalhost\b|127\.0\.0\.1|\b0\.0\.0\.0\b|\bstage[a-z0-9-]*\.copilt\.org\b/i, "localhost / 127.0.0.1 / a stage host named in public text"],
   // Banned claims (owner rules)
-  ["free-trial", /\bfree[- ]trial\b|\btry (it |AICC |this )?(for )?free\b|\b\d+[- ]day (free )?trial\b|\bno credit card( required| needed)?\b|\bfree for \d+ days\b|\bstart (your |a )?free\b|\bfreemium\b/i, "free-trial language (no free flow exists)", { negatable: true }],
+  // Monthly model: the 30-day free trial without payment details is TRUE and is the offer. What stays banned is a different trial length, "freemium" / free forever, and a "try it free" with no length.
+  ["free-trial", /\bfreemium\b|\b(?!30\b)\d+[- ]day (free )?trial\b|\bfree for (?!30 days\b)\d+ days\b|\bfree forever\b|\btry (it |AICC |this )?(for )?free\b/i, "free-trial language other than the 30-day free trial (no free tier, no other length)", { negatable: true }],
   ["shopify-live", /\bshopify\b|\bbigcommerce\b|\bmagento\b|\bsquarespace\b/i, "another e-commerce platform named (WooCommerce is the only supported platform)"],
   ["wordpress-org-install", /wordpress\.org|plugin directory|plugin repository|wordpress plugin (store|marketplace)|one[- ]click install|install(s|ed)? from (the )?wordpress|available (on|in) the wordpress/i, "a WordPress.org / plugin-directory install claim (AICC is not listed there)"],
   ["conversion-aov-percentage", /\b(increase|boost|lift|raise|grow|improve|improves|raises|boosts|increases|uplift|average|up to|by)\b[^.!?]{0,70}\b(conversions?( rates?)?|AOV|average order value|order value|revenue|sales|basket size|cart size)\b[^.!?]{0,50}\b\d+(\.\d+)?\s?%|\b\d+(\.\d+)?\s?%\s*(more|higher|increase|lift|boost|uplift|growth|bigger)\b[^.!?]{0,60}\b(conversions?|AOV|order value|revenue|sales|basket|cart)\b|\b\d+(\.\d+)?\s?%\s*(conversion|AOV)\b/i, "an unsupported conversion / AOV / revenue percentage", { negatable: true }],
@@ -177,10 +178,10 @@ export function sitemapFindings(xml, origin = CANONICAL_ORIGIN) {
 
 // ---- self-test fixtures -------------------------------------------------------------------------------------------------------------------------------
 /** One clean page. The mutations below each inject exactly one defect. */
-export function cleanPage({ extraBody = "", extraHead = "", title = "Pricing: Solo, Studio and Agency plans for AICC", canonicalPath = "/pricing/" } = {}) {
-  return `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><title>${title}</title><meta name="description" content="Every plan has the full AICC product. Solo $99, Studio $199, Agency $499 per year.">` +
+export function cleanPage({ extraBody = "", extraHead = "", title = "Pricing: Solo, Growth and Scale plans for AICC", canonicalPath = "/pricing/" } = {}) {
+  return `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><title>${title}</title><meta name="description" content="Every plan has the full AICC product. Solo $9.99, Growth $19.99, Scale $49.99 per month.">` +
     `<link rel="canonical" href="${CANONICAL_ORIGIN}${canonicalPath}"><meta property="og:title" content="Pricing for AICC"><meta property="og:site_name" content="AI Commerce Copilot">${extraHead}</head>` +
-    `<body><header><a href="${CANONICAL_ORIGIN}/my-account/">Sign in</a></header><main><h1>One full product. Pick how many stores.</h1><p>Solo $99, Studio $199 or Agency $499 a year. Fixed 365-day plan. Renewal is manual.</p>` +
+    `<body><header><a href="${CANONICAL_ORIGIN}/my-account/">Sign in</a></header><main><h1>One full product. Pick how many stores.</h1><p>Solo $9.99, Growth $19.99 or Scale $49.99 per month. Billed monthly, 30-day free trial.</p>` +
     `<p>Purchases open soon. Questions in the meantime? Write to <a href="mailto:support@copilt.org">support@copilt.org</a>.</p><p>Company and support details will be confirmed before purchases open.</p>${extraBody}</main></body></html>`;
 }
 
@@ -211,7 +212,7 @@ export const MUTATIONS = [
   ["localhost text", (h) => h.replace("</main>", "<p>Open localhost to test</p></main>"), "loopback-or-stage-text"],
   ["127.0.0.1 text", (h) => h.replace("</main>", "<p>Served from 127.0.0.1</p></main>"), "loopback-or-stage-text"],
   ["stage.copilt.org text", (h) => h.replace("</main>", "<p>Try stage.copilt.org first.</p></main>"), "loopback-or-stage-text"],
-  ["free trial", (h) => h.replace("</main>", "<p>Start with a free trial.</p></main>"), "free-trial"],
+  ["free forever", (h) => h.replace("</main>", "<p>AICC is free forever.</p></main>"), "free-trial"],
   ["14-day trial", (h) => h.replace("</main>", "<p>Enjoy a 14-day trial.</p></main>"), "free-trial"],
   ["Shopify live", (h) => h.replace("</main>", "<p>Now also live for Shopify stores.</p></main>"), "shopify-live"],
   ["WordPress.org install", (h) => h.replace("</main>", "<p>Install it from the WordPress plugin directory.</p></main>"), "wordpress-org-install"],
@@ -221,7 +222,7 @@ export const MUTATIONS = [
   ["semantic cold start", (h) => h.replace("</main>", "<p>Semantic matching fills thin history.</p></main>"), "truth:ai-semantic-claim"],
   ["AI claim", (h) => h.replace("</main>", "<p>Powered by machine learning.</p></main>"), "truth:ai-semantic-claim"],
   ["FBT as identity", (h) => h.replace("</main>", "<p>AICC is a Frequently Bought Together plugin.</p></main>"), "fbt-as-identity"],
-  ["FBT in title", (h) => h.replace("<title>Pricing: Solo, Studio and Agency plans for AICC", "<title>Frequently Bought Together for WooCommerce"), "fbt-in-title"],
+  ["FBT in title", (h) => h.replace("<title>Pricing: Solo, Growth and Scale plans for AICC", "<title>Frequently Bought Together for WooCommerce"), "fbt-in-title"],
   ["purchases open now", (h) => h.replace("</main>", "<p>Buy now and start today.</p></main>"), "checkout-implied-open"],
   ["noindex", (h) => h.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>'), "noindex"],
   ["stage identity", (h) => h.replace("</main>", '<span data-aicc-stage="1"></span></main>'), "stage-marker"],
@@ -250,16 +251,16 @@ export const CLEAN_SAMPLES = [
   "Company and support details will be confirmed before purchases open.",
   "To be confirmed before purchases open.",
   "This page is being finalized and will be confirmed before purchases open.",
-  "14-day money-back guarantee on your initial plan purchase",
+  "30-day free trial, no credit card needed",
   "Is AICC just Frequently Bought Together?",
   "No. “Frequently Bought Together” is the name of the storefront widget.",
   "Frequently Bought Together bundle on product and cart pages",
-  "There is no free trial; a plan is a fixed 365 days and renewal is manual.",
+  "A plan is billed monthly and you can cancel future renewals.",
   "AICC makes no promise of a percentage increase in conversion or order value.",
   "Makes text and controls about 19% larger.",
   "Hebrew, Spanish and Russian texts have not yet been reviewed by native speakers.",
   "WooCommerce related products come from the same category or tag.",
-  "Your plan simply runs for the rest of its 365 days.",
+  "Your plan stays active until the end of the month you paid for.",
   "Accessibility settings are saved in this browser only.",
   "The test of a good recommendation is whether the pair really sells together.",
   "Count the stores you want to connect.",

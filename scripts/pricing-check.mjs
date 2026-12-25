@@ -1,60 +1,78 @@
-// npm run pricing:check: prices/limits must equal the accepted values AND the Control Plane bootstrap file (if present).
+// npm run pricing:check: prices/limits must equal the accepted monthly values, facts.json, and (only when a monthly fixture is given) the Control Plane catalog.
 import fs from "node:fs";
 import { loadTs, loadDictionaries } from "./lib/load.mjs";
 
-const ACCEPTED = { solo: { price: 99, stores: 1 }, studio: { price: 199, stores: 3 }, agency: { price: 499, stores: 10 } };
-const BOOTSTRAP = process.env.AICC_BOOTSTRAP_PHP ||
-  "/Users/avivgerman/Local Sites/woo-recommendation-qa/aicc-control-plane-worktrees/launch-integration/scripts/bootstrap-commercial-products.php";
+// Owner decision (final): monthly USD, one subscription per account. Cents are exact integers, never floats.
+const ACCEPTED = { solo: { cents: 999, stores: 1 }, growth: { cents: 1999, stores: 2 }, scale: { cents: 4999, stores: 10 } };
+// The Control Plane catalog is NOT read by default: the old default (launch-integration bootstrap-commercial-products.php) holds the retired annual catalog and the monthly Control Plane
+// work lives in another worktree. Point AICC_BOOTSTRAP_PHP at a bootstrap file or fixture whose plan rows carry 'plan_code', 'price' (USD per month, decimals allowed) and 'activation_limit'
+// to compare; without it the check says so instead of comparing against a stale file. Expected source: docs/monthly-site-facts.md.
+const BOOTSTRAP = process.env.AICC_BOOTSTRAP_PHP || "";
 
-const { PLANS, CURRENCY, TERM_DAYS, GUARANTEE_DAYS } = await loadTs("src/data/plans.ts");
+const { PLANS, CURRENCY, BILLING_INTERVAL, TRIAL_DAYS, COMMISSION } = await loadTs("src/data/plans.ts");
 const errors = [];
 
 for (const [id, want] of Object.entries(ACCEPTED)) {
   const p = PLANS.find((x) => x.id === id);
   if (!p) { errors.push(`plan "${id}" missing from src/data/plans.ts`); continue; }
-  if (p.price !== want.price) errors.push(`${id}: price ${p.price} != accepted ${want.price}`);
+  if (p.priceCents !== want.cents) errors.push(`${id}: priceCents ${p.priceCents} != accepted ${want.cents}`);
+  if (Math.round(p.price * 100) !== p.priceCents) errors.push(`${id}: price ${p.price} does not equal priceCents ${p.priceCents}`);
   if (p.stores !== want.stores) errors.push(`${id}: stores ${p.stores} != accepted ${want.stores}`);
 }
 if (PLANS.length !== 3) errors.push(`expected exactly 3 plans, found ${PLANS.length}`);
 if (CURRENCY !== "USD") errors.push(`currency ${CURRENCY} != USD`);
-if (TERM_DAYS !== 365) errors.push(`term ${TERM_DAYS} != 365`);
-if (GUARANTEE_DAYS !== 14) errors.push(`guarantee ${GUARANTEE_DAYS} != 14`);
-console.log("accepted values   :", Object.entries(ACCEPTED).map(([k, v]) => `${k} $${v.price}/${v.stores}`).join("  "));
-console.log("src/data/plans.ts :", PLANS.map((p) => `${p.id} $${p.price}/${p.stores}`).join("  "));
+if (BILLING_INTERVAL !== "month") errors.push(`billing interval ${BILLING_INTERVAL} != month`);
+if (TRIAL_DAYS !== 30) errors.push(`trial ${TRIAL_DAYS} != 30 days`);
+if (COMMISSION !== "none") errors.push(`commission ${COMMISSION} != none`);
+const fmt = (c) => (c / 100).toFixed(2);
+console.log("accepted values   :", Object.entries(ACCEPTED).map(([k, v]) => `${k} $${fmt(v.cents)}/mo/${v.stores}`).join("  "));
+console.log("src/data/plans.ts :", PLANS.map((p) => `${p.id} $${fmt(p.priceCents)}/mo/${p.stores}`).join("  "));
 
-if (fs.existsSync(BOOTSTRAP)) {
+// facts.json (shared with the Control Plane theme) is generated from plans.ts
+{
+  const facts = JSON.parse(fs.readFileSync(new URL("../brand/content/facts.json", import.meta.url), "utf8"));
+  for (const p of PLANS) {
+    const f = facts.plans.find((x) => x.id === p.id);
+    if (!f) errors.push(`facts.json has no plan "${p.id}"`);
+    else if (f.priceCents !== p.priceCents || f.price !== p.price || f.stores !== p.stores) errors.push(`facts.json ${p.id} differs from plans.ts (run npm run facts:build)`);
+  }
+  if (facts.plans.length !== PLANS.length) errors.push("facts.json lists a different number of plans than plans.ts");
+}
+
+if (BOOTSTRAP && fs.existsSync(BOOTSTRAP)) {
   const php = fs.readFileSync(BOOTSTRAP, "utf8");
   const found = {};
-  const re = /'plan_code'\s*=>\s*'(\w+)'[\s\S]*?'price'\s*=>\s*'(\d+)'[\s\S]*?'activation_limit'\s*=>\s*(\d+)/g;
+  const re = /'plan_code'\s*=>\s*'(\w+)'[\s\S]*?'price'\s*=>\s*'?(\d+(?:\.\d+)?)'?[\s\S]*?'activation_limit'\s*=>\s*(\d+)/g;
   let m;
-  while ((m = re.exec(php))) found[m[1]] = { price: Number(m[2]), stores: Number(m[3]) };
-  console.log("Control Plane     :", Object.entries(found).map(([k, v]) => `${k} $${v.price}/${v.stores}`).join("  ") || "(none parsed)");
+  while ((m = re.exec(php))) found[m[1]] = { cents: Math.round(Number(m[2]) * 100), stores: Number(m[3]) };
+  console.log("Control Plane     :", Object.entries(found).map(([k, v]) => `${k} $${fmt(v.cents)}/${v.stores}`).join("  ") || "(none parsed)");
   for (const p of PLANS) {
     const f = found[p.id];
-    if (!f) errors.push(`Control Plane bootstrap has no plan "${p.id}" (parsed: ${Object.keys(found).join(", ") || "none"})`);
+    if (!f) errors.push(`Control Plane catalog has no plan "${p.id}" (parsed: ${Object.keys(found).join(", ") || "none"})`);
     else {
-      if (f.price !== p.price) errors.push(`${p.id}: site $${p.price} != Control Plane $${f.price}`);
+      if (f.cents !== p.priceCents) errors.push(`${p.id}: site $${fmt(p.priceCents)} != Control Plane $${fmt(f.cents)}`);
       if (f.stores !== p.stores) errors.push(`${p.id}: site ${p.stores} stores != Control Plane ${f.stores}`);
     }
   }
 } else {
-  console.log(`Control Plane bootstrap file not found (${BOOTSTRAP}); compared to accepted values only.`);
+  console.log(BOOTSTRAP ? `Control Plane catalog file not found (${BOOTSTRAP}); compared to accepted values and facts.json only.` : "Control Plane catalog not compared (AICC_BOOTSTRAP_PHP not set; see docs/monthly-site-facts.md). Compared to accepted values and facts.json only.");
 }
 
-// Money format per language (shared decision 16): es "US$99", ru "$99" + " (USD)", en/he "$99".
+// Money format per language: es "US$9.99", ru "$9.99 (USD)", en/he "$9.99". Cents always shown when present.
 {
   const { formatPrice, currencySuffix } = await loadTs("src/data/plans.ts");
-  const want = { en: "$99", he: "$99", es: "US$99", ru: "$99 (USD)" };
+  const want = { en: "$9.99", he: "$9.99", es: "US$9.99", ru: "$9.99 (USD)" };
   for (const [l, w] of Object.entries(want)) {
-    const got = formatPrice(99, l) + currencySuffix(l);
+    const got = formatPrice(9.99, l) + currencySuffix(l);
     if (got !== w) errors.push(`[${l}] price format "${got}" != "${w}"`);
   }
-  console.log("money format      :", Object.keys(want).map((l) => formatPrice(99, l) + currencySuffix(l)).join("  "));
+  console.log("money format      :", Object.keys(want).map((l) => formatPrice(9.99, l) + currencySuffix(l)).join("  "));
 }
 
 // No literal price in any dictionary may differ from a plan price (copy uses {priceSolo} etc.).
 const dicts = await loadDictionaries();
 const prices = new Set(PLANS.map((p) => p.price));
+const legalPending = [];
 const walk = (o, path, cb) => {
   if (typeof o === "string") cb(o, path);
   else if (Array.isArray(o)) o.forEach((v, i) => walk(v, `${path}[${i}]`, cb));
@@ -62,13 +80,16 @@ const walk = (o, path, cb) => {
 };
 for (const [l, d] of Object.entries(dicts)) {
   walk(d, "", (s, p) => {
-    for (const m of s.matchAll(/\$\s?(\d[\d,]*)/g)) {
+    // the counsel-approved legal pages still say "per year / 365 days" until the amendments are approved: reported, listed in docs/monthly-legal-flags.md
+    if (/^legal\./.test(p) && /\b(per year|365)\b/.test(s)) { legalPending.push(`[${l}] ${p}`); return; }
+    for (const m of s.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)/g)) {
       if (!prices.has(Number(m[1].replace(/,/g, "")))) errors.push(`[${l}] ${p}: literal price "$${m[1]}" is not a plan price`);
       else errors.push(`[${l}] ${p}: hard-coded plan price "$${m[1]}"; use {price<Plan>} so plans.ts stays the only source`);
     }
   });
 }
 
+if (legalPending.length) console.log(`LEGAL-PENDING: ${legalPending.length} legal.* string(s) still state the retired annual model (per year / 365 days): ${[...new Set(legalPending.map((x) => x.replace(/^\[\w+\] /, "")))].join(", ")}`);
 if (errors.length) {
   console.error("\nFAIL pricing:check");
   errors.forEach((e) => console.error("  " + e));

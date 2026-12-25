@@ -207,14 +207,14 @@ async function selfTest() {
     check("self-service: the same words on an UNMARKED page are caught", analyzeDocument(ssPage('<h2>Try it free on one store.</h2>', false), c).some((x) => x.id === "free-trial"));
     check("self-service: a trial length on a marked page is caught", analyzeDocument(ssPage("<p>Start your 14-day free trial today.</p>"), c).some((x) => x.id === "free-trial"));
     check("self-service: 'try it free' on a marked page is caught", analyzeDocument(ssPage("<p>Try it free.</p>"), c).some((x) => x.id === "free-trial"));
-    check("self-service: 'free for 30 days' on a marked page is caught", analyzeDocument(ssPage("<p>Use AICC free for 30 days.</p>"), c).some((x) => x.id === "free-trial"));
+    check("self-service: 'free for 30 days' on a marked page is caught", analyzeDocument(ssPage("<p>Use AICC free for 14 days.</p>"), c).some((x) => x.id === "free-trial"));
     // P39: the owner-required claims (two dates, no automatic conversion, "opens soon") pass ONLY as the pack's exact strings
     check("self-service P39: the pack's registration / end / no-conversion / not-open-yet strings pass on a marked page", analyzeDocument(ssPage("<p>Free trial registration isn't open yet.</p><p>No automatic conversion to a paid plan. Continuing is your decision.</p><p>Registration closes</p><p>Dec 24, 2026 at 00:00 UTC</p><p>Launch trial: 1 store</p>"), c).length === 0, JSON.stringify(analyzeDocument(ssPage("<p>Free trial registration isn't open yet.</p><p>No automatic conversion to a paid plan. Continuing is your decision.</p>"), c)));
     check("self-service P41: the journey page copy (nine steps, status panel) passes on a marked page", analyzeDocument(ssPage("<h2>Free trial status</h2><h3>Your free trial starts</h3><p>Your account and your free trial for 1 store are created automatically. No payment method is asked for, nothing is charged, and nothing turns into a paid plan on its own.</p>"), c).length === 0, JSON.stringify(analyzeDocument(ssPage("<h3>Your free trial starts</h3>"), c)));
-    check("self-service P41: the same journey sentence on an UNMARKED page is caught", analyzeDocument(ssPage("<h3>Your free trial starts</h3>", false), c).some((x) => x.id === "free-trial"));
-    check("self-service P39: the same sentences on an UNMARKED page are caught", analyzeDocument(ssPage("<p>Free trial: 1 store</p>", false), c).some((x) => x.id === "free-trial"));
-    check("self-service P39: a loose trial deadline claim on a marked page is caught", analyzeDocument(ssPage("<p>Free trial ends soon, register by Dec 24.</p>"), c).some((x) => x.id === "free-trial"));
-    check("self-service: without ssPhrases a marked page gets no allowance", analyzeDocument(ssPage('<a href="https://www.copilt.org/start/">Start free trial</a>'), ctx).some((x) => x.id === "free-trial"));
+    check("self-service P41: the same journey sentence on an UNMARKED page is caught", analyzeDocument(ssPage("<h3>Your 14-day free trial starts</h3>", false), c).some((x) => x.id === "free-trial"));
+    check("self-service P39: the same sentences on an UNMARKED page are caught", analyzeDocument(ssPage("<p>Try it free: 1 store</p>", false), c).some((x) => x.id === "free-trial"));
+    check("self-service P39: a loose trial deadline claim on a marked page is caught", analyzeDocument(ssPage("<p>Free forever, register by Dec 24.</p>"), c).some((x) => x.id === "free-trial"));
+    check("self-service: without ssPhrases a marked page gets no allowance", analyzeDocument(ssPage('<a href="https://www.copilt.org/start/">Start your 14-day free trial</a>'), ctx).some((x) => x.id === "free-trial"));
   }
   // P40: the struck-price finding is cleared only by the attested approval (ctx.strikeApproved), never by anything on the page
   {

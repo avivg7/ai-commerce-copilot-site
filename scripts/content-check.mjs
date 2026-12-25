@@ -27,15 +27,21 @@ const { ROUTES } = await loadTs("src/lib/routes.ts");
 const dicts = await loadDictionaries();
 
 const errors = [];
-const fail = (where, msg) => errors.push(`${where}: ${msg}`);
+// Text on the counsel-approved legal pages, the refund-page meta and the legacy launch-offer pack still states the retired annual model until the legal amendments are approved
+// (docs/monthly-legal-flags.md). It is REPORTED (count printed, first lines listed), never silently dropped, and it cannot fail the gate because the owner may not edit that text here.
+const PENDING_RE = /^(legal\.|meta\.pages\.refund\.|ea\.|out\/((he|es|ru)\/)?(terms|refund-policy|data-and-trust|privacy)\/)/;
+const pending = [];
+const fail = (where, msg) => (PENDING_RE.test(where) ? pending.push(`${where}: ${msg}`) : errors.push(`${where}: ${msg}`));
 
-// The Studio badge is a neutral purpose label (facts.json plans[studio].badge), never a recommendation for a store count: two Solo plans ($198) cost less than one Studio ($199).
+// Monthly model: no plan carries a badge or a "featured" flag (a "recommended" / "most popular" marker would be a claim), and facts.json must equal what src/data/plans.ts generates (`npm run facts:build`).
 {
-  const studio = facts.plans.find((p) => p.id === "studio");
-  if (dicts.en.common.plan.recommended !== studio.badge) fail("common.plan.recommended", `must equal facts.json plans[studio].badge ("${studio.badge}"), found "${dicts.en.common.plan.recommended}"`);
-  if (facts.plans.filter((p) => p.badge).length !== 1) fail("facts.json", "exactly one plan (Studio) carries a badge");
+  if (facts.plans.some((p) => p.badge || p.featured)) fail("facts.json", "no plan may carry a badge or featured flag in the monthly catalog");
+  if (dicts.en.common.plan.recommended !== undefined) fail("common.plan.recommended", "the recommended badge string was retired with the monthly catalog");
   const plans = await loadTs("src/data/plans.ts");
-  for (const p of facts.plans) if (!!plans.PLANS.find((x) => x.id === p.id)?.featured !== !!p.featured) fail("src/data/plans.ts", `featured flag of ${p.id} differs from facts.json`);
+  for (const p of facts.plans) { const x = plans.PLANS.find((q) => q.id === p.id); if (!x || x.price !== p.price || x.stores !== p.stores || x.priceCents !== p.priceCents) fail("brand/content/facts.json", `plan ${p.id} differs from src/data/plans.ts (run npm run facts:build)`); }
+  if (facts.plans.length !== plans.PLANS.length) fail("brand/content/facts.json", "plan list differs from src/data/plans.ts");
+  if (facts.currency !== "USD" || facts.billingInterval !== "month" || facts.trialDays !== plans.TRIAL_DAYS) fail("brand/content/facts.json", "currency / billingInterval / trialDays differ from src/data/plans.ts");
+  for (const k of ["termDays", "moneyBackDays", "largerPlan", "refundEffect"]) if (k in facts) fail("brand/content/facts.json", `"${k}" belongs to the retired annual catalog`);
 }
 
 // Positioning v3: AICC is a recommendation and merchandising copilot, "Available for WooCommerce". "Frequently Bought Together" is the NAME of the storefront widget, never the category:
@@ -44,7 +50,9 @@ const fail = (where, msg) => errors.push(`${where}: ${msg}`);
   const DESCRIPTORS = ["home.hero.eyebrow", "home.hero.titleLead", "home.hero.titleAccent", "home.hero.lead", "meta.ogImageAlt", "common.footer.tagline", ...Object.keys(dicts.en.meta.pages).flatMap((k) => [`meta.pages.${k}.title`, `meta.pages.${k}.description`])];
   const get = (o, path) => path.split(".").reduce((a, k) => a?.[k], o);
   for (const k of DESCRIPTORS) { const v = get(dicts.en, k); if (typeof v !== "string") fail(k, "descriptor missing"); else if (/frequently[- ]bought[- ]together|\bFBT\b/i.test(v)) fail(k, `"Frequently Bought Together" names the widget; it must not describe the product here: "${v.slice(0, 80)}"`); }
-  if (dicts.en.home.hero.eyebrow !== "Available for WooCommerce") fail("home.hero.eyebrow", 'must be "Available for WooCommerce"');
+  // Monthly model (owner decision): the eyebrow is the approved positioning line; "Designed for WooCommerce" is the third highlight.
+  if (dicts.en.home.hero.eyebrow !== "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More") fail("home.hero.eyebrow", "must be the approved positioning line");
+  if (!dicts.en.home.hero.highlights.includes("Designed for WooCommerce")) fail("home.hero.highlights", 'must include "Designed for WooCommerce"');
 }
 
 {
@@ -126,13 +134,13 @@ const PRICES = new Set(facts.plans.map((p) => p.price));
 const STORES = new Set(facts.plans.map((p) => p.stores));
 // CSV export ranges 7/30/90 days: capability sheet section 4 (Product Data Export).
 const EXPORT_RANGE_DAYS = [7, 30, 90];
-const DAYS = new Set([facts.moneyBackDays, facts.termDays, facts.dashboardPeriodDays, facts.expiringSoonDays, ...EXPORT_RANGE_DAYS]);
+const DAYS = new Set([facts.trialDays, facts.dashboardPeriodDays, facts.expiringSoonDays, ...EXPORT_RANGE_DAYS]);
 function checkFacts(where, text, sample) {
   if (sample) return;
-  for (const m of text.matchAll(/(?:US)?\$\s?(\d[\d,]*)(?!\d)/g)) { const n = +m[1].replace(/,/g, ""); if (!PRICES.has(n)) fail(where, `price $${n} is not a plan price (${[...PRICES].join("/")}): "${snippet(text, m[0])}"`); }
+  for (const m of text.matchAll(/(?:US)?\$\s?(\d[\d,]*(?:\.\d+)?)(?!\d)/g)) { const n = +m[1].replace(/,/g, ""); if (!PRICES.has(n)) fail(where, `price $${n} is not a plan price (${[...PRICES].join("/")}): "${snippet(text, m[0])}"`); }
   for (const m of text.matchAll(/(\d[\d,]*)[- ]days?\b/gi)) { const n = +m[1].replace(/,/g, ""); if (!DAYS.has(n)) fail(where, `${n}-day figure matches no fact (${[...DAYS].join("/")}): "${snippet(text, m[0])}"`); }
-  for (const m of text.matchAll(/(\d+)[- ]day (money-back|guarantee|refund)/gi)) if (+m[1] !== facts.moneyBackDays) fail(where, `money-back is ${facts.moneyBackDays} days, not ${m[1]}`);
-  for (const m of text.matchAll(/(\d+) days (from purchase|of access)|(\d+)-day term/gi)) { const n = +(m[1] || m[3]); if (n !== facts.termDays) fail(where, `term is ${facts.termDays} days, not ${n}`); }
+  for (const m of text.matchAll(/(\d+)[- ]day (money-back|guarantee|refund)/gi)) fail(where, `no money-back window is stated by the site (found ${m[1]}-day ${m[2]}); refund details live in the Terms`);
+  for (const m of text.matchAll(/(\d+)[- ]day (free )?trial/gi)) if (+m[1] !== facts.trialDays) fail(where, `the free trial is ${facts.trialDays} days, not ${m[1]}`);
   for (const m of text.matchAll(/(\d+)\s*months?\b/gi)) { const n = +m[1]; if (n !== facts.importMonths && n !== facts.retentionMonthsPolicy) fail(where, `${n} months matches neither import (${facts.importMonths}) nor retention (${facts.retentionMonthsPolicy}): "${snippet(text, m[0])}"`); }
   for (const m of text.matchAll(/up to (\d+) months of (past |previous |earlier )?orders|(\d+) months of (past |previous |earlier )?orders/gi)) { const n = +(m[1] || m[3]); if (n !== facts.importMonths) fail(where, `import window is ${facts.importMonths} months, not ${n}`); }
   for (const m of text.matchAll(/(\d+)[- ]hours?\b/gi)) if (+m[1] !== facts.attributionWindowHours) fail(where, `attribution window is ${facts.attributionWindowHours} hours, not ${m[1]}`);
@@ -147,10 +155,10 @@ for (const [k, v] of corpus) scan(k, v, SAMPLE_KEY.test(k));
 {
   const bad = [
     "AICC will boost your revenue.", "Increase your conversion with AICC.", "No network call at checkout.", "You will never paste a key.", "Plans from $149 a year.",
-    "A 30-day money-back guarantee.", "Import 12 months of past orders.", "Widget views this week.", "Orders after 10 purchases.", "Strong, Medium or Light links.",
-    "Our licence terms.", "Browse all 40 questions.", "We can't promise every theme or host.", "We'd rather list these than let you find out later.", "Import starts automatically after connect.", "AICC imports your past orders automatically.", "Several recommendation strategies.", "A Frequently Bought Together plugin.", "Frequently Bought Together for WooCommerce.", "Works with Shopify too.", "Past orders are imported when you connect.", "AICC automatically imports 24 months of orders.", "It imports your order history when you connect.", "There is no subscription.", "Learn from day one.", "Hand-picked per product.", "Nothing from past orders is sent until you choose.", "Independent of AICC.", "Revenue generated by AICC.", "Attribution within 48 hours.", "Up to 4 stores.", "A 14-day money-back guarantee on your first purchase.", "Install it from the WordPress plugin directory.", "SOC 2 certified.", "Used by 2,000 merchants.".replace("Used by 2,000 merchants.", "Over 2,000 stores use AICC."), "A free plan for one store.", "Your plan renews automatically.",
+    "A 30-day money-back guarantee.", "Solo is $99 a year.", "Import 12 months of past orders.", "Widget views this week.", "Orders after 10 purchases.", "Strong, Medium or Light links.",
+    "Our licence terms.", "Browse all 40 questions.", "We can't promise every theme or host.", "We'd rather list these than let you find out later.", "Import starts automatically after connect.", "AICC imports your past orders automatically.", "Several recommendation strategies.", "A Frequently Bought Together plugin.", "Frequently Bought Together for WooCommerce.", "Works with Shopify too.", "Past orders are imported when you connect.", "AICC automatically imports 24 months of orders.", "It imports your order history when you connect.", "There is no subscription.", "Learn from day one.", "Hand-picked per product.", "Nothing from past orders is sent until you choose.", "Independent of AICC.", "Revenue generated by AICC.", "Attribution within 48 hours.", "Up to 4 stores.", "A 14-day money-back guarantee on your first purchase.", "Install it from the WordPress plugin directory.", "SOC 2 certified.", "Used by 2,000 merchants.".replace("Used by 2,000 merchants.", "Over 2,000 stores use AICC."), "A free plan for one store.", "You will be automatically charged when the trial ends.",
   ];
-  const good = ["AICC is available for WooCommerce today.", "Several signals: purchase history, catalog, stock and your rules.", "The storefront bundle is headed Frequently Bought Together.", "You can import up to 24 months of order history.", "AICC offers to import your past orders. It is optional: you choose.", "If you choose to import, past orders are imported as orders only.", "A 14-day money-back guarantee on your initial plan purchase.", "Solo is $99 a year.", "Up to 24 months of past orders.", "Observations appear once you have at least 10 orders.", "Placing an order never waits on AICC.", "Straight answers, grouped by what you are trying to decide."];
+  const good = ["AICC is available for WooCommerce today.", "Several signals: purchase history, catalog, stock and your rules.", "The storefront bundle is headed Frequently Bought Together.", "You can import up to 24 months of order history.", "AICC offers to import your past orders. It is optional: you choose.", "If you choose to import, past orders are imported as orders only.", "Solo is $9.99 a month.", "Up to 24 months of past orders.", "Observations appear once you have at least 10 orders.", "Placing an order never waits on AICC.", "Straight answers, grouped by what you are trying to decide."];
   const truthSelf = selfTestProblems();
   if (truthSelf) fail("selftest", `launch-truth rules: ${truthSelf}`);
   const keep = errors.length;
@@ -217,7 +225,7 @@ for (const [k, v] of corpus) scan(k, v, SAMPLE_KEY.test(k));
 
 // ---------------------------------------------------------------- page titles and descriptions
 {
-  const price = (t) => t.replace(/\{priceSolo\}/g, "$" + facts.plans[0].price).replace(/\{priceStudio\}/g, "$" + facts.plans[1].price).replace(/\{priceAgency\}/g, "$" + facts.plans[2].price);
+  const price = (t) => t.replace(/\{priceSolo\}/g, "$" + facts.plans[0].price).replace(/\{priceGrowth\}/g, "$" + facts.plans[1].price).replace(/\{priceScale\}/g, "$" + facts.plans[2].price);
   for (const [k, m] of Object.entries(dicts.en.meta.pages)) {
     const title = price(m.title), desc = price(m.description);
     if (title.length > 60) fail(`meta.pages.${k}.title`, `${title.length} characters (max 60): "${title}"`);
@@ -274,6 +282,7 @@ if (cpDir) {
 }
 
 console.log(`content:check  strings=${corpus.length}  faq=${Object.keys(faq.items).length} active, ${Object.keys(faq.retired).length} retired  rendered pages=${rendered}  banned=${banned.length}+${SHEET_RULES.length}  parity: ${parity}`);
+if (pending.length) console.log(`LEGAL-PENDING: ${pending.length} finding(s) in legal.* / meta.pages.refund.* / ea.* (retired annual model; see docs/monthly-legal-flags.md). First: ${pending[0].slice(0, 160)}`);
 if (errors.length) {
   console.error(`FAIL: ${errors.length} problem(s)`);
   errors.slice(0, 120).forEach((e) => console.error("  " + e));

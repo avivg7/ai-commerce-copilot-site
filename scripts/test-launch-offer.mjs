@@ -145,7 +145,7 @@ function campaignChecks(mode, root) {
       check(hero.length >= 1 && hero.every(([h]) => h === want), `${l}: the Hero button "${e.hero.ctaOpen}" leads to ${want} (${hero.map((x) => x[0]).join(", ")})`);
       check(head.length >= 2 && head.every(([h]) => h === want), `${l}: the header button (desktop and menu) "${e.header.cta}" leads to ${want}`);
       const cards = [...nb(pricing).matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].filter((m) => norm(m[2].replace(/<[^>]+>/g, " ")).startsWith(norm(e.plan.ctaOpen)));
-      check(cards.length >= 4 && cards.filter((m) => /\/request-access\/\?plan=(solo|studio|agency)$/.test(m[1])).length >= 3, `${l}: Pricing: the three plan buttons and the closing band lead to ${want} (plans carry ?plan=)`);
+      check(cards.length >= 4 && cards.filter((m) => /\/request-access\/\?plan=(solo|growth|scale)$/.test(m[1])).length >= 3, `${l}: Pricing: the three plan buttons and the closing band lead to ${want} (plans carry ?plan=)`);
     }
     // prices: the regular price, read from plans.ts, with its label; no strike-through; no "was/save"
     const regular = [...pricing.matchAll(/<p class="aicc-plan__regular"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => norm(m[1].replace(/<[^>]+>/g, " ")));
@@ -214,7 +214,7 @@ function p36Guards(mode, root) {
       const arts = nb(pricing).split("<article").slice(1).map((a) => a.slice(0, a.indexOf("</article>")));
       const ok = arts.length === 3 && arts.every((a, i) => { const n = a.indexOf('class="aicc-plan__name"'), r = a.indexOf("aicc-plan__regular-line"), f = a.indexOf("aicc-plan__free-word"), c = a.search(/<a\b[^>]*class="aicc-btn/), k = a.indexOf("aicc-plan__checks"); return n >= 0 && n < r && r < f && f < c && c < k && (a.match(/<a\b[^>]*class="aicc-btn/g) || []).length === 1 && a.includes(formatPrice(PLANS[i].price, l)); });
       check(ok, `${l} ${mode}: each card reads name, regular price, ${D[l] ? ea(l).plan.freeWord : "FREE"}, ONE working button, three checks, in that order`);
-      const want = mode === "open" ? /\/request-access\/\?plan=(solo|studio|agency)$/ : new RegExp(`^/${P}#demo$`);
+      const want = mode === "open" ? /\/request-access\/\?plan=(solo|growth|scale)$/ : new RegExp(`^/${P}#demo$`);
       const hrefs = arts.map((a) => (a.match(/<a\b[^>]*class="aicc-btn[^"]*"[^>]*href="([^"]*)"|<a\b[^>]*href="([^"]*)"[^>]*class="aicc-btn/) || []).slice(1).find(Boolean));
       check(hrefs.length === 3 && hrefs.every((x) => want.test(x || "")), `${l} ${mode}: every card's one action is a real link (${mode === "open" ? "/request-access/?plan=" : "the live demo " + `/${P}#demo`}): ${hrefs.join(", ")}`);
       // hierarchy from the real CSS the build emits: FREE must be larger than the regular price, which stays at least 2rem (never a footnote); smaller type on phones
@@ -325,7 +325,7 @@ console.log("\n== VERIFY: the ordinary site plus unlisted request pages");
 // Try Live Demo (#demo, primary) and See Pricing; no card ever targets #demo or /request-access/; no inert status-only button; the trial covers one store and the paid allowance is 1 / 3 / 10 only; every link resolves.
 const CP_ORIGIN = "https://www.copilt.org";
 /** The ONLY absolute (Control Plane hosted) hrefs a page may carry, by exact path pattern: the sign-up (with an optional plan), the account area, the pricing page and the DPA. Anything else absolute is a dead-link risk. */
-const CP_ALLOW = /^https:\/\/www\.copilt\.org(\/(he|es|ru))?\/(start\/(\?plan=(solo|studio|agency))?|my-account\/|pricing\/|data-processing-addendum\/)$/;
+const CP_ALLOW = /^https:\/\/www\.copilt\.org(\/(he|es|ru))?\/(start\/(\?plan=(solo|growth|scale))?|my-account\/|pricing\/|data-processing-addendum\/)$/;
 const startOf = (l, plan) => `${CP_ORIGIN}${l === "en" ? "" : `/${l}`}/start/${plan ? `?plan=${plan}` : ""}`;
 const journeyOf = (l, plan) => `/${l === "en" ? "" : `${l}/`}get-started/${plan ? `?plan=${plan}` : ""}`; // P41: the Site journey page (a page of this export)
 const accountOf = (l) => `${CP_ORIGIN}${l === "en" ? "" : `/${l}`}/my-account/`;
@@ -368,7 +368,7 @@ function ssChecks(mode, root, initial = "coming_soon") {
       check(an.length === 2 && !/<p\b|aicc-btn--soon|data-ea-soon/.test(hero), `${l} ${tag}: the Hero has exactly its two actions (no sign-up button, no request button, no inert chip)`);
       check(/\bid="demo"/.test(h), `${l} ${tag}: the #demo target exists on Home`);
     }
-    // ---- cards (Home and Pricing), P40 premium section (docs/design/p40-pricing.md 3.1 / 3.2 / 3.3): header block, three tiers (Studio recommended), the capacity glyphs, FREE + the trial line, the ONE state control; no demo link, no date, no trial condition in a card
+    // ---- cards (Home and Pricing), P40 premium section (docs/design/p40-pricing.md 3.1 / 3.2 / 3.3): header block, three tiers (Growth recommended), the capacity glyphs, FREE + the trial line, the ONE state control; no demo link, no date, no trial condition in a card
     for (const [name, page] of [["Home", home], ["Pricing", pricing]]) {
       const cards = tiersOf(page), ended = tiersOf(page, true);
       check(cards.length === 3 && ended.length === 3, `${l} ${tag} ${name}: three live plan cards and the three closed / ordinary cards (data-ss-set="closed", shown from the registration cutoff and after the trial end)`);
@@ -383,7 +383,7 @@ function ssChecks(mode, root, initial = "coming_soon") {
       }
       cards.forEach((a, i) => {
         const plan = PLANS[i], planName = dict.pricing.plans[plan.id].name, at = a.slice(0, a.indexOf(">") + 1);
-        check(new RegExp(`data-plan="${plan.id}"`).test(at) && (plan.featured ? /aicc-tier--featured/.test(at) && /data-featured/.test(at) : !/aicc-tier--featured|data-featured/.test(at)) && new RegExp(`aria-labelledby="plan-${plan.id}"`).test(at), `${l} ${tag} ${name} ${plan.id}: ${plan.featured ? "the featured (Recommended) card" : "an ordinary card"}, labelled by its h3 (DOM order Solo, Studio, Agency)`);
+        check(new RegExp(`data-plan="${plan.id}"`).test(at) && (plan.featured ? /aicc-tier--featured/.test(at) && /data-featured/.test(at) : !/aicc-tier--featured|data-featured/.test(at)) && new RegExp(`aria-labelledby="plan-${plan.id}"`).test(at), `${l} ${tag} ${name} ${plan.id}: ${plan.featured ? "the featured (Recommended) card" : "an ordinary card"}, labelled by its h3 (DOM order Solo, Growth, Scale)`);
         const h3 = (a.match(/<h3 class="aicc-tier__name" id="plan-(\w+)"><bdi>([\s\S]*?)<\/bdi><\/h3>/) || []);
         check(h3[1] === plan.id && norm(h3[2]) === norm(planName), `${l} ${tag} ${name} ${plan.id}: the h3 is "${planName}"`);
         const badge = /<p class="aicc-tier__badge">([\s\S]*?)<\/p>/.exec(a);

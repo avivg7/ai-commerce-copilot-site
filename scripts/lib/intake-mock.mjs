@@ -43,7 +43,7 @@ export async function startMock({ dir, port = 0 }) {
       if (m === "badjson") { res.writeHead(200, { "Content-Type": "application/json" }); return res.end("{not json"); }
       if (m === "inconsistent") return json(res, 200, { open: true, mode: "paused" });
       if (m === "unknown") return json(res, 200, { open: true, mode: "maybe" });
-      return json(res, 200, { open: m === "open", mode: m, plan_options: ["solo", "studio", "agency"] });
+      return json(res, 200, { open: m === "open", mode: m, plan_options: ["solo", "growth", "scale"] });
     }
     if (p.startsWith("/wp-json/aicc/v1/access-requests")) {
       const chunks = []; let size = 0;

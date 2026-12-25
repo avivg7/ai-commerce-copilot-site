@@ -282,9 +282,9 @@ for (const l of LOCALES) {
     await page.locator("#aicc-menu-panel a[data-ea-live]:visible").first().click();
     await page.waitForURL(/request-access/); check((await path_(page)) === want, `${l}: the mobile menu button opens ${want}`);
     await ctx.close(); }
-  for (const plan of ["solo", "studio", "agency"]) { // plan cards
+  for (const plan of ["solo", "growth", "scale"]) { // plan cards
     const { ctx, page } = await view("open", `${pre(l)}/pricing/`, 1440, { locale: l });
-    const idx = ["solo", "studio", "agency"].indexOf(plan);
+    const idx = ["solo", "growth", "scale"].indexOf(plan);
     await page.locator(".aicc-plan").nth(idx).locator("a.aicc-btn").click();
     await page.waitForURL(/request-access/); const u = new URL(page.url());
     await page.waitForSelector("[data-req-state=form]");

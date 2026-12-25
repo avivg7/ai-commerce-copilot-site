@@ -106,7 +106,7 @@ const NEW = [
   ["the badge becomes a popularity claim", (ea, l) => setAt(ea, "ss.pricing.badge", { en: "Most popular", he: "הכי פופולרית", es: "El más popular", ru: "Самый популярный" }[l]), /badge is "Recommended", never a popularity/],
   ["a clock appears in the Hero support line", (ea) => setAt(ea, "ss.hero.support.oneStore", (v) => `${v} 22:00`), /clock time|short line/],
   ["a hero support line becomes a sentence", (ea) => setAt(ea, "ss.hero.support.noAuto", (v) => `${v}.`), /one short line/],
-  ["the pricing meta description loses a price token", (ea) => setAt(ea, "ss.meta.pricingDescription", (v) => v.replace("{priceStudio}", "")), /priceStudio/],
+  ["the pricing meta description loses a price token", (ea) => setAt(ea, "ss.meta.pricingDescription", (v) => v.replace("{priceGrowth}", "")), /priceGrowth/],
   ["an Israel / local time reference is added", (ea, l) => setAt(ea, "ss.terms.state", (v) => `${v} ${W[l].geo}`), /names a country or local time zone/],
   ["a date token is left unresolved", (ea) => setAt(ea, "ss.plan.regValue", "{regShort} at 00:00 UTC"), /unresolved date token/],
 ];
@@ -191,17 +191,17 @@ console.log("== end to end: copy:check on a COPY of the repo with a mutated pack
     fs.writeFileSync(en, orig);
     // P40: docs/design/ (design records that quote the pack) is the ONLY exempt doc directory: the same sentence in another doc is still a finding
     fs.mkdirSync(path.join(tmp, "docs/design"), { recursive: true });
-    fs.writeFileSync(path.join(tmp, "docs/design/zz-record.md"), "# record\n\nThe label reads: Start a free trial\n");
+    fs.writeFileSync(path.join(tmp, "docs/design/zz-record.md"), "# record\n\nThe label reads: Cancel anytime\n");
     check(run().status === 0, "a design record under docs/design/ may quote the pack (copy:check still exit 0)");
     fs.rmSync(path.join(tmp, "docs/design/zz-record.md"));
     fs.mkdirSync(path.join(tmp, "docs/cutover"), { recursive: true });
-    fs.writeFileSync(path.join(tmp, "docs/cutover/zz-note.md"), "# note\n\nThe label reads: Start a free trial\n");
+    fs.writeFileSync(path.join(tmp, "docs/cutover/zz-note.md"), "# note\n\nThe label reads: Cancel anytime\n");
     check(run().status === 1, "the same sentence in any other doc (docs/cutover) is still banned (copy:check exit 1)");
     fs.rmSync(path.join(tmp, "docs/cutover/zz-note.md"));
     // the "free trial" wording stays banned OUTSIDE the ss block (the old protection)
-    fs.writeFileSync(en, orig.replace('offerName: "Launch offer",', 'offerName: "Launch offer",\n  x: "Start a free trial",'));
+    fs.writeFileSync(en, orig.replace('offerName: "Launch offer",', 'offerName: "Launch offer",\n  x: "Cancel anytime",'));
     const r2 = run();
-    check(r2.status === 1, `"free trial" outside the ss block is still banned (copy:check exit ${r2.status})`);
+    check(r2.status === 1, `a banned phrase outside the ss block is still banned (copy:check exit ${r2.status})`);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 console.log(`\n${total - failed}/${total} checks passed`);

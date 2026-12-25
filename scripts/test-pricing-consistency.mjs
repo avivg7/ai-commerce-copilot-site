@@ -79,7 +79,7 @@ for (const l of LOCALES) {
   const t = T[l];
   for (const route of ["", "pricing/"]) {
     const r = await read(mock, `${pre(l)}/${route}`);
-    check(r.cards.length === 3 && JSON.stringify(r.cards.map((c) => c.plan)) === JSON.stringify(["solo", "studio", "agency"]), `${l} /${route}: three plan cards in the order Solo, Studio, Agency`);
+    check(r.cards.length === 3 && JSON.stringify(r.cards.map((c) => c.plan)) === JSON.stringify(["solo", "growth", "scale"]), `${l} /${route}: three plan cards in the order Solo, Growth, Scale`);
     r.cards.forEach((c, i) => {
       const pl = PLANS[i];
       check(norm(c.price) === norm(`${t.price(pl.price)} ${t.perShort}`) && norm(c.label) === norm(t.priceLabel) && norm(c.pill) === norm(t.afterOffer) && norm(c.cap) === t.paid[i] && norm(c.free) === t.free && norm(c.trial) === t.trial, `${l} /${route} ${pl.id}: "${t.price(pl.price)} ${t.perShort}" under "${t.priceLabel}" with the pill "${t.afterOffer}", "${t.paid[i]}", "${t.free}", "${t.trial}"`);
@@ -150,7 +150,7 @@ if (mockLink) {
   console.log("== the link-initial build (rebuilt at activation): same numbers, same dates, links instead of the status text");
   for (const l of LOCALES) {
     const r = await read(mockLink, `${pre(l)}/pricing/`);
-    check(r.cards.length === 3 && r.cards.every((c, i) => c.status.length === 0 && c.dates === 0 && c.links.length === 1 && /\/start\/\?plan=(solo|studio|agency)$/.test(c.links[0])) && r.dls.length === 1 && norm(r.dls[0].rows[0][2]) === T[l].reg && norm(r.dls[0].rows[1][2]) === T[l].end, `${l} link build /pricing/: three cards with one sign-up link each, no static status, no date in a card, the panel's two exact date lines`);
+    check(r.cards.length === 3 && r.cards.every((c, i) => c.status.length === 0 && c.dates === 0 && c.links.length === 1 && /\/start\/\?plan=(solo|growth|scale)$/.test(c.links[0])) && r.dls.length === 1 && norm(r.dls[0].rows[0][2]) === T[l].reg && norm(r.dls[0].rows[1][2]) === T[l].end, `${l} link build /pricing/: three cards with one sign-up link each, no static status, no date in a card, the panel's two exact date lines`);
   }
 }
 await browser.close();

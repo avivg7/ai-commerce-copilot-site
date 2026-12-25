@@ -340,7 +340,7 @@ for (const [w, h] of [[390, 844], [320, 256]]) {
   check("language button name is 'Language: English, EN' (contains its visible code as a word: WCAG 2.5.3)", (await p.getAttribute(".aicc-lang button", "aria-label")) === "Language: English, EN");
   await p.click(".aicc-lang button"); await p.focus(".aicc-lang__menu a"); await p.keyboard.press("Shift+Tab"); await p.keyboard.press("Shift+Tab"); await p.keyboard.press("Shift+Tab");
   check("language menu closes when focus leaves it", await p.evaluate(() => document.querySelector(".aicc-lang__menu").hidden));
-  check("home has no draft pills and no pending lines; hero says the new headline", await p.evaluate(() => !document.querySelector("[data-legal-draft]") && !document.querySelector("[data-pending]") && /^Sell More From Every Visit$/.test(document.querySelector("h1").textContent.replace(/\s+/g, " ").trim())));
+  check("home has no draft pills and no pending lines; hero says the new headline", await p.evaluate(() => !document.querySelector("[data-legal-draft]") && !document.querySelector("[data-pending]") && /^Smarter Recommendations\. One Simple Monthly Price\.$/.test(document.querySelector("h1").textContent.replace(/\s+/g, " ").trim())));
   await p.goto(urlFor("en", "pricing"));
   check("pricing: no draft pill on marketing content; one muted pending line pattern absent here", await p.evaluate(() => !document.querySelector("[data-legal-draft]")));
   // P40: a self-service build (<html data-ss-mode="on">) renders the premium section (kit classes aicc-tier*); every other build keeps the ordinary cards (aicc-plan*)
@@ -354,9 +354,9 @@ for (const [w, h] of [[390, 844], [320, 256]]) {
     check("pricing (self-service): the three live cards each carry exactly ONE control (a status region or a link), no 'Purchases open soon' statement while live, and no purchase link", ctl.length === 3 && ctl.every((c) => c.status + c.links === 1 && c.ordinary === 0) && (await p.$$eval("article.aicc-tier a[href*='plan=']", (e) => e.filter((a) => !/\/start\//.test(a.getAttribute("href"))).length)) === 0);
   } else {
   const btn = await p.$$eval(".aicc-plan .aicc-btn", (e) => e.map((x) => x.classList.contains("aicc-btn--primary")));
-  // Open build: only Studio's button uses the action gradient. Closed build (the default: "Purchases open soon"): the three plan statements are quiet, none uses it, and none is a link.
+  // Open build: only Growth's button uses the action gradient. Closed build (the default: "Purchases open soon"): the three plan statements are quiet, none uses it, and none is a link.
   const closedBuild = await p.evaluate(() => document.querySelectorAll(".aicc-plan [data-commerce='closed']").length === 3);
-  check(closedBuild ? "pricing (checkout closed): the three plan buttons are 'Purchases open soon' statements, not links, and none uses the action gradient" : "pricing: only Studio's button uses the action gradient",
+  check(closedBuild ? "pricing (checkout closed): the three plan buttons are 'Purchases open soon' statements, not links, and none uses the action gradient" : "pricing: only Growth's button uses the action gradient",
     closedBuild ? btn.join() === "false,false,false" && (await p.$$eval(".aicc-plan a[href*='plan=']", (e) => e.length)) === 0 : btn.join() === "false,true,false");
   }
   await p.goto(urlFor("en", "privacy"));
@@ -634,7 +634,7 @@ for (const route of ["", "product"]) {
     await p.waitForTimeout(300);
     check("loop strip[home]: the Control step opens the Control tab of the workspace", await p.evaluate(() => document.getElementById("ws-t-control").getAttribute("aria-selected") === "true" && location.hash === "#workspace"));
     const f = await p.evaluate(() => ({ conf: document.querySelector(".aicc-pricing-confidence")?.textContent.replace(/\s+/g, " ").trim(), inHero: !!document.querySelector(".aicc-hero .aicc-hero__confidence, .aicc-hero .aicc-pricing-confidence"), heroText: document.querySelector(".aicc-hero").innerText, inPricing: !!document.querySelector("[aria-labelledby=pricing-title] .aicc-pricing-confidence") }));
-    check(`conversion pass: price, guarantee and renewal facts sit under the pricing cards, not in the hero (${f.conf})`, /Plans from \$99 a year/.test(f.conf) && /14-day money-back guarantee on your initial plan purchase/.test(f.conf) && /No automatic renewal/.test(f.conf) && f.inPricing && !f.inHero && !/money-back|automatic renewal|a year/i.test(f.heroText), JSON.stringify(f));
+    check(`conversion pass: price, guarantee and renewal facts sit under the pricing cards, not in the hero (${f.conf})`, /From \$9\.99 a month/.test(f.conf) && /30-day free trial, no credit card needed/.test(f.conf) && /No sales commission/.test(f.conf) && f.inPricing && !f.inHero && !/money-back|automatic renewal|a year/i.test(f.heroText), JSON.stringify(f));
   }
   await ctx.close();
 }
@@ -643,7 +643,7 @@ for (const route of ["", "product"]) {
   const [ctx, p] = await fresh();
   await p.goto(urlFor("en", ""));
   const h = await p.evaluate(() => ({ h1: document.querySelector("h1").textContent.replace(/\s+/g, " ").trim(), lead: document.querySelector(".aicc-hero-lead").textContent.replace(/\s+/g, " ").trim(), eyebrow: document.querySelector(".aicc-hero .aicc-eyebrow, .aicc-hero [class*=eyebrow]")?.textContent.trim(), note: document.querySelector(".aicc-hero-disclosure, .aicc-hero__copy [class*=disclosure]")?.textContent.replace(/\s+/g, " ").trim() ?? null, guarantee: /guarantee/i.test(document.querySelector(".aicc-hero__copy").textContent), ctas: [...document.querySelectorAll(".aicc-hero .aicc-hero-actions a, .aicc-hero .aicc-hero-actions button")].map((x) => x.textContent.trim()), hrefs: [...document.querySelectorAll(".aicc-hero .aicc-hero-actions a")].map((x) => x.getAttribute("href")), hasDemoTrigger: !!document.querySelector(".aicc-hero .aicc-hero-actions [data-aicc-demo-trigger]") }));
-  check(`home hero (P24, owner decision): approved headline (no period), one-sentence subtitle, NO disclosure line, availability and the two CTAs: Try Live Demo -> #demo (the interactive demo, not the video modal), See Pricing -> /pricing/ (${h.ctas.join(" | ")})`, h.h1 === "Sell More From Every Visit" && h.lead === "Automate your merchandising and uncover hidden revenue with an AI copilot you fully control." && h.note === null && h.guarantee === false && /available for woocommerce/i.test(h.eyebrow) && h.ctas.join("|") === "Try Live Demo|See Pricing" && h.hrefs.length === 2 && h.hrefs[0] === "#demo" && /\/pricing\/$/.test(h.hrefs[1]) && !h.hasDemoTrigger, JSON.stringify(h));
+  check(`home hero (P24, owner decision): approved headline (no period), one-sentence subtitle, NO disclosure line, availability and the two CTAs: Try Live Demo -> #demo (the interactive demo, not the video modal), See Pricing -> /pricing/ (${h.ctas.join(" | ")})`, h.h1 === "Smarter Recommendations. One Simple Monthly Price." && h.lead === "Turn your WooCommerce store data into product recommendations you can see, explain and control." && h.note === null && h.guarantee === false && /ai-powered product recommendations that help ecommerce businesses sell more/i.test(h.eyebrow) && h.ctas.join("|") === "Try Live Demo|See Pricing" && h.hrefs.length === 2 && h.hrefs[0] === "#demo" && /\/pricing\/$/.test(h.hrefs[1]) && !h.hasDemoTrigger, JSON.stringify(h));
   const o = await p.evaluate(() => ({ titles: [...document.querySelectorAll(".aicc-pillars h3, .aicc-pillars [class*=title]")].map((x) => x.textContent.trim()), order: [...document.querySelectorAll("main > section[id], main > .aicc-section[id]")].map((x) => x.id) }));
   check(`home order: three merchant outcomes first (${o.titles.join(" | ")})`, o.titles.slice(0, 3).join("|") === "Help shoppers discover more|Merchandise less by hand|Stay in control", JSON.stringify(o));
   const ord = await p.evaluate(() => ["demo", "workspace", "why", "how-it-works"].map((id) => document.getElementById(id)?.getBoundingClientRect().top + scrollY));
@@ -943,7 +943,7 @@ for (const [route, contrast] of [["", false], ["", true], ["pricing", false], ["
     check(`plan finder: "${v}" shows "${e}" at once (no blur needed) and marks the field invalid`, re.test(e) && (await p.$eval("#plan-stores", (x) => x.getAttribute("aria-invalid"))) === "true", e);
   }
   await p.fill("#plan-stores", "2");
-  check("plan finder: 2 stores suggests Studio", /Studio/.test(await p.$eval("main", (m) => m.textContent)) && (await p.$$("#plan-stores-error")).length === 0);
+  check("plan finder: 2 stores suggests Growth", /Growth/.test(await p.$eval("main", (m) => m.textContent)) && (await p.$$("#plan-stores-error")).length === 0);
   await ctx.close();
 }
 // 24. Tabs: the workspace keeps its height when you switch tabs (wide screens); hidden panels are inert; panels are focusable; secondary buttons have a visible border
@@ -1032,8 +1032,8 @@ for (const [route, contrast] of [["", false], ["", true], ["pricing", false], ["
   check(`faq search[he]: an ASCII apostrophe finds what the geresh finds ("וידג'ט" ${he2} vs "וידג׳ט" ${he1})`, he1 > 0 && he2 === he1, `${he1} ${he2}`);
   const ru1 = await count("ru", "лицензия");
   check(`faq search[ru]: "лицензия" finds "лицензионный" through the stem fallback (${ru1} questions)`, ru1 > 0, String(ru1));
-  const ru2 = await count("ru", "продлить");
-  check(`faq search[ru]: "продлить" finds "продление" (${ru2} questions)`, ru2 > 0, String(ru2));
+  const ru2 = await count("ru", "магазинов");
+  check(`faq search[ru]: "магазинов" finds "магазин" (${ru2} questions)`, ru2 > 0, String(ru2));
   const es1 = await count("es", "politica"); const es2 = await count("es", "política");
   check(`faq search[es]: accent-insensitive ("politica" ${es1} = "política" ${es2})`, es1 > 0 && es1 === es2, `${es1} ${es2}`);
   const en0 = await count("en", "zzzzqqqq");
@@ -1173,11 +1173,11 @@ for (const w of [1280, 390, 320]) {
     heroBottom: Math.round(document.querySelector(".aicc-hero").getBoundingClientRect().bottom),
     words: document.querySelector(".aicc-hero__copy").textContent.trim().split(/\s+/).length,
   }));
-  check(`hero (P24): "Available for WooCommerce", the approved H1, ONE subtitle sentence, the two CTAs; no disclosure line, no category line, nothing else competing, in that order (${h.words} words in the copy column)`,
-    h.eyebrow?.toLowerCase() === "available for woocommerce" && h.h1 === "Sell More From Every Visit" && h.paras === 1 && h.lead === "Automate your merchandising and uncover hidden revenue with an AI copilot you fully control." &&
+  check(`hero (monthly model): the approved positioning line, the approved H1, ONE subtitle sentence, the two CTAs; no disclosure line, no category line, nothing else competing, in that order (${h.words} words in the copy column)`,
+    h.eyebrow === "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More" && h.h1 === "Smarter Recommendations. One Simple Monthly Price." && h.paras === 1 && h.lead === "Turn your WooCommerce store data into product recommendations you can see, explain and control." &&
     h.note === null &&
-    h.ctas.join("|") === "Try Live Demo|See Pricing" && h.category === null && h.conf.length === 0 && h.words <= 50 &&
-    h.order.join(",") === "aicc-hero__kicker,aicc-hero-title,aicc-hero-lead,aicc-hero-actions", JSON.stringify(h));
+    h.ctas.join("|") === "Try Live Demo|See Pricing" && h.category === null && h.conf.length === 0 && h.words <= 70 &&
+    h.order.join(",") === "aicc-hero__kicker,aicc-hero-title,aicc-hero-lead,aicc-hero-actions,aicc-hero-facts", JSON.stringify(h));
   check(`pillars strip: three pillars with one line each and anchor links, right after the hero and before the demo (${h.strip.join(" / ")}; ${h.stripLinks.join(" ")})`, h.strip.length === 3 && h.stripLinks.join() === "#demo,#workspace,#demo" && h.stripBeforeDemo);
   await p.evaluate(() => document.querySelector("#demo").scrollIntoView()); await p.waitForSelector(".aicc-fbt input[type=checkbox]", { state: "attached", timeout: 8000 });
   check(`demo section: titled "See what each recommendation is based on." (not the Frequently Bought Together category line); the widget inside keeps its own heading`, h.demoTitle === "See what each recommendation is based on." && /Frequently Bought Together/.test(await p.evaluate(() => document.querySelector(".aicc-fbt")?.textContent || "")), h.demoTitle);
@@ -1283,13 +1283,13 @@ for (const w of [1280, 390, 320]) {
       for (const [path, search, plan, finder] of links) {
         n++;
         if (path !== `${pref(l)}/my-account/`) bad.push(`${r || "home"}: ${path}${search}`);
-        if (plan || finder) { plans.push(search); if (!/^\?plan=(solo|studio|agency)$/.test(search)) bad.push(`${r || "home"}: plan button ${path}${search}`); } else if (search) bad.push(`${r || "home"}: unexpected query ${path}${search}`);
+        if (plan || finder) { plans.push(search); if (!/^\?plan=(solo|growth|scale)$/.test(search)) bad.push(`${r || "home"}: plan button ${path}${search}`); } else if (search) bad.push(`${r || "home"}: unexpected query ${path}${search}`);
       }
     }
     // Open build: the plan buttons choose a plan (?plan=...). Closed build (the default, "Purchases open soon"): NO plan link exists anywhere, and the plan cards carry the closed statement instead.
     await p.goto(urlFor(l, "pricing"));
     const closedCards = await p.evaluate(() => document.querySelectorAll("article.aicc-plan [data-commerce='closed'], article.aicc-tier--standard [data-commerce='closed']").length);
-    check(`account links (${l}): all ${n} links go to ${pref(l)}/my-account/ (plan buttons with ?plan=solo|studio|agency: ${plans.length}; ${closedCards ? "checkout CLOSED: " + closedCards + " plan statements" : "checkout open"})`,
+    check(`account links (${l}): all ${n} links go to ${pref(l)}/my-account/ (plan buttons with ?plan=solo|growth|scale: ${plans.length}; ${closedCards ? "checkout CLOSED: " + closedCards + " plan statements" : "checkout open"})`,
       n >= 20 && bad.length === 0 && (closedCards ? plans.length === 0 && closedCards === 3 : plans.length >= 3), bad.slice(0, 5).join("; "));
   }
   await ctx.close();

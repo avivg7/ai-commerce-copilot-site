@@ -17,7 +17,7 @@ import path from "node:path";
 const jiti = createJiti(process.cwd() + "/x.mjs", { alias: { "@": path.join(process.cwd(), "src") }, moduleCache: false });
 const m = await jiti.import(path.join(process.cwd(), "src/lib/site.ts"));
 const out = {};
-for (const l of ["en", "he", "es", "ru"]) { out[l] = { start: m.getStartedUrl(l), solo: m.planUrl("solo", l), studio: m.planUrl("studio", l), agency: m.planUrl("agency", l) }; }
+for (const l of ["en", "he", "es", "ru"]) { out[l] = { start: m.getStartedUrl(l), solo: m.planUrl("solo", l), growth: m.planUrl("growth", l), scale: m.planUrl("scale", l) }; }
 console.log(JSON.stringify({ site: m.SITE_URL, urls: out }));
 `;
 function evalSite(env) {
@@ -32,7 +32,7 @@ const all = (o) => Object.values(o.urls).flatMap((u) => Object.values(u));
 const prod = evalSite({});
 ok(prod.site === "https://www.copilt.org", "production build: SITE_URL defaults to https://www.copilt.org", prod.site);
 ok(prod.urls.en.start === "https://www.copilt.org/my-account/" && prod.urls.he.start === "https://www.copilt.org/he/my-account/" && prod.urls.es.start === "https://www.copilt.org/es/my-account/" && prod.urls.ru.start === "https://www.copilt.org/ru/my-account/", "production build: account URLs unchanged (en unprefixed, he/es/ru prefixed)", JSON.stringify(prod.urls));
-ok(prod.urls.en.solo === "https://www.copilt.org/my-account/?plan=solo" && prod.urls.he.agency === "https://www.copilt.org/he/my-account/?plan=agency", "production build: plan buttons keep ?plan=<id>", JSON.stringify(prod.urls.en));
+ok(prod.urls.en.solo === "https://www.copilt.org/my-account/?plan=solo" && prod.urls.he.scale === "https://www.copilt.org/he/my-account/?plan=scale", "production build: plan buttons keep ?plan=<id>", JSON.stringify(prod.urls.en));
 const prodExplicit = evalSite({ SITE_URL: "https://www.copilt.org" });
 ok(JSON.stringify(prodExplicit.urls) === JSON.stringify(prod.urls), "production build with SITE_URL=https://www.copilt.org explicitly set is identical to the default");
 
@@ -40,7 +40,7 @@ ok(JSON.stringify(prodExplicit.urls) === JSON.stringify(prod.urls), "production 
 const stage = evalSite({ SITE_URL: "https://stage.copilt.org" });
 ok(all(stage).every((u) => u.startsWith("https://stage.copilt.org/")), "stage build (SITE_URL=https://stage.copilt.org): all 16 account/plan URLs are on the staging host", JSON.stringify(stage.urls.en));
 ok(!all(stage).some((u) => /www\.copilt\.org|\/\/copilt\.org/.test(u)), "stage build: no account/plan URL names a production host");
-ok(stage.urls.en.start === "https://stage.copilt.org/my-account/" && stage.urls.he.solo === "https://stage.copilt.org/he/my-account/?plan=solo" && stage.urls.ru.studio === "https://stage.copilt.org/ru/my-account/?plan=studio", "stage build: same shape as production (en unprefixed, he/es/ru prefixed, ?plan= kept)", JSON.stringify(stage.urls.he));
+ok(stage.urls.en.start === "https://stage.copilt.org/my-account/" && stage.urls.he.solo === "https://stage.copilt.org/he/my-account/?plan=solo" && stage.urls.ru.growth === "https://stage.copilt.org/ru/my-account/?plan=growth", "stage build: same shape as production (en unprefixed, he/es/ru prefixed, ?plan= kept)", JSON.stringify(stage.urls.he));
 const stageSlash = evalSite({ SITE_URL: "https://stage.copilt.org/" });
 ok(stageSlash.urls.en.start === "https://stage.copilt.org/my-account/", "a trailing slash on SITE_URL does not produce //my-account/", stageSlash.urls.en.start);
 

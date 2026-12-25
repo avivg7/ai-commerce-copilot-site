@@ -94,7 +94,7 @@ export const SS_REG_PATHS = ["ss.plan.regValue"];
 export const SS_DATE_PATHS = { "plan.regValue": ["regShort"], "plan.endValue": ["until"], "launch.regNote": ["regLast"], "pricing.strikeNote": ["until"] }; // P41: the strike disclosure (strike variant only) carries the offer end ADJACENT to the claim (memo variant B)
 /** The ONLY strings that may make the "no automatic conversion to a paid plan" claim (P40: the launch panel fact replaces the card check and the terms line; the hero support line is unchanged). */
 export const SS_NOAUTO_PATHS = ["launch.fact.noAuto", "hero.support.noAuto"];
-export const SS_PAID_STORES = [1, 3, 10]; // the Backend allowance table: AICC_LM_Early_Access::PLAN_SEATS (trial: 1)
+export const SS_PAID_STORES = [1, 2, 10]; // the Backend allowance table: AICC_LM_Early_Access::PLAN_SEATS (trial: 1)
 /** Inclusive line range (0-based indexes of `text.split("\n")`) of the top-level `  ss: {` block of a campaign file, as a Set; empty when the file has none. */
 export function ssBlockLines(text) {
   // P41: the self-service presentation is two top-level blocks of a campaign pack: `ss:` (the pricing controls, the strings the Control Plane mirrors) and `journey:` (the /get-started/ page, Site only); both may say "free trial"
@@ -130,7 +130,7 @@ export function ssDisclosureProblems(locale, ea, step = 0, raw = null) {
   if (!ss) return [`${locale}: ea.ss (the self-service block) is missing`];
   const KEYS = ["bar.label", "bar.text", "bar.link", "cta.start", "cta.purchase", "cta.closed", "cta.choosePlan", "cta.waitlist", "cta.how",
     "state.closedNote", "state.closedPaidNote", "state.line.soon", "state.line.paused", "state.line.open", "state.line.waitlist", "state.demo",
-    "pricing.title", "pricing.lead", "pricing.titleClosed", "pricing.leadClosed", "pricing.fit.solo", "pricing.fit.studio", "pricing.fit.agency", "pricing.badge", "pricing.priceLabel", "pricing.per", "pricing.perShort", "pricing.afterOffer", "pricing.strikeLabel", "pricing.strikeNote", "pricing.strikeSr", "pricing.free", "pricing.trial", "pricing.incl",
+    "pricing.title", "pricing.lead", "pricing.titleClosed", "pricing.leadClosed", "pricing.fit.solo", "pricing.fit.growth", "pricing.fit.scale", "pricing.badge", "pricing.priceLabel", "pricing.per", "pricing.perShort", "pricing.afterOffer", "pricing.strikeLabel", "pricing.strikeNote", "pricing.strikeSr", "pricing.free", "pricing.trial", "pricing.incl",
     "plan.paidOne", "plan.paidMany", "plan.datesLabel", "plan.regLabel", "plan.regValue", "plan.endLabel", "plan.endValue",
     "launch.tag", "launch.sub", "launch.regNote", "launch.endNote", "launch.fact.store", "launch.fact.payment", "launch.fact.noAuto", "launch.foot.paid", "launch.foot.paidOpen",
     "hero.badge", "hero.supportLabel", "hero.support.noPayment", "hero.support.oneStore", "hero.support.noAuto", "band.lead", "link", "meta.pricingDescription", "terms.label", "terms.state"];
@@ -204,7 +204,7 @@ export function ssDisclosureProblems(locale, ea, step = 0, raw = null) {
   // the closed header must not keep promising a trial that cannot be started: it names no free offer in its title (the lead says registration has closed)
   if (/free|בחינם|gratis|бесплатн/i.test(at("pricing.titleClosed"))) problems.push(`${locale}: ea.ss.pricing.titleClosed must not advertise a free offer (registration has closed)`);
   // the pricing meta description: the trial in one sentence, payment qualified, the three prices as tokens, paid purchases not open
-  { const m = nb(at("meta.pricingDescription")); for (const t of ["{priceSolo}", "{priceStudio}", "{priceAgency}"]) if (!m.includes(t)) problems.push(`${locale}: ea.ss.meta.pricingDescription must carry ${t}`); if (!m.toLowerCase().includes(nb(W.pay).toLowerCase()) || !W.trial.test(m)) problems.push(`${locale}: ea.ss.meta.pricingDescription must say "${W.pay}" together with the trial`); }
+  { const m = nb(at("meta.pricingDescription")); for (const t of ["{priceSolo}", "{priceGrowth}", "{priceScale}"]) if (!m.includes(t)) problems.push(`${locale}: ea.ss.meta.pricingDescription must carry ${t}`); if (!m.toLowerCase().includes(nb(W.pay).toLowerCase()) || !W.trial.test(m)) problems.push(`${locale}: ea.ss.meta.pricingDescription must say "${W.pay}" together with the trial`); }
   // the Recommended badge is a purpose label, never "most popular"/"best" (no popularity or ranking claim; the EA rules ban the superlatives block-wide)
   if (/popular|best|#1|top|mejor|popular|лучш|популярн|הכי|פופולר/i.test(at("pricing.badge"))) problems.push(`${locale}: ea.ss.pricing.badge is "Recommended", never a popularity or ranking claim`);
   // short support lines (one line each)
@@ -418,10 +418,10 @@ export const EA_EXEMPT_LINE = /^\s*(guarantee|auto|plugin):\s*\{/;
 export const SS_AUTO_OK_PATHS = ["pricing.strikeNote"];
 /** The memo's wording of the planned-price copy (compliance memo s.4), per language: what each string must carry. */
 export const SS_STRIKE_WORDS = {
-  en: { label: /planned regular annual price after the launch offer, not a current or past price/i, note: /nothing has been charged at this price yet.*trial access ends.*no payment method needed.*nothing is charged automatically/i, sr: /planned price after the launch offer, not currently charged/i, after: /planned to start after the launch offer/i },
-  he: { label: /מחיר שנתי מתוכנן לאחר הצעת ההשקה, לא מחיר נוכחי או קודם/, note: /עדיין לא חויב אף אחד.*הגישה לניסיון מסתיימת.*אין צורך באמצעי תשלום.*לא מחויב אוטומטית/, sr: /מתוכנן לאחר הצעת ההשקה, לא מחויב כרגע/, after: /מתוכנן להתחיל אחרי הצעת ההשקה/ },
-  es: { label: /precio anual previsto después de la oferta de lanzamiento, no un precio actual ni pasado/i, note: /todavía no se ha cobrado nada.*el acceso de prueba termina.*no hace falta método de pago.*no se cobra nada automáticamente/i, sr: /previsto después de la oferta de lanzamiento, no se cobra actualmente/i, after: /previsto para empezar después de la oferta de lanzamiento/i },
-  ru: { label: /планируемая годовая цена после предложения в честь запуска, не текущая и не прежняя цена/i, note: /пока ничего не списывалось.*пробный доступ заканчивается.*способ оплаты не нужен.*автоматически ничего не списывается/i, sr: /планируемая цена после предложения в честь запуска, сейчас не взимается/i, after: /планируется начать после предложения в честь запуска/i },
+  en: { label: /planned regular monthly price after the launch offer, not a current or past price/i, note: /nothing has been charged at this price yet.*trial access ends.*no payment method needed.*nothing is charged automatically/i, sr: /planned price after the launch offer, not currently charged/i, after: /planned to start after the launch offer/i },
+  he: { label: /מחיר חודשי מתוכנן לאחר הצעת ההשקה, לא מחיר נוכחי או קודם/, note: /עדיין לא חויב אף אחד.*הגישה לניסיון מסתיימת.*אין צורך באמצעי תשלום.*לא מחויב אוטומטית/, sr: /מתוכנן לאחר הצעת ההשקה, לא מחויב כרגע/, after: /מתוכנן להתחיל אחרי הצעת ההשקה/ },
+  es: { label: /precio mensual previsto después de la oferta de lanzamiento, no un precio actual ni pasado/i, note: /todavía no se ha cobrado nada.*el acceso de prueba termina.*no hace falta método de pago.*no se cobra nada automáticamente/i, sr: /previsto después de la oferta de lanzamiento, no se cobra actualmente/i, after: /previsto para empezar después de la oferta de lanzamiento/i },
+  ru: { label: /планируемая месячная цена после предложения в честь запуска, не текущая и не прежняя цена/i, note: /пока ничего не списывалось.*пробный доступ заканчивается.*способ оплаты не нужен.*автоматически ничего не списывается/i, sr: /планируемая цена после предложения в честь запуска, сейчас не взимается/i, after: /планируется начать после предложения в честь запуска/i },
 };
 /**
  * The forbidden price words of the compliance memo (s.4 "Avoid"), in all four languages: was / previously / original / save / worth / normally / "regular price" ALONE (a "regular price" must be the PLANNED regular price) and the Hebrew "מחיר מקורי" /
@@ -430,10 +430,10 @@ export const SS_STRIKE_WORDS = {
 export function priceWordProblems(locale, text) {
   const t = String(text), bad = [];
   const rules = {
-    en: [[/\b(was|previously|originally|formerly|worth|normally|usually|savings?|saves?|saving|discount(ed)?|reduced)\b/i, "price-advantage word"], [/\boriginal price\b/i, "original price"], [/(?<!planned )\bregular (annual )?prices?\b/i, "regular price without \"planned\""]],
-    he: [[/מחיר מקורי|מחיר קודם|היה |במקום |חיסכון|שווה |בדרך כלל/, "price-advantage word"], [/רגיל|מקורי/, "regular / original wording (use the planned annual price after the launch offer)"]],
-    es: [[/\b(antes|anteriormente|originalmente|ahorr[aeo]\w*|vale|normalmente|habitualmente|descuento|rebaj\w+)\b/i, "price-advantage word"], [/precio original/i, "original price"], [/\bregular(es)?\b|ordinari[oa]s?|habitual(es)?/i, "regular / ordinary wording (use the planned annual price after the launch offer)"]],
-    ru: [[/(?<![а-яё])(было|раньше|ранее|эконом[а-яё]*|стоит|обычно|скидк[а-яё]*)(?![а-яё])/i, "price-advantage word"], [/(?<![а-яё])(первоначальн|исходн)[а-яё]+ цен[а-яё]+/i, "original price"], [/(?<![а-яё])(обычн|привычн|стандартн)[а-яё]*/i, "regular / usual wording (use the planned annual price after the launch offer)"]],
+    en: [[/\b(was|previously|originally|formerly|worth|normally|usually|savings?|saves?|saving|discount(ed)?|reduced)\b/i, "price-advantage word"], [/\boriginal price\b/i, "original price"], [/(?<!planned )\bregular (annual |monthly )?prices?\b/i, "regular price without \"planned\""]],
+    he: [[/מחיר מקורי|מחיר קודם|היה |במקום |חיסכון|שווה |בדרך כלל/, "price-advantage word"], [/רגיל|מקורי/, "regular / original wording (use the planned monthly price after the launch offer)"]],
+    es: [[/\b(antes|anteriormente|originalmente|ahorr[aeo]\w*|vale|normalmente|habitualmente|descuento|rebaj\w+)\b/i, "price-advantage word"], [/precio original/i, "original price"], [/\bregular(es)?\b|ordinari[oa]s?|habitual(es)?/i, "regular / ordinary wording (use the planned monthly price after the launch offer)"]],
+    ru: [[/(?<![а-яё])(было|раньше|ранее|эконом[а-яё]*|стоит|обычно|скидк[а-яё]*)(?![а-яё])/i, "price-advantage word"], [/(?<![а-яё])(первоначальн|исходн)[а-яё]+ цен[а-яё]+/i, "original price"], [/(?<![а-яё])(обычн|привычн|стандартн)[а-яё]*/i, "regular / usual wording (use the planned monthly price after the launch offer)"]],
   }[locale] || [];
   for (const [re, why] of rules) { const m = t.match(re); if (m) bad.push(`${why} "${m[0]}"`); }
   return bad.length ? `uses forbidden price wording: ${bad.join("; ")}` : "";

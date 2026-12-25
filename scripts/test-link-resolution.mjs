@@ -39,7 +39,7 @@ for (const f of htmlFiles) {
     else if (href.startsWith("/")) u = href;
     else { bad.push(`${rel}: relative or odd href ${href}`); continue; }
     const [pp, frag] = [u.split(/[?#]/)[0], (u.split("#")[1] || "")];
-    if (/get-started/.test(pp) && !langItem) { const pref = (rel.match(/^(he|es|ru)\//) || [, "en"])[1]; const want = new RegExp(`^${pref === "en" ? "" : `/${pref}`}/get-started/(\\?plan=(solo|studio|agency))?$`); if (!want.test(u)) bad.push(`${rel}: journey link ${u} is not the ${pref} journey page (language prefix, plan only)`); else journeyLinks.set(pref, (journeyLinks.get(pref) || 0) + 1); }
+    if (/get-started/.test(pp) && !langItem) { const pref = (rel.match(/^(he|es|ru)\//) || [, "en"])[1]; const want = new RegExp(`^${pref === "en" ? "" : `/${pref}`}/get-started/(\\?plan=(solo|growth|scale))?$`); if (!want.test(u)) bad.push(`${rel}: journey link ${u} is not the ${pref} journey page (language prefix, plan only)`); else journeyLinks.set(pref, (journeyLinks.get(pref) || 0) + 1); }
     if (/^\/(_next|brand-kit|og|fonts|demo)\//.test(pp) || /\.[a-z0-9]{2,5}$/i.test(pp)) { if (!fs.existsSync(path.join(DIR, pp))) bad.push(`${rel}: missing file ${pp}`); continue; }
     const target = pp === "/" ? path.join(DIR, "index.html") : pageFile(pp);
     if (target) { if (frag && !idsOf(target).has(decodeURIComponent(frag))) bad.push(`${rel}: ${pp}#${frag} has no target element`); continue; }

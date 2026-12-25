@@ -3,7 +3,7 @@
 //     (exports built with NEXT_PUBLIC_AICC_SELFSERVICE=on and the launch-offer switch unset | announce | open; --ss-link: the ANNOUNCE build made with NEXT_PUBLIC_AICC_SS_INITIAL=link;
 //      --port-base: the four local servers listen on n .. n+3)
 // P39 matrix. Static HTML of the default (coming_soon) build: every plan card carries the plain status text "Free trial registration opens soon" (<p role="status">), no sign-up link or button. A real link
-// `/<lang>/start/?plan=<solo|studio|agency>` exists ONLY after the status answer open (label "Start free trial") or waitlist ("Join the waitlist"); closed_cutoff / paused / off show plain text; every failed or invalid
+// `/<lang>/start/?plan=<solo|growth|scale>` exists ONLY after the status answer open (label "Start free trial") or waitlist ("Join the waitlist"); closed_cutoff / paused / off show plain text; every failed or invalid
 // answer (404, 500, malformed JSON, dropped, inconsistent, unknown mode) keeps the build's static state. The link build (initial=link) keeps its static link under failures.
 // * layout + screenshots: Home and Pricing in four languages at 1440 and 390 px (Hebrew right-to-left: no overflow, logical properties, icon/text order), the Hero shows Try Live Demo and See Pricing;
 // * the state matrix in the browser for both builds, one request per page load, no cookie, no hydration error; the Hero, the demo links and "Sign in" are identical in every state; no signup control ever targets #demo or /start/ while sign-up is not known to work;
@@ -131,7 +131,7 @@ for (const initial of ["coming_soon", "link"]) {
     check(errors.length === 0, `${tag}: no hydration or script error on the page (${errors.slice(0, 1).join("; ") || "none"})`);
     const calls = m.calls("/signup/status", "GET");
     check(calls.length === 1 && calls[0].headers.cookie === "", `${tag}: exactly ONE status request, no cookie sent (credentials omitted)`);
-    if (kind === "link") check(cs.every((c, i) => c.link.length === 1 && c.st.length === 0 && c.link[0].text.startsWith(label) && c.link[0].href === startOf("en", PLANS[i].id) && c.link[0].h >= 44 && c.link[0].state === (answer === "open" || answer === "waitlist" ? answer : "static") && c.link[0].cls.includes(PLANS[i].featured ? "aicc-btn--primary" : "aicc-btn--outline")), `${tag}: every card has ONE real link to /start/?plan=<id> labelled "${label}" (>= 44 px tall, Studio primary, the others outline)${["open", "waitlist"].includes(answer) ? "" : " (the static link of a build made after activation)"}`);
+    if (kind === "link") check(cs.every((c, i) => c.link.length === 1 && c.st.length === 0 && c.link[0].text.startsWith(label) && c.link[0].href === startOf("en", PLANS[i].id) && c.link[0].h >= 44 && c.link[0].state === (answer === "open" || answer === "waitlist" ? answer : "static") && c.link[0].cls.includes(PLANS[i].featured ? "aicc-btn--primary" : "aicc-btn--outline")), `${tag}: every card has ONE real link to /start/?plan=<id> labelled "${label}" (>= 44 px tall, Growth primary, the others outline)${["open", "waitlist"].includes(answer) ? "" : " (the static link of a build made after activation)"}`);
     else if (kind === "info") check(cs.every((c, k) => isInfo(c, "en", k, kind0 === "static" ? "static" : answer) && !/\/start\//.test(c.link[0].href)), `${tag}: every card is the information link "${label}" to /get-started/?plan=<id> (>= 44 px tall; no /start/, no inert pill)`);
     else check(cs.every((c) => c.link.length === 0 && c.btns === 0 && c.st.length === 1 && c.st[0].tag === "P" && c.st[0].text === label && c.st[0].note.length > 10 && c.st[0].role === null && !c.st[0].insideAction && !/aicc-btn/.test(c.st[0].cls) && c.st[0].tabindex === null && c.st[0].cursor !== "pointer"), `${tag}: every card shows the non-interactive closed STATUS "${label}" with its explanation: no link, no button, not inside an action, not focusable`);
     // no card carries a demo link or a date; the Hero, "Sign in" and the demo links never change
@@ -347,7 +347,7 @@ for (const l of LOCALES) {
   await page.waitForTimeout(250);
   const r = await page.evaluate(() => { const f = document.querySelector("#plan-stores").closest("form"); return { a: [...f.querySelectorAll("a.aicc-btn")].map((e) => e.getAttribute("href")), soon: f.querySelectorAll(".aicc-btn--soon").length, st: [...f.querySelectorAll("p.aicc-pstatus .aicc-pstatus__label")].map((e) => e.innerText.trim()), dates: f.querySelectorAll("[data-ss-date], [data-ss-dates]").length, cap: (f.querySelector("[data-ss-finder-cap]") || { innerText: "" }).innerText.trim(), text: f.innerText.replace(/\s+/g, " ") }; });
   const ss = D[l].ea.ss, conds = [ss.launch.fact.store, ss.launch.fact.payment, ss.launch.fact.noAuto, ss.plan.regLabel, ss.plan.endLabel].map((x) => x.replace(/\u00a0/g, " "));
-  check(r.a.length === 1 && r.a[0] === journeyOf(l, "studio") && r.soon === 0 && r.st.length === 0 && r.dates === 0 && r.cap === ss.plan.paidMany.replace("{n}", "3") && conds.every((c) => !r.text.includes(c)) && !/UTC|Dec 2|2026/.test(r.text), `${l}: 2 stores -> ${D[l].pricing.plans.studio.name}: the finder shows the plan, its paid capacity ("${ss.plan.paidMany.replace("{n}", "3")}") and the information link only (no date, no trial condition, no inert chip)`);
+  check(r.a.length === 1 && r.a[0] === journeyOf(l, "growth") && r.soon === 0 && r.st.length === 0 && r.dates === 0 && r.cap === ss.plan.paidMany.replace("{n}", "3") && conds.every((c) => !r.text.includes(c)) && !/UTC|Dec 2|2026/.test(r.text), `${l}: 2 stores -> ${D[l].pricing.plans.growth.name}: the finder shows the plan, its paid capacity ("${ss.plan.paidMany.replace("{n}", "3")}") and the information link only (no date, no trial condition, no inert chip)`);
   await ctx.close();
 }
 for (const l of ["en", "he"]) {
@@ -355,7 +355,7 @@ for (const l of ["en", "he"]) {
   await page.locator("#plan-stores").fill("2");
   await page.waitForTimeout(250);
   const r = await page.evaluate(() => { const f = document.querySelector("#plan-stores").closest("form"); return { a: [...f.querySelectorAll("a.aicc-btn")].map((e) => e.getAttribute("href")), soon: f.querySelectorAll(".aicc-btn--soon").length }; });
-  check(r.a.length === 1 && r.a[0] === startOf(l, "studio") && r.soon === 0, `${l}: open: 2 stores -> Studio -> the finder offers ${startOf(l, "studio")} (${r.a.join(", ")})`);
+  check(r.a.length === 1 && r.a[0] === startOf(l, "growth") && r.soon === 0, `${l}: open: 2 stores -> Growth -> the finder offers ${startOf(l, "growth")} (${r.a.join(", ")})`);
   await ctx.close();
 }
 
@@ -376,13 +376,13 @@ for (const l of ["en", "he"]) {
   const a = await view("announce", `${pre(l)}/pricing/`, 1440, { locale: l, signup: "off" });
   const seq = await tabs(a.page, 160);
   const inC = [...new Map(seq.filter((s) => s.inCard).map((s) => [s.href, s])).values()]; // (the walk of 160 stops wraps around the page more than once: each stop is counted once)
-  check(inC.length === 3 && [0, 1, 2].every((k) => inC[k].href === journeyOf(l, PLANS[k].id) && /aicc-btn/.test(inC[k].cls)) && inC.every((s) => s.ring), `${l} static: Tab lands on exactly ONE stop per plan card: the information link to the journey page, in the order Solo, Studio, Agency, each with a visible focus ring (no per-card demo link) [${inC.length}]`);
+  check(inC.length === 3 && [0, 1, 2].every((k) => inC[k].href === journeyOf(l, PLANS[k].id) && /aicc-btn/.test(inC[k].cls)) && inC.every((s) => s.ring), `${l} static: Tab lands on exactly ONE stop per plan card: the information link to the journey page, in the order Solo, Growth, Scale, each with a visible focus ring (no per-card demo link) [${inC.length}]`);
   await a.ctx.close();
-  // open: ONE sign-up link per card, in the DOM order solo, studio, agency, each with a visible focus ring
+  // open: ONE sign-up link per card, in the DOM order solo, growth, scale, each with a visible focus ring
   const o = await view("announce", `${pre(l)}/pricing/`, 1440, { locale: l, signup: "open" });
   const seq2 = await tabs(o.page, 200, 3, (s) => s.inCard);
   const c2 = seq2.filter((s) => s.inCard);
-  check(c2.length === 3 && [0, 1, 2].every((k) => /aicc-btn/.test(c2[k].cls) && c2[k].href === startOf(l, PLANS[k].id)) && c2.every((s) => s.ring), `${l} open: Tab order = the sign-up link of Solo, Studio, Agency (one stop per card), every stop with a visible focus ring`);
+  check(c2.length === 3 && [0, 1, 2].every((k) => /aicc-btn/.test(c2[k].cls) && c2[k].href === startOf(l, PLANS[k].id)) && c2.every((s) => s.ring), `${l} open: Tab order = the sign-up link of Solo, Growth, Scale (one stop per card), every stop with a visible focus ring`);
   await o.ctx.close();
 }
 {

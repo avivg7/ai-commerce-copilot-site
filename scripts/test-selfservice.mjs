@@ -58,11 +58,11 @@ console.log("== P41: the journey page helpers (src/lib/ssJourney.ts): the path, 
 {
   const J = await loadTs("src/lib/ssJourney.ts");
   eq(["en", "he", "es", "ru"].map((l) => J.journeyPath(l)), ["/get-started/", "/he/get-started/", "/es/get-started/", "/ru/get-started/"], "the journey path per language (English at the root, the others under /<lang>/)");
-  for (const [q, want] of [["?plan=solo", "solo"], ["?plan=studio", "studio"], ["?plan=agency", "agency"], ["plan=studio", "studio"], ["?x=1&plan=agency&y=2", "agency"], ["?plan=Studio", null], ["?plan=enterprise", null], ["?plan=", null], ["", null], ["?plan=studio%00", null], ["?plan=solo&plan=agency", "solo"], ["?PLAN=solo", null], ["?plan[]=solo", null], ["?utm_source=x", null]]) check(J.planFromSearch(q) === want, `planFromSearch(${JSON.stringify(q)}) = ${want}`);
+  for (const [q, want] of [["?plan=solo", "solo"], ["?plan=growth", "growth"], ["?plan=scale", "scale"], ["plan=growth", "growth"], ["?x=1&plan=scale&y=2", "scale"], ["?plan=Growth", null], ["?plan=enterprise", null], ["?plan=", null], ["", null], ["?plan=growth%00", null], ["?plan=solo&plan=scale", "solo"], ["?PLAN=solo", null], ["?plan[]=solo", null], ["?utm_source=x", null]]) check(J.planFromSearch(q) === want, `planFromSearch(${JSON.stringify(q)}) = ${want}`);
   check(J.planFromSearch("?plan=" + "a".repeat(5000)) === null && J.planFromSearch(undefined) === null && J.planFromSearch(null) === null, "an oversized or missing query is ignored");
-  eq([J.withPlanParam("/get-started/", "studio"), J.withPlanParam("/get-started/"), J.withPlanParam("/he/get-started/", null)], ["/get-started/?plan=studio", "/get-started/", "/he/get-started/"], "withPlanParam appends only a valid plan, plan-less otherwise");
+  eq([J.withPlanParam("/get-started/", "growth"), J.withPlanParam("/get-started/"), J.withPlanParam("/he/get-started/", null)], ["/get-started/?plan=growth", "/get-started/", "/he/get-started/"], "withPlanParam appends only a valid plan, plan-less otherwise");
   const SSL = await loadTs("src/lib/selfService.ts");
-  eq([SSL.journeyUrl("en"), SSL.journeyUrl("he", "agency"), SSL.journeyUrl("es", "solo"), SSL.journeyUrl("ru", "studio")], ["/get-started/", "/he/get-started/?plan=agency", "/es/get-started/?plan=solo", "/ru/get-started/?plan=studio"], "journeyUrl keeps the language prefix and the plan (the card, band and header link)");
+  eq([SSL.journeyUrl("en"), SSL.journeyUrl("he", "scale"), SSL.journeyUrl("es", "solo"), SSL.journeyUrl("ru", "growth")], ["/get-started/", "/he/get-started/?plan=scale", "/es/get-started/?plan=solo", "/ru/get-started/?plan=growth"], "journeyUrl keeps the language prefix and the plan (the card, band and header link)");
   check(!/^https?:/.test(SSL.journeyUrl("en", "solo")) && !/\/start\//.test(SSL.journeyUrl("en", "solo")), "the information link is a same-site path and never the sign-up page");
 }
 
@@ -209,13 +209,13 @@ const CLEAN = { NEXT_PUBLIC_AICC_SELFSERVICE: "on", NEXT_PUBLIC_AICC_START_URL: 
 await withEnv(CLEAN, (m) => {
   eq(m.startUrl("en"), "https://www.copilt.org/start/", "en, no plan");
   eq(m.startUrl("en", "solo"), "https://www.copilt.org/start/?plan=solo", "en solo");
-  eq(m.startUrl("he", "studio"), "https://www.copilt.org/he/start/?plan=studio", "he studio (/he/start/)");
-  eq(m.startUrl("es", "agency"), "https://www.copilt.org/es/start/?plan=agency", "es agency (/es/start/)");
+  eq(m.startUrl("he", "growth"), "https://www.copilt.org/he/start/?plan=growth", "he growth (/he/start/)");
+  eq(m.startUrl("es", "scale"), "https://www.copilt.org/es/start/?plan=scale", "es scale (/es/start/)");
   eq(m.startUrl("ru", "solo"), "https://www.copilt.org/ru/start/?plan=solo", "ru solo (/ru/start/)");
   eq(m.startUrl("ru"), "https://www.copilt.org/ru/start/", "ru without a plan");
 });
 await withEnv({ ...CLEAN, SITE_URL: "https://stage.copilt.org" }, (m) => eq(m.startUrl("he", "solo"), "https://stage.copilt.org/he/start/?plan=solo", "a stage build keeps its visitors on the stage host"));
-await withEnv({ ...CLEAN, NEXT_PUBLIC_AICC_START_URL: "https://stage.copilt.org/wp/start/" }, (m) => { eq(m.startUrl("en", "studio"), "https://stage.copilt.org/wp/start/?plan=studio", "an override with a base path (en)"); eq(m.startUrl("he", "studio"), "https://stage.copilt.org/wp/he/start/?plan=studio", "an override with a base path: the prefix goes before the last segment"); });
+await withEnv({ ...CLEAN, NEXT_PUBLIC_AICC_START_URL: "https://stage.copilt.org/wp/start/" }, (m) => { eq(m.startUrl("en", "growth"), "https://stage.copilt.org/wp/start/?plan=growth", "an override with a base path (en)"); eq(m.startUrl("he", "growth"), "https://stage.copilt.org/wp/he/start/?plan=growth", "an override with a base path: the prefix goes before the last segment"); });
 await withEnv({ ...CLEAN, NEXT_PUBLIC_AICC_START_URL: "https://stage.copilt.org/start/?src=site#x" }, (m) => eq(m.startUrl("es", "solo"), "https://stage.copilt.org/es/start/?src=site&plan=solo#x", "query and hash are kept; the plan is appended"));
 
 console.log("== P40: NEXT_PUBLIC_AICC_START_URL is validated (https only, a copilt.org host, no credentials); a bad value FAILS the build");

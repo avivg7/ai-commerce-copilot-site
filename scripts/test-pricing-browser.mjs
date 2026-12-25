@@ -1,7 +1,7 @@
 // npm run test:pricing-browser (P40): the ADVERSARIAL browser test of the premium pricing section, in real Chromium, against the built exports and a local mock of GET /wp-json/aicc/v1/signup/status (nothing leaves 127.0.0.1).
 //   node scripts/test-pricing-browser.mjs --ss-announce <dir> --ss-off <dir> --ss-link <dir> [--ss-strike <dir>] --shots <dir> [--port-base <n>] [--quick] [--only <section letters, e.g. ACG>]
 //     (exports: SELFSERVICE=on with the launch-offer switch announce | unset; --ss-link = the announce build with NEXT_PUBLIC_AICC_SS_INITIAL=link; --ss-strike = announce + NEXT_PUBLIC_AICC_EA_STRIKE=on)
-// A  link hygiene: in every state and language the only /start/ links are plan-less or carry ?plan=solo|studio|agency, with the page's language prefix; never a purchase / checkout / cart link; never #demo as a sign-up
+// A  link hygiene: in every state and language the only /start/ links are plan-less or carry ?plan=solo|growth|scale, with the page's language prefix; never a purchase / checkout / cart link; never #demo as a sign-up
 // B  an unsupported browser language gets the English page and English links; an unsupported locale path is a 404 with no control
 // C  the status cache and the cutoff by the browser clock: failed or invalid answers never up- or downgrade, a valid answer does (open -> off during client navigation), the TTL (30 s) is respected, a page left
 //    open across 2026-12-24T00:00:00Z flips to closed without a reload
@@ -44,7 +44,7 @@ const END = Date.UTC(2026, 11, 31, 22, 0, 0), CUT = Date.UTC(2026, 11, 24, 0, 0,
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const startOf = (l, plan) => `https://www.copilt.org${pre(l)}/start/${plan ? `?plan=${plan}` : ""}`;
 const accountOf = (l) => `https://www.copilt.org${pre(l)}/my-account/`;
-const START_RE = (l) => new RegExp(`^https://www\\.copilt\\.org${pre(l).replace("/", "\\/")}/start/(\\?plan=(solo|studio|agency))?$`);
+const START_RE = (l) => new RegExp(`^https://www\\.copilt\\.org${pre(l).replace("/", "\\/")}/start/(\\?plan=(solo|growth|scale))?$`);
 const TIER = "article.aicc-tier:not(.aicc-tier--standard)";
 
 const mocks = { announce: await startMock({ dir: dirs.announce, port: PB }), off: await startMock({ dir: dirs.off, port: PB ? PB + 1 : 0 }), link: await startMock({ dir: dirs.link, port: PB ? PB + 2 : 0 }), ...(dirs.strike ? { strike: await startMock({ dir: dirs.strike, port: PB ? PB + 3 : 0 }) } : {}) };
@@ -90,7 +90,7 @@ const infoCards = (cs, l, state) => cs.length === 3 && cs.every((c, i) => c.info
 
 // ───────────────────────────────────────────────────────────── A. link hygiene
 if (run("A")) {
-  console.log("== A. link hygiene: every /start/ link of every state and language is plan-less or ?plan=solo|studio|agency with the page's language prefix; never a purchase link; never #demo as a sign-up");
+  console.log("== A. link hygiene: every /start/ link of every state and language is plan-less or ?plan=solo|growth|scale with the page's language prefix; never a purchase link; never #demo as a sign-up");
   const STATES = QUICK ? ["off", "open", "waitlist", "closed_cutoff"] : ["off", "open", "waitlist", "closed_cutoff", "paused", "http500", "badjson", "inconsistent", "unknown", "drop", "http404"];
   for (const cell of ["announce", "link"]) for (const l of LOCALES) for (const state of STATES) for (const route of ["pricing/", ""]) {
     if (QUICK && l !== "en" && l !== "he") continue;
@@ -100,7 +100,7 @@ if (run("A")) {
     const purchase = links.filter((x) => /checkout|\/cart|purchase|add-to-cart|\/shop\//i.test(x.href));
     const demoAsSignup = links.filter((x) => /#demo/.test(x.href) && new RegExp(`^(${[L(l).cta.start, L(l).cta.waitlist].join("|")})`).test(x.text));
     const upgraded = ["open", "waitlist"].includes(state), staticLink = cell === "link";
-    check(errors.length === 0 && bad.length === 0 && purchase.length === 0 && demoAsSignup.length === 0, `${cell} ${l} /${route} (${state}): every /start/ link is plan-less or ?plan=solo|studio|agency with the ${l} prefix, no purchase link, no demo-as-sign-up, no script error${bad.length ? " -> " + bad[0].href : ""}${errors.length ? " -> " + errors[0] : ""}`);
+    check(errors.length === 0 && bad.length === 0 && purchase.length === 0 && demoAsSignup.length === 0, `${cell} ${l} /${route} (${state}): every /start/ link is plan-less or ?plan=solo|growth|scale with the ${l} prefix, no purchase link, no demo-as-sign-up, no script error${bad.length ? " -> " + bad[0].href : ""}${errors.length ? " -> " + errors[0] : ""}`);
     const tierLinks = start.filter((x) => x.inTier && x.vis), bandLinks = start.filter((x) => x.inBand && x.vis); // (the closed card set carries the same links, hidden)
     const want = upgraded || (staticLink && !["closed_cutoff", "paused", "off"].includes(state));
     check(want ? tierLinks.length === 3 && tierLinks.every((x, i) => x.href === startOf(l, PLANS[i].id)) && (route === "" || bandLinks.length === 1) : tierLinks.length === 0 && bandLinks.length === 0, `${cell} ${l} /${route} (${state}): ${want ? "three card links (one per plan, in order) and the plan-less band link" : "NO /start/ link in a card or in the band (the control is a status region)"}`);
@@ -271,7 +271,7 @@ if (run("E")) {
     nav.length = 0; await page.locator(".aicc-pband a.aicc-btn[data-ss-state]").first().click(); await page.waitForTimeout(250);
     check(nav[0] === startOf(l), `${l} ${state}: the closing band requests the plan-less ${startOf(l)} (${nav[0]})`);
     await page.goto(mocks.announce.url + `${pre(l)}/pricing/`, { waitUntil: "load" }); await page.waitForTimeout(300);
-    for (const [n, plan] of [["1", "solo"], ["3", "studio"], ["9", "agency"]]) {
+    for (const [n, plan] of [["1", "solo"], ["3", "growth"], ["9", "scale"]]) {
       await page.locator("#plan-stores").fill(n); await page.waitForTimeout(200);
       const href = await page.evaluate(() => { const a = document.querySelector("#plan-stores").closest("form").querySelector("a.aicc-btn"); return a && a.getAttribute("href"); });
       check(href === startOf(l, plan), `${l} ${state}: the finder (${n} stores) offers ${startOf(l, plan)} (${href})`);
@@ -308,7 +308,7 @@ if (run("F")) {
     const { ctx, page } = await view("announce", `${pre(l)}/pricing/`, 1440, { locale: l, signup: "open" });
     const seq = await seqOf(page, 90);
     const inTier = seq.filter((s) => s.tier);
-    check(inTier.length === 3 && ["solo", "studio", "agency"].every((p, i) => inTier[i].tier === p && inTier[i].href === startOf(l, p)), `${l} open: Tab visits the sign-up link of Solo, then Studio, then Agency, exactly one stop per card (${inTier.map((s) => s.tier)})`);
+    check(inTier.length === 3 && ["solo", "growth", "scale"].every((p, i) => inTier[i].tier === p && inTier[i].href === startOf(l, p)), `${l} open: Tab visits the sign-up link of Solo, then Growth, then Scale, exactly one stop per card (${inTier.map((s) => s.tier)})`);
     const focusable = seq.filter((s) => s.tier || s.band);
     check(focusable.length >= 4 && focusable.every((s) => s.style !== "none" && s.w >= 2 || s.shadow), `${l} open: every focus stop in the cards and the band has a visible focus indicator (outline >= 2px or a shadow)`);
     check(seq.filter((s) => s.band).every((s) => s.dark === false || /rgb\((2[0-9]{2}|1[5-9]\d)/.test(s.color)) , `${l} open: the focus ring on the dark band is light (the focus-on-dark colour)`);
@@ -317,7 +317,7 @@ if (run("F")) {
     const off = await view("announce", `${pre(l)}/pricing/`, 1440, { locale: l, signup: "off" });
     const s2 = await seqOf(off.page, 90);
     const t2 = s2.filter((s) => s.tier);
-    check(t2.length === 3 && ["solo", "studio", "agency"].every((p, i) => t2[i].tier === p && t2[i].href === journeyOf(l, p)) && t2.every((s) => s.style !== "none" && s.w >= 2 || s.shadow) && t2.every((s) => s.h >= 44) && s2.filter((s) => s.band && /\/start\//.test(s.href || "")).length === 0, `${l} off: Tab visits the information link of Solo, Studio, Agency (one stop per card, a visible focus ring, >= 44 px), nothing in the band leads to /start/`);
+    check(t2.length === 3 && ["solo", "growth", "scale"].every((p, i) => t2[i].tier === p && t2[i].href === journeyOf(l, p)) && t2.every((s) => s.style !== "none" && s.w >= 2 || s.shadow) && t2.every((s) => s.h >= 44) && s2.filter((s) => s.band && /\/start\//.test(s.href || "")).length === 0, `${l} off: Tab visits the information link of Solo, Growth, Scale (one stop per card, a visible focus ring, >= 44 px), nothing in the band leads to /start/`);
     await off.ctx.close();
   }
 }
@@ -399,9 +399,9 @@ if (run("H")) {
     check(g.ctl.every((c) => c.h >= 44 && !c.clipped), `${tag}: the control (link or status pill) is >= 44px tall and not clipped [${g.ctl.map((c) => Math.round(c.h)).join("/")}px]`);
     // the breakpoints are media queries in rem (40rem rows, 62rem columns) and the default font size is scaled, so they move with the text: the layout is chosen by w / scale
     const r = g.rect, eff = w / scale;
-    if (eff < 640) check(r[0].top < r[1].top && r[1].top < r[2].top && r.every((x) => Math.abs(x.left - r[0].left) <= 4 && Math.abs((x.right - x.left) - g.tiersW) <= 4), `${tag}: one column in DOM order Solo, Studio, Agency, each card nearly full width (tiers ${Math.round(g.tiersW)}px)`);
+    if (eff < 640) check(r[0].top < r[1].top && r[1].top < r[2].top && r.every((x) => Math.abs(x.left - r[0].left) <= 4 && Math.abs((x.right - x.left) - g.tiersW) <= 4), `${tag}: one column in DOM order Solo, Growth, Scale, each card nearly full width (tiers ${Math.round(g.tiersW)}px)`);
     else if (eff < 992) check(r.every((x) => x.launch_l > x.plan_l - 1 || l === "he") && r[0].top < r[1].top && r[1].top < r[2].top, `${tag}: each plan is a row (identity beside the launch zone), DOM order kept`);
-    else check(Math.abs(r[0].top - r[2].top) <= 1.5 && Math.abs(r[1].top - (r[0].top - 10 * scale)) <= 2 * scale && ["name", "free", "ctl", "incl"].every((k) => r[0][k] === null || Math.abs(r[0][k] - r[2][k]) <= 1.5 && (r[1][k] === null || Math.abs(r[1][k] - r[0][k]) <= 12.5 * scale)), `${tag}: three columns on shared rows: Solo and Agency tops equal, Studio raised 0.625rem, name / FREE / control / footer line up (Studio within its raise)`);
+    else check(Math.abs(r[0].top - r[2].top) <= 1.5 && Math.abs(r[1].top - (r[0].top - 10 * scale)) <= 2 * scale && ["name", "free", "ctl", "incl"].every((k) => r[0][k] === null || Math.abs(r[0][k] - r[2][k]) <= 1.5 && (r[1][k] === null || Math.abs(r[1][k] - r[0][k]) <= 12.5 * scale)), `${tag}: three columns on shared rows: Solo and Scale tops equal, Growth raised 0.625rem, name / FREE / control / footer line up (Growth within its raise)`);
     if (g.panel && eff >= 640) check(g.panel.tl === 2 && g.panel.facts === 3, `${tag}: launch panel: two timeline columns and three fact columns from 40rem`);
     if (g.panel && eff < 640) check(g.panel.tl === 1 && g.panel.facts === 1, `${tag}: launch panel: vertical timeline and stacked facts on a phone`);
     if (w === 320 && scale === 2 || (w === 1440 && scale === 1) || (w === 390 && scale === 1)) await page.locator('[aria-labelledby="plans-title"]').screenshot({ path: path.join(SHOTS, `geo-${l}-${w}-${scale * 100}-${state}.png`) });
@@ -461,7 +461,7 @@ if (run("I")) {
   { // RTL: Hebrew mirrors the grid, the timeline, the badge and the arrow
     for (const state of ["off", "open"]) {
       const { ctx, page } = await view("announce", "/he/pricing/", 1440, { locale: "he", signup: state });
-      const r = await page.evaluate((TIER) => { const t = [...document.querySelectorAll(TIER)].map((e) => e.getBoundingClientRect()), badge = document.querySelector(".aicc-tier__badge").getBoundingClientRect(), name = document.querySelector("[data-plan=studio] .aicc-tier__name").getBoundingClientRect(), card = document.querySelector("[data-plan=studio]").getBoundingClientRect(), steps = [...document.querySelectorAll(".aicc-timeline__step")].map((e) => e.getBoundingClientRect()), arrow = document.querySelector(TIER + " .aicc-btn__icon svg"), amount = document.querySelector(".aicc-tier__amount"); return { order: t[0].left > t[1].left && t[1].left > t[2].left, badgeLeftOfName: badge.right <= name.left + 2 || badge.left < name.left, nameNearRight: card.right - name.right < name.left - card.left, step: steps[0].left > steps[1].left, arrow: arrow ? getComputedStyle(arrow).transform : "none", amountDir: getComputedStyle(amount).direction, amountBdi: amount.tagName }; }, TIER);
+      const r = await page.evaluate((TIER) => { const t = [...document.querySelectorAll(TIER)].map((e) => e.getBoundingClientRect()), badge = document.querySelector(".aicc-tier__badge").getBoundingClientRect(), name = document.querySelector("[data-plan=growth] .aicc-tier__name").getBoundingClientRect(), card = document.querySelector("[data-plan=growth]").getBoundingClientRect(), steps = [...document.querySelectorAll(".aicc-timeline__step")].map((e) => e.getBoundingClientRect()), arrow = document.querySelector(TIER + " .aicc-btn__icon svg"), amount = document.querySelector(".aicc-tier__amount"); return { order: t[0].left > t[1].left && t[1].left > t[2].left, badgeLeftOfName: badge.right <= name.left + 2 || badge.left < name.left, nameNearRight: card.right - name.right < name.left - card.left, step: steps[0].left > steps[1].left, arrow: arrow ? getComputedStyle(arrow).transform : "none", amountDir: getComputedStyle(amount).direction, amountBdi: amount.tagName }; }, TIER);
       check(r.order && r.nameNearRight && r.step && (state === "off" || /matrix\(-1/.test(r.arrow)), `he ${state}: RTL mirrors the grid (Solo on the right), the plan name starts at the right edge, the timeline's first step is on the right${state === "open" ? ", the link arrow is flipped" : ""} [${JSON.stringify(r)}]`);
       const price = await page.evaluate((TIER) => [...document.querySelectorAll(TIER + " .aicc-tier__amount")].map((e) => e.innerText.trim()), TIER);
       check(JSON.stringify(price) === JSON.stringify(PLANS.map((p) => formatPrice(p.price, "he"))), `he: the amounts read $99 / $199 / $499 in order (a <bdi> keeps them readable inside right-to-left text) [${price}]`);
@@ -480,7 +480,7 @@ if (run("I")) {
   { // forced colours: borders carry the structure (screenshot + the featured card keeps a Highlight border)
     for (const l of ["en", "he"]) {
       const { ctx, page } = await view("announce", `${pre(l)}/pricing/`, 1024, { locale: l, signup: "open", media: { forcedColors: "active" } });
-      const r = await page.evaluate(() => { const f = document.querySelector("[data-plan=studio]"), cs = getComputedStyle(f), slot = getComputedStyle(document.querySelector(".aicc-cap__slot--on")); return { w: cs.borderTopWidth, style: cs.borderTopStyle, slot: slot.borderTopStyle }; });
+      const r = await page.evaluate(() => { const f = document.querySelector("[data-plan=growth]"), cs = getComputedStyle(f), slot = getComputedStyle(document.querySelector(".aicc-cap__slot--on")); return { w: cs.borderTopWidth, style: cs.borderTopStyle, slot: slot.borderTopStyle }; });
       check(r.w === "3px" && r.style === "solid" && r.slot === "solid", `${l} forced colours: the Recommended card keeps a 3px solid border and the filled store slots keep theirs [${JSON.stringify(r)}]`);
       await page.locator('[aria-labelledby="plans-title"]').screenshot({ path: path.join(SHOTS, `forced-${l}.png`) });
       await ctx.close();
@@ -551,7 +551,7 @@ if (run("L")) {
 
 // ───────────────────────────────────────────────────────────── J. the planned price above FREE: the compliant default and the counsel-gated strike
 if (run("J")) {
-  console.log("== J. the planned annual price sits DIRECTLY above FREE: the compliant default (large muted price + pill + chevron, NOT struck) in every default build; the strike variant only in its own build (matrix: languages x 320..1920 x 100 / 200 % text)");
+  console.log("== J. the planned monthly price sits DIRECTLY above FREE: the compliant default (large muted price + pill + chevron, NOT struck) in every default build; the strike variant only in its own build (matrix: languages x 320..1920 x 100 / 200 % text)");
   const BAD = { en: /\b(was|previously|originally|formerly|worth|normally|usually|savings?|saves?|discount(ed)?|reduced)\b|original price|(?<!planned )regular (annual )?price/i, he: /מחיר מקורי|מחיר קודם|היה |חיסכון|בדרך כלל|רגיל/, es: /\b(antes|anteriormente|originalmente|ahorr[aeo]\w*|normalmente|habitualmente|descuento)\b|precio original|\bregular(es)?\b|ordinari[oa]s?|habitual(es)?/i, ru: /(?<![а-яё])(было|раньше|ранее|эконом[а-яё]*|обычно|скидк[а-яё]*)(?![а-яё])|(первоначальн|исходн)[а-яё]+ цен[а-яё]+|(?<![а-яё])(обычн|привычн)[а-яё]*/i };
   const rgb = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
   const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
@@ -621,7 +621,7 @@ if (run("J")) {
       check(r.every((x) => x.priceLines === 1 && x.priceOver <= 1), `${tag}: the struck price (amount and unit together) stays ONE line, like the FREE word, inside its box (lines ${r.map((x) => x.priceLines)}, scrollWidth - clientWidth ${r.map((x) => x.priceOver)}px)`);
       check(r.every((x) => !BADTEXT(l, x.cardText)), `${tag}: no was / previously / original / save / worth / normally / "regular price" alone in any card${r.map((x) => BADTEXT(l, x.cardText)).find(Boolean) ? " -> " + r.map((x) => BADTEXT(l, x.cardText)).find(Boolean) : ""}`);
       if ((scale === 1 && [320, 390, 1440].includes(w)) || (scale === 2 && w === 320)) {
-        for (const pl of ["solo", "studio", "agency"]) { const px = await linePixels(page, pl); check(px.covered >= (scale > 1.5 ? 0.7 : 0.97) && px.rows >= 3, `${tag} ${pl}: the strike line runs across the whole amount and unit (${Math.round(px.covered * 100)}% of the ${px.w}px text width carries line pixels, ${px.rows} rows thick)${l === "he" ? " (right-to-left, price isolated by <bdi>)" : ""}`); }
+        for (const pl of ["solo", "growth", "scale"]) { const px = await linePixels(page, pl); check(px.covered >= (scale > 1.5 ? 0.7 : 0.97) && px.rows >= 3, `${tag} ${pl}: the strike line runs across the whole amount and unit (${Math.round(px.covered * 100)}% of the ${px.w}px text width carries line pixels, ${px.rows} rows thick)${l === "he" ? " (right-to-left, price isolated by <bdi>)" : ""}`); }
         await shotSection(page, ".aicc-pricing", path.join(SHOTS, `strike-${l}-${w}-${scale * 100}.png`));
       }
       { // WCAG 1.4.12 text spacing on the strike block (every cell of the matrix): the price stays ONE line and the block does not overflow, clip or leave its card

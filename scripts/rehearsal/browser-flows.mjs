@@ -613,7 +613,7 @@ async function s2() {
     // --- c) add to cart, then the checkout AJAX nonce and the Store API nonce, valid and tampered
     await goto(page, `${BASE}/checkout/?add-to-cart=11`);
     await page.waitForSelector(".wc-block-checkout, .woocommerce-checkout", { timeout: 20000 }).catch(() => {});
-    R.check("add-to-cart (plan Studio) through the edge works in the browser: /checkout/ with the plan", page.url() === `${BASE}/checkout/` && /199/.test(await text(page, "main")), redact(page.url()));
+    R.check("add-to-cart (plan Growth) through the edge works in the browser: /checkout/ with the plan", page.url() === `${BASE}/checkout/` && /199/.test(await text(page, "main")), redact(page.url()));
     const ajaxNonce = await page.evaluate(() => (typeof wc_checkout_params !== "undefined" ? wc_checkout_params.update_order_review_nonce : ""));
     R.check("the checkout page exposes a WooCommerce update_order_review nonce to its script", /^[0-9a-f]{8,12}$/.test(ajaxNonce), `nonce length ${ajaxNonce.length}`);
     const ur = (sec) => fetchIn(page, "/?wc-ajax=update_order_review", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" }, body: new URLSearchParams({ security: sec, payment_method: "", country: "US", state: "", postcode: "", city: "", address: "", address_2: "", s_country: "US", has_full_address: "false", post_data: "" }).toString() });
@@ -630,7 +630,7 @@ async function s2() {
     R.check("Store API POST /cart/add-item with a TAMPERED Nonce header: 401/403 woocommerce_rest_invalid_nonce, cart unchanged", [401, 403].includes(addBad.status) && /nonce/i.test(addBad.code), JSON.stringify(addBad));
     R.check("Store API POST /cart/add-item with NO Nonce header (logged in): rejected", [401, 403].includes(addNone.status), JSON.stringify(addNone));
     const cartAfterBad = await page.evaluate(async () => (await (await fetch("/wp-json/wc/store/v1/cart", { credentials: "same-origin" })).json()).items.map((i) => i.id));
-    R.check("... and the cart still holds only the Studio plan after the rejected writes (the disposable cart was not changed)", cartAfterBad.length === 1 && cartAfterBad[0] === 11, JSON.stringify(cartAfterBad));
+    R.check("... and the cart still holds only the Growth plan after the rejected writes (the disposable cart was not changed)", cartAfterBad.length === 1 && cartAfterBad[0] === 11, JSON.stringify(cartAfterBad));
     R.info("checkout order submission nonce (woocommerce-process-checkout-nonce / POST /wp-json/wc/store/v1/checkout)", "NOT exercised by design: submitting the checkout, even with a bad nonce, is a payment-path POST and is forbidden in this rehearsal. The block checkout's own load-time totals call (POST ...checkout?__experimental_calc_totals=true, no order is placed) is observed in section 6.", "UNVERIFIED");
 
     // --- d) no-store on the personalized pages, in the browser, EN and HE

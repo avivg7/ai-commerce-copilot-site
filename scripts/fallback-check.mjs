@@ -4,7 +4,7 @@
 import { launch, urlFor, ROUTES } from "./lib/browser.mjs";
 import { REPLICA_LABELS } from "./lib/replica-labels.mjs";
 
-const BRAND = [...REPLICA_LABELS, "AI Commerce Copilot", "AICC", "Ask Reco", "Reco", "WooCommerce", "WordPress", "WP Consent API", "Solo", "Studio", "Agency", "Storefront", "Plans & Stores", "WCAG", "HTTPS", "HTTP", "CSV", "USD", "HPOS", "PHP", "JavaScript", "EN", "HE", "ES", "RU", "aicc_lang", "aicc_lang_dismissed", "aci_vid", "aci_sid", "http", "https"];
+const BRAND = [...REPLICA_LABELS, "AI Commerce Copilot", "AICC", "Ask Reco", "Reco", "WooCommerce", "WordPress", "WP Consent API", "Solo", "Growth", "Scale", "Storefront", "Plans & Stores", "WCAG", "HTTPS", "HTTP", "CSV", "USD", "HPOS", "PHP", "JavaScript", "EN", "HE", "ES", "RU", "aicc_lang", "aicc_lang_dismissed", "aci_vid", "aci_sid", "http", "https"];
 const browser = await launch();
 const problems = [];
 let nodes = 0, pages = 0;

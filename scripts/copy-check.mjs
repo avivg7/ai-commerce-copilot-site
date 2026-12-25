@@ -35,16 +35,16 @@ const OUTCOME_RULES = [
 ];
 const RULES = [
   // English
-  [/start free/i, "free tier / trial claim"], [/no credit card/i, "no credit card"], 
+  // Monthly model: "start free trial", "no credit card", "subscription" and the 30-day free trial are now TRUE statements (a 30-day free trial without payment details, then an explicit monthly subscription); the English bans on them are lifted. The he/es/ru bans stay until native review.
   [/\btrend/i, "Trend (not a shipped feature)"], [/market pulse/i, "Market Pulse"], [/\bmomentum\b/i, "Momentum"],
   [/ai-written/i, "AI-written"], [/ai-generated/i, "AI-generated"], [/most popular/i, "Most Popular"], [/trusted by/i, "Trusted by"],
-  [/(?<![.\w])join\b(?!\()/i, "Join (implies a customer base)"], [/subscription/i, "subscription"], [/auto-?renew/i, "auto-renew"],
-  [/cancel anytime/i, "cancel anytime"], [/30[- ]day (money|refund|guarantee|trial)|30-day/i, "30-day refund/trial claim (the guarantee is 14 days; \"last 30 days\" for the dashboard period is fine)"], [/store health/i, "Store Health"],
+  [/(?<![.\w])join\b(?!\()/i, "Join (implies a customer base)"], [/auto-?renew/i, "auto-renew"],
+  [/cancel anytime/i, "cancel anytime"], [/30[- ]day (money|refund|guarantee)/i, "30-day money-back / refund / guarantee claim (the free trial is 30 days; no money-back window is stated by the site)"], [/store health/i, "Store Health"],
   [/\+\s?\d+(\.\d+)?\s?%/, "+N% result claim"],
   [/\d+(\.\d+)?\s?%\s*(more|higher|increase|growth|lift|uplift|revenue|sales|aov|conversion|ctr|roi)/i, "percent result claim"],
   [/(increase|boost|grow|lift|double)\w*\s+(your\s+)?(revenue|sales|aov|conversion)/i, "revenue-result promise"],
   [/real results/i, "real results"], [/99\.9/, "uptime claim"], [/\b0 ?kb\b/i, "0 kB claim"],
-  [/gdpr[- ]compliant/i, "GDPR compliant"], [/no personal data/i, "no personal data"], [/free trial/i, "free trial"],
+  [/gdpr[- ]compliant/i, "GDPR compliant"], [/no personal data/i, "no personal data"], 
   [/limited time|countdown|hurry|act now/i, "urgency"], [/#1\b|best[- ]selling|number one/i, "superlative"],
   [/crossed[- ]out|strike-?through price/i, "strike-through price"], [/works with any theme|any theme/i, "any theme claim"],
   [/\bdeleted after\b|deleted when you/i, "deletion promise"], [/is (fully )?(wcag )?compliant/i, "conformance claim"],
@@ -59,8 +59,8 @@ const RULES = [
   [/suscripci[oó]n/i, "es: subscription"], [/renovaci[oó]n autom[aá]tica/i, "es: auto-renew"], [/cancela cuando quieras/i, "es: cancel anytime"],
   [/30[ \u00a0]d[ií]as de (prueba|garant[ií]a|reembolso|devoluci[oó]n)|garant[ií]a de 30[ \u00a0]d[ií]as|(prueba|reembolso|devoluci[oó]n)[^.]{0,24}30[ \u00a0]d[ií]as|30[- ]d[ií]as? de dinero/i, "es: 30-day refund/trial claim (the guarantee is 14 days; \"últimos 30 días\" for the dashboard period is fine)"], [/m[aá]s popular/i, "es: most popular"], [/resultados reales/i, "es: real results"], [/[uú]nete\b|[uú]nase/i, "es: join"],
   [/conf[ií]an en nosotros/i, "es: trusted by"],
-  // The Studio badge is a neutral label ("Built for multiple stores"), never "recommended for N stores": two Solo plans cost less than one Studio
-  [/recommended for \d/i, "en: Studio badge must not recommend a store count"], [/מומלצ[תה]? ל־?\d/, "he: Studio badge must not recommend a store count"], [/recomendad[oa] para \d/i, "es: Studio badge must not recommend a store count"], [/рекомендуется для[\s\u00a0]*\d/i, "ru: Studio badge must not recommend a store count"],
+  // The Growth badge is a neutral label ("Built for multiple stores"), never "recommended for N stores": two Solo plans cost less than one Growth
+  [/recommended for \d/i, "en: Growth badge must not recommend a store count"], [/מומלצ[תה]? ל־?\d/, "he: Growth badge must not recommend a store count"], [/recomendad[oa] para \d/i, "es: Growth badge must not recommend a store count"], [/рекомендуется для[\s\u00a0]*\d/i, "ru: Growth badge must not recommend a store count"],
   // Past-order import is optional and needs the merchant's choice: never "imports your orders automatically / when you connect" (en: content:check; he, es, ru: here)
   [/מייבא (את )?(ההזמנות|היסטוריית)[^.]{0,40}(אוטומטית|בעת החיבור|כשמתחברים)|(אוטומטית|בעת החיבור|כשמתחברים)[^.]{0,30}מייבא|ייבוא[^.]{0,20}(מתחיל|רץ|מתבצע) אוטומטית|(הזמנות|היסטוריה)[^.]{0,30}מיובאות (אוטומטית|בעת החיבור|כשמתחברים)/, "he: past-order import must be optional, never automatic or on connect"],
   [/importa (automáticamente|al conectar)|importa (los |sus )?(pedidos|historial)[^.]{0,40}(automáticamente|al conectar|cuando conecta)|importación (comienza|empieza|se inicia|se ejecuta) automáticamente|pedidos[^.]{0,30}se importan (automáticamente|al conectar|cuando conecta)/i, "es: past-order import must be optional, never automatic or on connect"],
@@ -131,7 +131,7 @@ function stripComments(src) {
   const wrong = approved.filter(rule), missed = variants.filter((t) => !rule(t));
   if (wrong.length || missed.length) { console.error(`FAIL: self-test of the P24 approved hero strings: wrongly flagged [${wrong}] variants not caught [${missed}]`); process.exit(1); }
 }
-// Self-test of the optional-import rules (he, es, ru) and the Studio badge rule: automatic / on-connect import and "recommended for 2 stores" are caught; the opt-in phrasing passes.
+// Self-test of the optional-import rules (he, es, ru) and the Growth badge rule: automatic / on-connect import and "recommended for 2 stores" are caught; the opt-in phrasing passes.
 {
   const bad = [
     "AICC מייבא את ההזמנות הקודמות שלכם אוטומטית.", "ההזמנות מיובאות בעת החיבור.", "הייבוא מתחיל אוטומטית.",
@@ -158,7 +158,7 @@ function stripComments(src) {
   const wronglyCampaign = notCampaign.filter((f) => isCampaignFile(f));
   if (!isCampaignFile("src/i18n/ea/he.ts") || !isCampaignFile("src/i18n/ea/en.ts") || wronglyCampaign.length) { console.error(`FAIL: self-test of the campaign-file test: wrongly treated as campaign files [${wronglyCampaign}]`); process.exit(1); }
   const onlyHere = okInCampaign.filter((t) => /^(No credit card required\.|Free until|ללא כרטיס|Gratis hasta|Бесплатно до)/.test(t));
-  const missed = badInCampaign.filter((t) => !rules(t, true)), wrong = okInCampaign.filter((t) => rules(t, true)), leaked = onlyHere.filter((t) => t !== "Free until December 31, 2026" && !rules(t, false)); // English "free until ..." was never banned on its own: only "start free", "free trial", "free plan/tier ..."
+  const missed = badInCampaign.filter((t) => !rules(t, true)), wrong = okInCampaign.filter((t) => rules(t, true)), leaked = onlyHere.filter((t) => t !== "Free until December 31, 2026" && t !== "No credit card required." && !rules(t, false)); // English "free until ..." was never banned on its own: only "start free", "free trial", "free plan/tier ..."
   if (missed.length || wrong.length || leaked.length) { console.error(`FAIL: self-test of the Early Access allowance: not caught in campaign files [${missed}] wrongly flagged [${wrong}] allowed outside the campaign files [${leaked}]`); process.exit(1); }
 }
 // Self-test of the P34 allowances: the owner's "Manual renewal only" and the exact "Limited availability" phrase (only as the whole value of a `limited:` line) pass in the campaign
