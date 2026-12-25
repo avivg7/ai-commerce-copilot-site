@@ -59,7 +59,7 @@ export function getStartedUrl(locale: Locale): string {
   return localizeAccountUrl(ACCOUNT_URL_EN, locale);
 }
 
-export type PlanId = "solo" | "studio" | "agency";
+export type PlanId = "solo" | "growth" | "scale";
 
 /** Account URL (in the page language) with the chosen plan as a query hint. */
 export function planUrl(plan: PlanId, locale: Locale): string {
@@ -87,6 +87,13 @@ export const STRUCTURED_OFFERS = process.env.NEXT_PUBLIC_AICC_STRUCTURED_OFFERS 
  * `npm run launch:check` prints the state; `npm run test:public-truth` proves the closed build is clean.
  */
 export const COMMERCE_OPEN = process.env.NEXT_PUBLIC_AICC_COMMERCE_OPEN === "true";
+/**
+ * FREE-TRIAL SIGN-UP OPEN switch (monthly model). The 30-day free trial needs no payment details, so "the trial can be started" and "purchases are open" are different states.
+ * NEXT_PUBLIC_AICC_TRIAL_SIGNUP exactly "open" = the plan cards, hero and closing bands carry a real "Start free trial" link to the Control Plane sign-up ({CP}/start/?plan=<id>, language-prefixed).
+ * Anything else (unset, "on", "true") = the default: no sign-up link is published; the page says the trial sign-up opens soon. The Control Plane decides at run time and fails closed, so set this only together
+ * with its sign-up switch (docs/cutover/pre-commercial.md). It never opens paid checkout: that stays NEXT_PUBLIC_AICC_COMMERCE_OPEN.
+ */
+export const TRIAL_SIGNUP_OPEN = process.env.NEXT_PUBLIC_AICC_TRIAL_SIGNUP === "open";
 /** The address offered for questions while purchases are not open (the mailbox the owner named for this period; the same string as the Control Plane's AICC_LM_Commerce_State::PRE_COMMERCIAL_CONTACT). */
 export const PRE_COMMERCIAL_CONTACT = "support@copilt.org";
 

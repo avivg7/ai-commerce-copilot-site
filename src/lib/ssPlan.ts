@@ -2,7 +2,7 @@ import { planFromSearch } from "./ssJourney";
 import type { PlanId } from "@/data/plans";
 
 /**
- * P41: the plan preselection of the journey page, kept in the URL (`?plan=solo|studio|agency`, validated by `planFromSearch`: anything else is ignored). The URL is the only state: a tiny external store over `location.search`
+ * P41: the plan preselection of the journey page, kept in the URL (`?plan=solo|growth|scale`, validated by `planFromSearch`: anything else is ignored). The URL is the only state: a tiny external store over `location.search`
  * (client only; the server snapshot is "no plan"), so the plan chips and the primary action stay in step and a reload or a shared link keeps the choice. No storage, no cookie, no request.
  */
 type Listener = () => void;

@@ -85,7 +85,7 @@ function StandardControl({ locale, t, id }: { locale: Locale; t: Dictionary; id:
   if (COMMERCE_OPEN) {
     return (
       <div className="aicc-pcta" data-ss-cta="purchase">
-        <a className={`aicc-btn aicc-btn--lg aicc-btn--block ${id === "studio" ? "aicc-btn--primary" : "aicc-btn--outline"}`} data-ss-state="purchase" href={planUrl(id, locale)} {...A(locale, "common.plan.choose")}>{t.common.plan.choose.replace("{plan}", name)}</a>
+        <a className={`aicc-btn aicc-btn--lg aicc-btn--block ${id === "growth" ? "aicc-btn--primary" : "aicc-btn--outline"}`} data-ss-state="purchase" href={planUrl(id, locale)} {...A(locale, "common.plan.choose")}>{t.common.plan.choose.replace("{plan}", name)}</a>
       </div>
     );
   }

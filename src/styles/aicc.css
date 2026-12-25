@@ -683,12 +683,12 @@ main:focus {
 
 /* ── Pricing ──────────────────────────────────────────────────────────── */
 .aicc-plans {
-  display: grid;
+  display: grid; grid-template-columns: minmax(0, 1fr);
   gap: var(--aicc-space-5);
   align-items: stretch;
 }
 @media (min-width: 62rem) {
-  .aicc-plans { grid-template-columns: repeat(3, 1fr); gap: var(--aicc-space-6); }
+  .aicc-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--aicc-space-6); }
 }
 .aicc-plan {
   position: relative;
@@ -712,7 +712,7 @@ main:focus {
 .aicc-plan__badgerow { min-block-size: 1.75rem; display: flex; align-items: center; margin-block-end: var(--aicc-space-3); }
 .aicc-plan__name { font-size: var(--aicc-text-xl); font-weight: 700; }
 .aicc-plan__price { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
-.aicc-plan__amount { font-size: 3rem; font-weight: 750; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.aicc-plan__amount { font-size: clamp(2.5rem, 13vw, 3rem); font-weight: 750; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .aicc-plan__per { color: var(--aicc-text-muted); font-weight: 600; }
 .aicc-plan__stores { font-weight: 700; font-size: var(--aicc-text-lg); }
 /* Purchases are not open (NEXT_PUBLIC_AICC_COMMERCE_OPEN is not "true"): the plan button is an honest statement, not a link into a checkout that cannot complete. Same rule in the Control Plane theme. */
@@ -723,6 +723,23 @@ main:focus {
 .aicc-plan__list li { display: flex; gap: .6rem; align-items: flex-start; }
 .aicc-plan__list svg { flex: none; color: var(--aicc-success); margin-block-start: 0.2em; }
 .aicc-plan--compact { padding: var(--aicc-space-5); gap: var(--aicc-space-3); }
+/* ── Monthly model (equal cards, no "recommended" marker): price block, trial action, honest state ── */
+.aicc-plan { transition: border-color var(--aicc-dur) var(--aicc-ease), box-shadow var(--aicc-dur) var(--aicc-ease); }
+@media (hover: hover) { .aicc-plan:hover { border-color: var(--aicc-border-strong); box-shadow: var(--aicc-shadow-md); } }
+.aicc-plan__price { padding-block: var(--aicc-space-2); border-block: 1px solid var(--aicc-border); }
+.aicc-plan__amount { color: var(--aicc-primary-strong); }
+.aicc-plan__actions { display: grid; gap: var(--aicc-space-3); align-self: end; }
+.aicc-plan__soon { margin: 0; text-align: center; font-size: var(--aicc-text-sm); font-weight: 600; color: var(--aicc-text-muted); }
+.aicc-plan__nocard { margin: 0; text-align: center; font-size: var(--aicc-text-sm); color: var(--aicc-text-muted); }
+.aicc-planstate { margin: 0 0 var(--aicc-space-5); padding: var(--aicc-space-3) var(--aicc-space-4); border: 1px solid var(--aicc-border); border-inline-start: 4px solid var(--aicc-success); border-radius: var(--aicc-radius-lg); background: var(--aicc-surface); font-weight: 600; max-inline-size: 46rem; }
+.aicc-assure { padding-block: var(--aicc-space-4); background: var(--aicc-surface-sunken); border-block-end: 1px solid var(--aicc-border); }
+.aicc-assure__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--aicc-space-2) var(--aicc-space-5); font-weight: 650; font-size: var(--aicc-text-sm); }
+.aicc-assure__list li { display: inline-flex; align-items: center; gap: 0.5rem; min-block-size: 2rem; }
+.aicc-assure__list svg { color: var(--aicc-success); flex: none; }
+.aicc-hero-facts { list-style: none; margin: var(--aicc-space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--aicc-space-2); }
+.aicc-hero-facts li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border: 1px solid var(--aicc-border); border-radius: 999px; background: var(--aicc-surface); font-size: var(--aicc-text-sm); font-weight: 600; color: var(--aicc-text); }
+.aicc-hero-facts svg { color: var(--aicc-success); flex: none; }
+
 .aicc-plan--compact .aicc-plan__amount { font-size: 2.25rem; }
 
 /* ── Legal / long-form documents ──────────────────────────────────────── */
@@ -1282,7 +1299,7 @@ html[data-ea-mode]:not([data-ea-over]) .aicc-hero { padding-block-start: calc(9r
 .aicc-hero-actions { margin-block-start: 2rem; }
 /* phones: the headline is scaled to the width so "From Every Visit" is one line down to 320 px; the subtitle is a little smaller; the actions stay close to it */
 @media (max-width: 39.99rem) {
-  .aicc-hero-title { margin-block-start: 1rem; font-size: clamp(1.75rem, calc((100vw - 3rem) / 9.4), 2.5rem); line-height: 1.08; }
+  .aicc-hero-title { margin-block-start: 1rem; font-size: clamp(1.625rem, calc((100vw - 3rem) / 11), 2.25rem); line-height: 1.08; }
   .aicc-hero-lead { margin-block-start: 0.9rem; font-size: 1.125rem; line-height: 1.5; }
   .aicc-hero-actions { margin-block-start: 1.5rem; }
 }
@@ -1302,7 +1319,7 @@ html[data-ea-mode]:not([data-ea-over]) .aicc-hero { padding-block-start: calc(9r
 /* Headline size: the lines are short ("From Every Visit", 16 characters), so the headline can be larger than the P23 sizes. Cyrillic is wider and has its own factor. The rules are
  * written for every build EXCEPT a live Early Access one (that view keeps its own compaction above, which is more specific there). Laptop-height screens keep the primary action on the first screen. */
 @media (min-width: 64rem) {
-  html:not([data-ea-mode]:not([data-ea-over])) .aicc-hero--home .aicc-hero-title { font-size: min(4.25rem, calc((100vw - 7.5rem) / 16)); }
+  html:not([data-ea-mode]:not([data-ea-over])) .aicc-hero--home .aicc-hero-title { font-size: min(3.75rem, calc((100vw - 7.5rem) / 20)); }
   html:not([data-ea-mode]:not([data-ea-over])):lang(ru) .aicc-hero--home .aicc-hero-title { font-size: min(4rem, calc((100vw - 7.5rem) / 18.5)); }
 }
 @media (min-width: 64rem) and (max-height: 47.5rem) {
@@ -1315,7 +1332,7 @@ html[data-ea-mode]:not([data-ea-over]) .aicc-hero { padding-block-start: calc(9r
   html:not([data-ea-mode]:not([data-ea-over])) .aicc-hero--home .aicc-hero__grid { inline-size: 100%; }
 }
 @media (max-width: 39.99rem) {
-  :root:not(:lang(ru)) .aicc-hero--home .aicc-hero-title { font-size: clamp(1.75rem, calc((100vw - 3rem) / 8.4), 2.75rem); }
+  :root:not(:lang(ru)) .aicc-hero--home .aicc-hero-title { font-size: clamp(1.625rem, calc((100vw - 3rem) / 11), 2.5rem); }
 }
 @media (not (forced-colors: active)) {
   .aicc-hero--home .aicc-hero-actions .aicc-btn--secondary { background: var(--aicc-surface); -webkit-backdrop-filter: none; backdrop-filter: none; border: 2px solid var(--aicc-primary-strong); color: var(--aicc-primary-strong); font-weight: 600; box-shadow: 0 1px 2px rgb(15 23 42 / 0.08); }
@@ -1392,4 +1409,11 @@ html[data-ea-mode]:not([data-ea-over]) .aicc-pagehead { padding-block-start: cla
 @media (hover: hover) {
   .aicc-plan { transition: transform var(--aicc-dur, 0.2s) var(--aicc-ease, ease), box-shadow var(--aicc-dur, 0.2s) var(--aicc-ease, ease); }
   .aicc-plan:hover { transform: translateY(-2px); box-shadow: var(--aicc-shadow-md); }
+}
+
+/* monthly model: the home hero eyebrow is the full positioning line; on phones it is set smaller so the primary action stays in the first screen */
+@media (max-width: 39.99rem) {
+  .aicc-hero--home .aicc-hero__kicker .aicc-pill, .aicc-hero--home .aicc-hero__kicker > * { font-size: 0.6875rem; letter-spacing: 0.04em; }
+  .aicc-hero--home .aicc-hero-lead { margin-block-start: 0.75rem; font-size: 1rem; }
+  .aicc-hero--home .aicc-hero-actions { margin-block-start: 1.125rem; }
 }

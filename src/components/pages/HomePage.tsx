@@ -4,7 +4,8 @@ import type { Dictionary } from "@/i18n";
 import { fbProps, txProps } from "@/i18n";
 import { Lb, Rich, type RichCtx } from "@/lib/rich";
 import { PLANS } from "@/data/plans";
-import { COMMERCE_OPEN, getStartedUrl } from "@/lib/site";
+import { COMMERCE_OPEN, TRIAL_SIGNUP_OPEN, getStartedUrl } from "@/lib/site";
+import { startUrl } from "@/lib/selfService";
 import { EA_ON, EA_OPEN } from "@/lib/earlyAccess";
 import { EaClosingLead, EaCta, EaHeroBadge, EaHeroSupport, EaStatusNote } from "@/components/ea/Ea";
 import { SoonBandActions } from "@/components/ui/Soon";
@@ -35,7 +36,7 @@ export function HomePage({ locale, t }: { locale: Locale; t: Dictionary }) {
   const confidence = (
     <ul className="aicc-pricing-confidence" {...fb("home.pricing")}>
       <li>{R(h.pricing.confidence.price)}</li>
-      <li>{h.pricing.confidence.guarantee}</li>
+      <li>{h.pricing.confidence.trial}</li>
       <li>{h.pricing.confidence.renewal}</li>
     </ul>
   );
@@ -69,9 +70,16 @@ export function HomePage({ locale, t }: { locale: Locale; t: Dictionary }) {
               {/* P36 (owner correction): the launch offer is SUPPLEMENTARY. Try Live Demo and See Pricing are the two Hero actions in every mode (the P35 build replaced the demo with an inert status chip: never again).
                    A real "Request Free Access" link is added ONLY when the intake is open (EA_OPEN); an announce Hero is the ordinary P24 Hero plus the pill and the support lines. */}
               {EA_ON && EA_OPEN ? <EaCta locale={locale} t={t} variant="primary" /> : null}
-              {demoCta(EA_ON && EA_OPEN && !SS_ON ? "secondary" : "primary")}
+              {/* Monthly model: a real "Start free trial" link only when the sign-up is published (NEXT_PUBLIC_AICC_TRIAL_SIGNUP=open); it is never shown in a launch-offer build, which has its own actions */}
+              {!EA_ON && TRIAL_SIGNUP_OPEN ? (
+                <Button href={startUrl(locale)} variant="primary" size="lg" {...tx("common.trial.start")} icon={<ArrowRight size={16} className="aicc-flip" aria-hidden="true" />}>{t.common.trial.start}</Button>
+              ) : null}
+              {demoCta(EA_ON && EA_OPEN && !SS_ON || (!EA_ON && TRIAL_SIGNUP_OPEN) ? "secondary" : "primary")}
               <Button href={localePath(locale, "pricing")} variant="secondary" size="lg" {...tx("home.hero.ctaPlans")}>{h.hero.ctaPlans}</Button>
             </div>
+            <ul className="aicc-hero-facts aicc-fade-up" style={{ ["--i" as string]: 4 }} aria-label={h.hero.highlightsLabel}>
+              {h.hero.highlights.map((x) => (<li key={x}><Check size={16} aria-hidden="true" /><span>{R(x)}</span></li>))}
+            </ul>
             {/* P34 (owner request): three short support lines under the launch-offer buttons; nothing in an ordinary build */}
             <EaHeroSupport locale={locale} t={t} />
           </div>
@@ -275,8 +283,8 @@ export function HomePage({ locale, t }: { locale: Locale; t: Dictionary }) {
                 locale={locale}
                 storesLabel={p.stores === 1 ? t.common.plan.oneStore : t.common.plan.upToStores.replace("{n}", String(p.stores))}
                 fit={t.pricing.plans[p.id].fit}
-                perYear={t.common.plan.perYear}
-                featuredLabel={p.featured ? t.common.plan.recommended : undefined}
+                perMonth={t.common.plan.perMonth}
+                trial={t.common.trial}
                 features={[]}
                 cta={t.common.plan.choose.replace("{plan}", t.pricing.plans[p.id].name)}
                 soon={t.common.soon.label}
@@ -353,7 +361,7 @@ export function HomePage({ locale, t }: { locale: Locale; t: Dictionary }) {
               ) : (
               <div className="aicc-stack aicc-stack--lg" {...(EA_ON ? { "data-ea-after": "" } : {})}>
                 {COMMERCE_OPEN ? <p className="aicc-lead">{h.final.body}</p> : <p className="aicc-lead" {...tx("common.soon.band")}>{t.common.soon.band}</p>}
-                <p className="aicc-lead aicc-lead--sub">{R(h.final.guarantee)}</p>
+                <p className="aicc-lead aicc-lead--sub">{R(h.final.billing)}</p>
                 {COMMERCE_OPEN ? (
                   <div className="aicc-hero-actions">
                     <Button href={getStartedUrl(locale)} variant="primary" size="lg" {...tx("common.getStarted")}>

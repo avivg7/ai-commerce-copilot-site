@@ -2,11 +2,11 @@ import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import type { PlanId } from "@/data/plans";
 
 /** The three plan ids (src/data/plans.ts PLANS order); the only values a `?plan=` can carry. */
-export const JOURNEY_PLAN_IDS: readonly PlanId[] = ["solo", "studio", "agency"];
+export const JOURNEY_PLAN_IDS: readonly PlanId[] = ["solo", "growth", "scale"];
 
 /**
  * P41: the self-service journey page (`/get-started/`, a Site-exported page that exists ONLY in a self-service build, src/lib/requestRoutes.ts). Pure helpers, no env and no DOM:
- * the pricing controls (client), the header and the page itself build the same link. The plan is a plain preselection (`?plan=solo|studio|agency`): any other value, and any other
+ * the pricing controls (client), the header and the page itself build the same link. The plan is a plain preselection (`?plan=solo|growth|scale`): any other value, and any other
  * query parameter, is ignored and never forwarded.
  */
 export const JOURNEY_SLUG = "get-started";
@@ -16,7 +16,7 @@ export function journeyPath(locale: Locale): string {
   return `${locale === DEFAULT_LOCALE ? "" : `/${locale}`}/${JOURNEY_SLUG}/`;
 }
 
-/** The plan a query string names (`?plan=studio`), or null: exactly one of the three plan ids, case-sensitive; unknown parameters and unknown values are ignored. */
+/** The plan a query string names (`?plan=growth`), or null: exactly one of the three plan ids, case-sensitive; unknown parameters and unknown values are ignored. */
 export function planFromSearch(search: string): PlanId | null {
   if (typeof search !== "string" || search.length > 2048) return null;
   const v = new URLSearchParams(search.startsWith("?") ? search : `?${search}`).get("plan");

@@ -5,7 +5,7 @@ import { SITE_URL, absoluteUrl } from "@/lib/site";
 import type { RouteId } from "@/lib/routes";
 import { formatPlain, type RichCtx } from "@/lib/rich";
 import { faqById, faqSelection, faqText, type FaqPageKey } from "@/data/faq";
-import { LEGAL_REVIEW_APPROVED, STRUCTURED_OFFERS } from "@/lib/site";
+import { COMMERCE_OPEN, LEGAL_REVIEW_APPROVED, STRUCTURED_OFFERS } from "@/lib/site";
 
 /** Truthful structured data only: no aggregateRating, no reviews, no invented address, phone or sameAs. */
 export function organizationLd(t: Dictionary) {
@@ -33,14 +33,17 @@ export function softwareLd(locale: Locale, t: Dictionary) {
     url: absoluteUrl(locale, "home"),
     inLanguage: locale,
     publisher: { "@id": `${SITE_URL}/#organization` },
-    // Purchasable-price schema only when the owner switch is on (checkout live). Default OFF: no `offers` at all. See STRUCTURED_OFFERS in site.ts.
+    // Purchasable-price schema only when the owner switch is on (checkout live). Default OFF: no `offers` at all (the honest state while nothing can be bought). See STRUCTURED_OFFERS in site.ts.
+    // Monthly model: when it is on, every offer is a USD price per MONTH (UnitPriceSpecification, unitCode MON) and availability says what is true: InStock only when paid checkout is open, otherwise PreOrder, never InStock for a purchase that cannot be made.
     ...(STRUCTURED_OFFERS
       ? {
           offers: PLANS.map((p) => ({
             "@type": "Offer",
             name: t.pricing.plans[p.id].name,
-            price: String(p.price),
+            price: p.price.toFixed(2),
             priceCurrency: CURRENCY,
+            availability: COMMERCE_OPEN ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+            priceSpecification: { "@type": "UnitPriceSpecification", price: p.price.toFixed(2), priceCurrency: CURRENCY, unitCode: "MON", billingIncrement: 1 },
             url: absoluteUrl(locale, "pricing"),
             description: `${t.common.plan.sameFeatures}. ${p.stores === 1 ? t.common.plan.oneStore : t.common.plan.upToStores.replace("{n}", String(p.stores))}.`,
           })),

@@ -26,7 +26,7 @@ export function SsCta({ href, infoHref, labels, closedNote, initial, featured = 
   labels: SsCtaLabels;
   /** The line under the closed status. */
   closedNote: string;
-  /** Studio: the primary (gradient) link; the others are outline links. */
+  /** Growth: the primary (gradient) link; the others are outline links. */
   featured?: boolean;
   /** The control sits on the dark closing band (primary link, inverse status region). */
   inverse?: boolean;

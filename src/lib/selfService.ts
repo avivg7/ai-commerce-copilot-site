@@ -8,7 +8,7 @@ import { parseSsInitial, SS_REG_CLOSE_MS } from "./ssStatus";
  * P37 SELF-SERVICE FREE TRIAL build switch, ORTHOGONAL to the launch-offer mode (NEXT_PUBLIC_AICC_EARLY_ACCESS=off|announce|open|verify):
  *   NEXT_PUBLIC_AICC_SELFSERVICE   exactly "on" = every plan-card control, closing band, the header "Get started" and the Product "Get started" are SIGN-UP aware: they show the build's initial state (NEXT_PUBLIC_AICC_SS_INITIAL, default
  *                                  coming_soon = plain text "Free trial registration opens soon") and are upgraded at run time to the Control Plane sign-up
- *                                  `{CP}/start/?plan=<solo|studio|agency>` (language-prefixed: /he/start/ ...) only when GET /wp-json/aicc/v1/signup/status says open or waitlist. Anything else (including "true", "1", "ON") = OFF (the default): the build is byte-for-byte
+ *                                  `{CP}/start/?plan=<solo|growth|scale>` (language-prefixed: /he/start/ ...) only when GET /wp-json/aicc/v1/signup/status says open or waitlist. Anything else (including "true", "1", "ON") = OFF (the default): the build is byte-for-byte
  *                                  the P36 export for the same environment (proved by `node scripts/export-hash.mjs`).
  * The Hero keeps "Try Live Demo" (#demo, primary) and "See Pricing" in every mode; a card NEVER links to #demo or to /request-access/ while this is on. "Sign in" stays on the account page (a returning customer signs in, not up).
  * The Control Plane /start/ page renders the truthful state (open | waitlist | cutoff | paused); the static card only reads GET /wp-json/aicc/v1/signup/status at run time (src/lib/ssStatus.ts).
@@ -49,7 +49,7 @@ export function parseStartUrl(raw: string | undefined): string | null {
   return raw;
 }
 const START_URL_EN = parseStartUrl(process.env.NEXT_PUBLIC_AICC_START_URL) || `${SITE_URL}/start/`;
-/** The sign-up URL in the page language, with the plan as a plain preselection: https://www.copilt.org/he/start/?plan=studio. Same locale-prefix rule as the account URL (localizeAccountUrl). */
+/** The sign-up URL in the page language, with the plan as a plain preselection: https://www.copilt.org/he/start/?plan=growth. Same locale-prefix rule as the account URL (localizeAccountUrl). */
 export function startUrl(locale: Locale, plan?: PlanId): string {
   const base = localizeAccountUrl(START_URL_EN, locale);
   if (!plan) return base;

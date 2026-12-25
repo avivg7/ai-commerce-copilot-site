@@ -69,7 +69,7 @@ export function RequestAccessPage({ locale, t }: { locale: Locale; t: Dictionary
                 errorGeneric: r.errorGeneric, errorBusy: r.errorBusy, errorBot: r.errorBot, errorTooBig: r.errorTooBig, errorNetwork: r.errorNetwork, retry: r.retry,
                 fieldRequired: r.fieldRequired, emailInvalid: r.emailInvalid, storeInvalid: r.storeInvalid, checkRequired: r.checkRequired, summary: r.summary,
                 botLabel: r.botLabel, botFailed: r.botFailed, noticeLabel: r.noticeLabel,
-                plans: { solo: names.solo.name, studio: names.studio.name, agency: names.agency.name },
+                plans: { solo: names.solo.name, growth: names.growth.name, scale: names.scale.name },
               }}
             />
             <noscript><p className="aicc-muted" style={{ marginBlockStart: "1rem" }}>{r.closedBody}</p></noscript>

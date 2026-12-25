@@ -114,13 +114,15 @@ export const TRANSLATION_REVIEW: Record<Locale, "source-draft-pending-legal-revi
  * authority approves them together with the legal pages before launch.
  */
 export const LEGAL_REVIEW_KEYS = [
-  "home.final.guarantee",
-  "home.pricing.confidence.guarantee",
+  "home.final.billing",
+  "home.pricing.confidence.trial",
   "pricing.terms.try.body",
   "pricing.terms.renewal.body",
   "pricing.terms.back.body",
   "product.history.p3",
   "product.measure.consent",
-  "common.plan.guarantee",
-  "common.plan.renewal",
+  "common.plan.trial",
+  "common.plan.renews",
+  "common.plan.billing",
+  "pricing.plansSection.note",
 ] as const;

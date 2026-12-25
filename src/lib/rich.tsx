@@ -11,7 +11,7 @@ import { splitLabels } from "../../brand/js/motion.js";
 
 /**
  * Renders the dictionary mini-markup (see src/i18n/en.ts header): **bold**, [label](route:x), [label](https://...),
- * and {tokens}. In right-to-left locales, Latin runs (AICC, Studio, $199) are wrapped in <bdi> so they never scramble.
+ * and {tokens}. In right-to-left locales, Latin runs (AICC, Growth, $199) are wrapped in <bdi> so they never scramble.
  */
 export interface RichCtx {
   locale: Locale;
@@ -24,9 +24,9 @@ type Resolved = { text: string; pending?: "line" | "detail"; href?: string };
 function resolveToken(name: string, ctx: RichCtx, currencyNote = true): Resolved | null {
   const { locale } = ctx;
   if (ctx.vars && name in ctx.vars) return { text: ctx.vars[name] };
-  const priceMatch = /^price(Solo|Studio|Agency)$/.exec(name);
+  const priceMatch = /^price(Solo|Growth|Scale)$/.exec(name);
   if (priceMatch) return { text: formatPrice(planById(priceMatch[1].toLowerCase() as "solo").price, locale) + (currencyNote ? currencySuffix(locale) : "") };
-  const storesMatch = /^stores(Solo|Studio|Agency)$/.exec(name);
+  const storesMatch = /^stores(Solo|Growth|Scale)$/.exec(name);
   if (storesMatch) return { text: String(planById(storesMatch[1].toLowerCase() as "solo").stores) };
   if (name === "year") return { text: formatYear(locale) };
   if (name === "date") return { text: formatDate(ACCESSIBILITY_REVIEWED_ON, locale) };
@@ -77,8 +77,8 @@ const TOKEN_RE = /(\*\*[^*]+\*\*|\[[^\]]+\]\((?:route:[a-z-]+|https?:\/\/[^)]+)\
 export function Rich({ text, ctx }: { text: string; ctx: RichCtx }): ReactNode {
   const rtl = LOCALE_META[ctx.locale].dir === "rtl";
   const pieces = text.split(TOKEN_RE);
-  // Several prices in one sentence say "(USD)" once, after the last one (ru: "Solo $99, Studio $199, Agency $499 (USD)").
-  const lastPrice = pieces.reduce((acc, p, i) => (/^\{price(Solo|Studio|Agency)\}$/.test(p) ? i : acc), -1);
+  // Several prices in one sentence say "(USD)" once, after the last one (ru: "Solo $99, Growth $199, Scale $499 (USD)").
+  const lastPrice = pieces.reduce((acc, p, i) => (/^\{price(Solo|Growth|Scale)\}$/.test(p) ? i : acc), -1);
   return (
     <>
       {pieces.map((piece, i) => {
@@ -137,7 +137,7 @@ export function formatPlain(text: string, ctx: RichCtx): string {
   const flat = text
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/\[([^\]]+)\]\((?:route:[a-z-]+|https?:\/\/[^)]+)\)/g, "$1");
-  const lastPriceAt = Math.max(-1, ...[...flat.matchAll(/\{price(?:Solo|Studio|Agency)\}/g)].map((x) => x.index ?? -1));
+  const lastPriceAt = Math.max(-1, ...[...flat.matchAll(/\{price(?:Solo|Growth|Scale)\}/g)].map((x) => x.index ?? -1));
   return flat.replace(/\{([A-Za-z0-9]+)\}/g, (m, name: string, offset: number) => {
     const r = resolveToken(name, ctx, offset === lastPriceAt);
     if (!r) return m;

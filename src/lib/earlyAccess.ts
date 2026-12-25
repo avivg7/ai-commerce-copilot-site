@@ -170,7 +170,7 @@ export const EA_INTAKE_CLOSES = EA_EXTENDED && EA_OPEN;
 
 
 /**
- * Where the request buttons lead in OPEN mode (P32): the launch-offer request page of this site, in the page language, with the plan as a query hint (`?plan=studio`, a plain
+ * Where the request buttons lead in OPEN mode (P32): the launch-offer request page of this site, in the page language, with the plan as a query hint (`?plan=growth`, a plain
  * preselection; nothing secret). It is the same-origin form of the intake contract (the request-access API of the Control Plane). A build can never lead anywhere else: the older
  * NEXT_PUBLIC_AICC_EARLY_ACCESS_URL override is no longer a destination (launch:check reports it if it is still set).
  */

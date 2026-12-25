@@ -188,7 +188,7 @@ export function EaHeroBadge({ locale, t, ordinary }: { locale: Locale; t: Dictio
  * The request button: rendered ONLY when the intake is really open (a link to /request-access/ on this site). In ANNOUNCE builds it renders NOTHING (P36: the P35 "status chip" was an inert
  * <p class="aicc-btn"> in the primary slot and replaced Try Live Demo). The announce status is the plain text of EaStatusNote. In the closed phase of an extended OPEN build the status says that new requests are closed.
  */
-export function EaCta({ locale, t, size = "lg", variant = "primary", plan }: { locale: Locale; t: Dictionary; size?: "md" | "lg"; variant?: "primary" | "secondary"; plan?: "solo" | "studio" | "agency" }) {
+export function EaCta({ locale, t, size = "lg", variant = "primary", plan }: { locale: Locale; t: Dictionary; size?: "md" | "lg"; variant?: "primary" | "secondary"; plan?: "solo" | "growth" | "scale" }) {
   if (!EA_ON || !EA_OPEN || SS_ON) return null; // P37: no request button while self-service is on (the sign-up replaces the request)
   const arrow = <ArrowRight size={18} className="aicc-flip" aria-hidden="true" />;
   return (

@@ -50,7 +50,7 @@ const closedNoteOf = (t: Dictionary) => { const n = t.ea.ss.state; return COMMER
  * The self-service control (docs/design/p41-journey.md): a real link to this site's journey page "See how it works" while registration is not open (the static HTML of the default build and every failed answer), a link to
  * {CP}/start/?plan=<plan> in the page language when the build says `link`, and, at run time, that sign-up link only when the Control Plane answers open or waitlist (see SsCta / src/lib/ssStatus.ts); the closed status region
  * from the registration cutoff. Async so the client component is imported lazily behind the constant.
- * `featured` = Studio (primary link); `inverse` = on the dark closing band (plan-less: no `plan`, so "/start/" without ?plan= and no plan name for screen readers).
+ * `featured` = Growth (primary link); `inverse` = on the dark closing band (plan-less: no `plan`, so "/start/" without ?plan= and no plan name for screen readers).
  */
 export async function SsCtaSlot({ locale, t, plan, featured = false, inverse = false, announce = true, srName }: { locale: Locale; t: Dictionary; plan?: PlanId; featured?: boolean; inverse?: boolean; announce?: boolean; srName?: string }): Promise<ReactNode> {
   // the import sits INSIDE a branch that webpack folds away when the compile-time constant is not "1" (an early `return` would not remove the import): every other build carries no trace of the client control
@@ -124,11 +124,11 @@ export async function SsPlanFinderSlot({ locale, t, s, lang, dir }: { locale: Lo
         lang={lang}
         dir={dir}
         initial={SS_INITIAL}
-        hrefs={{ solo: startUrl(locale, "solo"), studio: startUrl(locale, "studio"), agency: startUrl(locale, "agency") }}
-        infoHrefs={{ solo: journeyUrl(locale, "solo"), studio: journeyUrl(locale, "studio"), agency: journeyUrl(locale, "agency") }}
+        hrefs={{ solo: startUrl(locale, "solo"), growth: startUrl(locale, "growth"), scale: startUrl(locale, "scale") }}
+        infoHrefs={{ solo: journeyUrl(locale, "solo"), growth: journeyUrl(locale, "growth"), scale: journeyUrl(locale, "scale") }}
         labels={labelsOf(t)}
         closedNote={closedNoteOf(t)}
-        capacity={{ solo: cap(planById("solo").stores), studio: cap(planById("studio").stores), agency: cap(planById("agency").stores), lang: a.lang, dir: a.dir }}
+        capacity={{ solo: cap(planById("solo").stores), growth: cap(planById("growth").stores), scale: cap(planById("scale").stores), lang: a.lang, dir: a.dir }}
       />
     );
   }

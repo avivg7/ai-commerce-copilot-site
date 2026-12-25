@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FormField, Badge } from "@/components/ui/Primitives";
 import { Button } from "@/components/ui/Button";
 import { PLANS } from "@/data/plans";
-import { COMMERCE_OPEN, planUrl } from "@/lib/site";
+import { COMMERCE_OPEN, TRIAL_SIGNUP_OPEN, planUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 
 export interface PlanFinderStrings {
@@ -13,10 +13,12 @@ export interface PlanFinderStrings {
   many: string;
   empty: string;
   suggestion: string;
-  results: { solo: string; studio: string; agency: string };
-  names: { solo: string; studio: string; agency: string };
+  results: { solo: string; growth: string; scale: string };
+  names: { solo: string; growth: string; scale: string };
   choose: string; // already contains the plan name placeholder {plan}
   soon: string; // "Purchases open soon": shown instead of the button while commercial checkout is closed
+  trial?: string; // "Start free trial ({plan})": the real sign-up link, passed only by a build that publishes the trial sign-up
+  trialHrefs?: Record<"solo" | "growth" | "scale", string>; // the sign-up URLs, computed on the server (this client component must not import the sign-up URL module)
 }
 
 /** Tiny helper: how many stores -> which plan. Validates on blur/submit, error tied to the field with aria-describedby. */
@@ -61,6 +63,9 @@ export function PlanFinder({ s, locale, lang, dir }: { s: PlanFinderStrings; loc
                 <Badge tone="success">{s.suggestion}</Badge>{" "}
                 <strong>{s.results[plan.id]}</strong>
               </p>
+              {TRIAL_SIGNUP_OPEN && s.trial && s.trialHrefs ? (
+                <Button href={s.trialHrefs[plan.id]} variant="primary">{s.trial.replace("{plan}", s.names[plan.id])}</Button>
+              ) : null}
               {COMMERCE_OPEN ? (
                 <Button href={planUrl(plan.id, locale)} variant="primary">
                   {s.choose.replace("{plan}", s.names[plan.id])}

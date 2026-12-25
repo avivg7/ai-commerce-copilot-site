@@ -4,7 +4,8 @@ import type { Dictionary } from "@/i18n";
 import { fbProps, txProps } from "@/i18n";
 import { Rich, type RichCtx } from "@/lib/rich";
 import { PLANS } from "@/data/plans";
-import { COMMERCE_OPEN, getStartedUrl } from "@/lib/site";
+import { COMMERCE_OPEN, TRIAL_SIGNUP_OPEN, getStartedUrl } from "@/lib/site";
+import { startUrl } from "@/lib/selfService";
 import { EA_ON, EA_OPEN } from "@/lib/earlyAccess";
 
 import { EaAfterNote, EaClosingLead, EaCta, EaPlanTerms, EaPricingNote, EaSection, EaStatusNote } from "@/components/ea/Ea";
@@ -29,9 +30,9 @@ export function PricingPage({ locale, t }: { locale: Locale; t: Dictionary }) {
   const fb = (path: string) => fbProps(locale, path);
   const tx = (path: string) => { const { lang, dir } = txProps(locale, path); return { lang, dir }; };
   const storesLabel = (n: number) => (n === 1 ? t.common.plan.oneStore : t.common.plan.upToStores.replace("{n}", String(n)));
-  const shared = [t.common.plan.term, t.common.plan.guarantee];
-  const sharedPaths = ["common.plan.term", "common.plan.guarantee"];
-  const names = { solo: p.plans.solo.name, studio: p.plans.studio.name, agency: p.plans.agency.name };
+  const shared = [t.common.plan.billing, t.common.plan.trial];
+  const sharedPaths = ["common.plan.billing", "common.plan.trial"];
+  const names = { solo: p.plans.solo.name, growth: p.plans.growth.name, scale: p.plans.scale.name };
 
   return (
     <>
@@ -45,6 +46,19 @@ export function PricingPage({ locale, t }: { locale: Locale; t: Dictionary }) {
       </div>
 
       <EaAfterNote locale={locale} t={t} />
+
+      {/* 1b. The five promises of the monthly model, before any price (every one is a fact from brand/content/facts.json) */}
+      {SS_ON ? null : (
+        <section className="aicc-assure" aria-label={p.assure.label} {...fb("pricing.assure")}>
+          <Container>
+            <ul className="aicc-assure__list">
+              {(["trial", "noCard", "commission", "monthly", "cancel"] as const).map((k) => (
+                <li key={k}><Check size={18} aria-hidden="true" /><span>{p.assure.items[k]}</span></li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       {/* 2. What every plan includes, before any price */}
       <Section tone="surface" labelledBy="included-title" fb={fb("pricing.included")}>
@@ -64,7 +78,7 @@ export function PricingPage({ locale, t }: { locale: Locale; t: Dictionary }) {
       <Section tone="sunken" labelledBy="plans-title" fb={fb("pricing.plansSection")}>
         <Container>
           <SsPricing locale={locale} t={t} titleId="plans-title" />
-          <p className="aicc-countline" style={{ marginBlockStart: "1.5rem" }}>{p.plansSection.note} {t.common.plan.renewal}</p>
+          <p className="aicc-countline" style={{ marginBlockStart: "1.5rem" }}>{p.plansSection.note} {t.common.plan.renews}</p>
           <p className="aicc-countline" style={{ marginBlockStart: "0.5rem" }} {...tx("pricing.teaser")}>
             {p.teaser.text}{" "}
             <LocaleLink locale={locale} route="product" hash="demo" className="aicc-link">{p.teaser.link}</LocaleLink>
@@ -75,6 +89,12 @@ export function PricingPage({ locale, t }: { locale: Locale; t: Dictionary }) {
       <Section tone="sunken" labelledBy="plans-title" fb={fb("pricing.plansSection")}>
         <Container>
           <SectionHeading id="plans-title" title={p.plansSection.title} />
+          {/* the honest state, said once above the cards: the trial is the only thing that can be started; paid purchases are announced as soon */}
+          {EA_ON ? null : (
+            <p className="aicc-planstate" role="status" data-trial-state={TRIAL_SIGNUP_OPEN ? "open" : "soon"} data-commerce={COMMERCE_OPEN ? "open" : "closed"} {...tx(TRIAL_SIGNUP_OPEN ? "common.trial.statusOpen" : "common.trial.statusSoon")}>
+              {COMMERCE_OPEN ? t.common.trial.noCard : TRIAL_SIGNUP_OPEN ? t.common.trial.statusOpen : t.common.trial.statusSoon}
+            </p>
+          )}
           <div className="aicc-plans">
             {PLANS.map((pl) => (
               <PricingCard
@@ -85,8 +105,8 @@ export function PricingPage({ locale, t }: { locale: Locale; t: Dictionary }) {
                 locale={locale}
                 storesLabel={storesLabel(pl.stores)}
                 fit={p.plans[pl.id].fit}
-                perYear={t.common.plan.perYear}
-                featuredLabel={pl.featured ? t.common.plan.recommended : undefined}
+                perMonth={t.common.plan.perMonth}
+                trial={t.common.trial}
                 features={shared}
                 featurePaths={sharedPaths}
                 cta={t.common.plan.choose.replace("{plan}", p.plans[pl.id].name)}
@@ -100,7 +120,7 @@ export function PricingPage({ locale, t }: { locale: Locale; t: Dictionary }) {
               // P34 (owner list): the three short support lines come first, right under the cards
               .concat(EA_ON ? [<EaStatusNote key="ea-status" locale={locale} t={t} />, <EaPlanTerms key="ea-terms" locale={locale} t={t} />] : [])}
           </div>
-          <p className="aicc-countline" style={{ marginBlockStart: "1.5rem" }}>{EA_ON && !SS_ON ? <EaPricingNote locale={locale} t={t} ordinary={p.plansSection.note} /> : p.plansSection.note} {t.common.plan.renewal}</p>
+          <p className="aicc-countline" style={{ marginBlockStart: "1.5rem" }}>{EA_ON && !SS_ON ? <EaPricingNote locale={locale} t={t} ordinary={p.plansSection.note} /> : p.plansSection.note} {t.common.plan.renews}</p>
           <p className="aicc-countline" style={{ marginBlockStart: "0.5rem" }} {...tx("pricing.teaser")}>
             {p.teaser.text}{" "}
             <LocaleLink locale={locale} route="product" hash="demo" className="aicc-link">{p.teaser.link}</LocaleLink>
@@ -117,7 +137,7 @@ export function PricingPage({ locale, t }: { locale: Locale; t: Dictionary }) {
         <Container narrow>
           <SectionHeading id="which-title" title={p.which.title} lead={p.which.lead} />
           <div className="aicc-card aicc-which" role="list">
-            {(["solo", "studio", "agency"] as const).map((k) => (
+            {(["solo", "growth", "scale"] as const).map((k) => (
               <p key={k} className="aicc-which__row" role="listitem">
                 <span>{p.which.items[k]}</span>
                 <strong><bdi>{p.plans[k].name}</bdi></strong>
@@ -137,7 +157,7 @@ export function PricingPage({ locale, t }: { locale: Locale; t: Dictionary }) {
                 many: p.finder.many,
                 empty: p.finder.empty,
                 suggestion: p.finder.suggestion,
-                results: { solo: p.finder.resultSolo, studio: p.finder.resultStudio, agency: p.finder.resultAgency },
+                results: { solo: p.finder.resultSolo, growth: p.finder.resultGrowth, scale: p.finder.resultScale },
                 names,
               }}
             />
@@ -152,10 +172,12 @@ export function PricingPage({ locale, t }: { locale: Locale; t: Dictionary }) {
               many: p.finder.many,
               empty: p.finder.empty,
               suggestion: p.finder.suggestion,
-              results: { solo: p.finder.resultSolo, studio: p.finder.resultStudio, agency: p.finder.resultAgency },
+              results: { solo: p.finder.resultSolo, growth: p.finder.resultGrowth, scale: p.finder.resultScale },
               names,
               choose: t.common.plan.choose,
               soon: t.common.soon.label,
+              trial: t.common.trial.choose,
+              trialHrefs: { solo: startUrl(locale, "solo"), growth: startUrl(locale, "growth"), scale: startUrl(locale, "scale") },
             }}
           />
           )}

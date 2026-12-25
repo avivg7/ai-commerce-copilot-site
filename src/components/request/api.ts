@@ -31,7 +31,7 @@ export async function fetchStatus(signal?: AbortSignal): Promise<StatusResult> {
 export type CreateBody = {
   email: string;
   store_url: string;
-  plan: "solo" | "studio" | "agency";
+  plan: "solo" | "growth" | "scale";
   operator_confirmed: true;
   terms_accepted: true;
   lang: "en" | "he" | "es" | "ru";

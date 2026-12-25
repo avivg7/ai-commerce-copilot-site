@@ -4,7 +4,8 @@ import { txProps } from "@/i18n";
 import { Rich } from "@/lib/rich";
 import { Button } from "@/components/ui/Button";
 import { localePath } from "@/lib/routes";
-import { COMMERCE_OPEN } from "@/lib/site";
+import { COMMERCE_OPEN, TRIAL_SIGNUP_OPEN } from "@/lib/site";
+import { startUrl } from "@/lib/selfService";
 
 /**
  * "Purchases open soon": the honest state of every purchase button, band and suggestion while commercial checkout is closed (NEXT_PUBLIC_AICC_COMMERCE_OPEN is not "true", the default).
@@ -31,7 +32,8 @@ export function SoonBandActions({ locale, t, to = "pricing" }: { locale: Locale;
   return (
     <div className="aicc-stack" style={{ justifyItems: "start" }}>
       <div className="aicc-hero-actions">
-        <Button href={localePath(locale, to)} variant="primary" size="lg" lang={lang} dir={dir}>{label}</Button>
+        {TRIAL_SIGNUP_OPEN ? <Button href={startUrl(locale)} variant="primary" size="lg" {...(({ lang, dir }) => ({ lang, dir }))(txProps(locale, "common.trial.start"))}>{t.common.trial.start}</Button> : null}
+        <Button href={localePath(locale, to)} variant={TRIAL_SIGNUP_OPEN ? "ghost" : "primary"} size="lg" lang={lang} dir={dir}>{label}</Button>
       </div>
       <SoonContact locale={locale} t={t} inverse />
     </div>

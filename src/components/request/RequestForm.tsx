@@ -4,7 +4,7 @@ import { TriangleAlert } from "lucide-react";
 import { FormField } from "@/components/ui/Primitives";
 import { fetchStatus, postCreate, TURNSTILE_SRC } from "./api";
 
-type PlanId = "solo" | "studio" | "agency";
+type PlanId = "solo" | "growth" | "scale";
 type TurnstileApi = {
   render: (el: HTMLElement, o: { sitekey: string; action?: string; callback: (t: string) => void; "error-callback": () => void; "expired-callback": () => void; language?: string }) => string;
   reset: (id?: string) => void;
@@ -49,7 +49,7 @@ export function RequestForm({ s, locale, consent, notice, endMs, ended }: { s: R
   const [view, setView] = useState<View>("checking");
   const [email, setEmail] = useState("");
   const [store, setStore] = useState("");
-  const [plan, setPlan] = useState<PlanId>("studio");
+  const [plan, setPlan] = useState<PlanId>("growth");
   const [operator, setOperator] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
@@ -81,7 +81,7 @@ export function RequestForm({ s, locale, consent, notice, endMs, ended }: { s: R
       if (ac.signal.aborted) return;
       if (r === "ended") { setView("ended"); return; }
       const q = new URLSearchParams(window.location.search).get("plan"); // the plan hint of the button that led here (a preselection only)
-      if (q === "solo" || q === "studio" || q === "agency") setPlan(q);
+      if (q === "solo" || q === "growth" || q === "scale") setPlan(q);
       if (r.open) { siteKey.current = r.siteKey; tokenAt.current = Date.now(); setFormToken(r.formToken); setView("form"); } else setView("closed");
     });
     return () => ac.abort();
@@ -247,7 +247,7 @@ export function RequestForm({ s, locale, consent, notice, endMs, ended }: { s: R
       <FormField id="req-plan" label={s.plan}>
         {(a) => (
           <select {...a} name="plan" value={plan} onChange={(ev) => setPlan(ev.target.value as PlanId)} style={{ maxInlineSize: "100%" }}>
-            {(["solo", "studio", "agency"] as const).map((p) => <option key={p} value={p}>{s.plans[p]}</option>)}
+            {(["solo", "growth", "scale"] as const).map((p) => <option key={p} value={p}>{s.plans[p]}</option>)}
           </select>
         )}
       </FormField>

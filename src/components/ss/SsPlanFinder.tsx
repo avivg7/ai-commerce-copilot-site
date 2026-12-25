@@ -17,14 +17,14 @@ export interface SsPlanFinderStrings {
   many: string;
   empty: string;
   suggestion: string;
-  results: { solo: string; studio: string; agency: string };
-  names: { solo: string; studio: string; agency: string };
+  results: { solo: string; growth: string; scale: string };
+  names: { solo: string; growth: string; scale: string };
 }
 
 /** The PAID capacity line of each plan ("Paid plan: up to 3 stores"), computed on the server from src/data/plans.ts, in the language the pack is written in. */
-export interface SsPlanFinderCapacity { solo: string; studio: string; agency: string; lang?: string; dir?: "ltr" | "rtl" }
+export interface SsPlanFinderCapacity { solo: string; growth: string; scale: string; lang?: string; dir?: "ltr" | "rtl" }
 
-export function SsPlanFinder({ s, hrefs, infoHrefs, labels, closedNote, initial, capacity, lang, dir }: { s: SsPlanFinderStrings; hrefs: Record<"solo" | "studio" | "agency", string>; infoHrefs: Record<"solo" | "studio" | "agency", string>; labels: SsCtaLabels; closedNote: string; initial: SsInitial; capacity: SsPlanFinderCapacity; lang?: string; dir?: "ltr" | "rtl" }) {
+export function SsPlanFinder({ s, hrefs, infoHrefs, labels, closedNote, initial, capacity, lang, dir }: { s: SsPlanFinderStrings; hrefs: Record<"solo" | "growth" | "scale", string>; infoHrefs: Record<"solo" | "growth" | "scale", string>; labels: SsCtaLabels; closedNote: string; initial: SsInitial; capacity: SsPlanFinderCapacity; lang?: string; dir?: "ltr" | "rtl" }) {
   const [raw, setRaw] = useState("");
   const [touched, setTouched] = useState(false);
   const n = /^\d+$/.test(raw.trim()) ? Number(raw.trim()) : NaN;

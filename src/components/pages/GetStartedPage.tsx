@@ -16,7 +16,7 @@ import { PageHead } from "./shared";
  * the plugin's secure pairing, the Backend's confirmations). Static, data-free server HTML plus two small client islands (the plan chips and the state-aware action: src/components/ss/SsJourney.tsx). It exists only in a
  * self-service build (src/lib/requestRoutes.ts) and needs NO edge change: the edge sends only the WordPress pages to WordPress; every other path is this static export.
  * Truth rules: it says that registration is not open while it is not (the action is then the working Live Demo and See pricing, never a link to /start/ and never a fake sign-up); it opens the real flow
- * (`/<lang>/start/?plan=<plan>`) by itself when the status route says open or waitlist; it carries `?plan=` through (validated: solo | studio | agency, everything else ignored). Dates are written ONCE on the page, from the
+ * (`/<lang>/start/?plan=<plan>`) by itself when the status route says open or waitlist; it carries `?plan=` through (validated: solo | growth | scale, everything else ignored). Dates are written ONCE on the page, from the
  * single build-time source (the pack tokens, src/i18n/eaTokens.ts), in the trial terms block. he / es / ru are machine drafts.
  */
 const A = (locale: Locale, path: string) => { const { lang, dir } = txProps(locale, path); return { lang, dir }; };
@@ -106,9 +106,9 @@ export async function GetStartedPage({ locale, t }: { locale: Locale; t: Diction
   const j = e.journey;
   const ss = e.ss;
   const { SsJourneyPlan, SsJourneyAction } = await import("@/components/ss/SsJourney");
-  const names = { solo: t.pricing.plans.solo.name, studio: t.pricing.plans.studio.name, agency: t.pricing.plans.agency.name };
-  const chipHrefs = { solo: journeyUrl(locale, "solo"), studio: journeyUrl(locale, "studio"), agency: journeyUrl(locale, "agency") };
-  const startHrefs = { none: startUrl(locale), solo: startUrl(locale, "solo"), studio: startUrl(locale, "studio"), agency: startUrl(locale, "agency") };
+  const names = { solo: t.pricing.plans.solo.name, growth: t.pricing.plans.growth.name, scale: t.pricing.plans.scale.name };
+  const chipHrefs = { solo: journeyUrl(locale, "solo"), growth: journeyUrl(locale, "growth"), scale: journeyUrl(locale, "scale") };
+  const startHrefs = { none: startUrl(locale), solo: startUrl(locale, "solo"), growth: startUrl(locale, "growth"), scale: startUrl(locale, "scale") };
   const demoHref = withBase(`${localePath(locale)}#demo`);
   const pricingHref = withBase(localePath(locale, "pricing"));
   const fact = (icon: ReactNode, text: string) => (<li className="aicc-jr__fact" key={text}><span className="aicc-jr__fact-icon" aria-hidden="true">{icon}</span><span>{text}</span></li>);
