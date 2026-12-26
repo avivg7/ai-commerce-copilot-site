@@ -1,6 +1,6 @@
 # English Early Access pack and hero, as rendered (date tokens resolved). `node scripts/ea-check.mjs --update-snapshot` rewrites it; a diff here is a change of what the page says: read it as copy review.
 ## home.hero (every build)
-home.hero.eyebrow = AI-Powered Product Recommendations That Help eCommerce Businesses Sell More
+home.hero.eyebrow = Available for WooCommerce
 home.hero.titleLead = Smarter Recommendations.
 home.hero.titleAccent = One Simple Monthly Price.
 home.hero.lead = Turn your WooCommerce store data into product recommendations you can see, explain and control.
@@ -14,7 +14,7 @@ home.hero.ctaDemo = Try Live Demo
 home.hero.ctaPlans = See Pricing
 ## step 0 (the initial end): the whole pack
 ea.offerName = Launch offer
-ea.meta.pricingDescription = Every plan has the full AICC product. Regular prices: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} per month, priced by store count. No automatic renewal.
+ea.meta.pricingDescription = Every plan has the full AICC product. Monthly prices: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} per month, priced by store count. Cancel future renewals at any time.
 ea.bar.label = Launch offer announcement
 ea.bar.live = Launch Offer: Free for approved stores until Dec 31, 2026
 ea.bar.announce = Launch Offer: Free for approved stores until Dec 31, 2026

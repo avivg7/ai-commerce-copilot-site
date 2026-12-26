@@ -50,8 +50,8 @@ const fail = (where, msg) => (PENDING_RE.test(where) ? pending.push(`${where}: $
   const DESCRIPTORS = ["home.hero.eyebrow", "home.hero.titleLead", "home.hero.titleAccent", "home.hero.lead", "meta.ogImageAlt", "common.footer.tagline", ...Object.keys(dicts.en.meta.pages).flatMap((k) => [`meta.pages.${k}.title`, `meta.pages.${k}.description`])];
   const get = (o, path) => path.split(".").reduce((a, k) => a?.[k], o);
   for (const k of DESCRIPTORS) { const v = get(dicts.en, k); if (typeof v !== "string") fail(k, "descriptor missing"); else if (/frequently[- ]bought[- ]together|\bFBT\b/i.test(v)) fail(k, `"Frequently Bought Together" names the widget; it must not describe the product here: "${v.slice(0, 80)}"`); }
-  // Monthly model (owner decision): the eyebrow is the approved positioning line; "Designed for WooCommerce" is the third highlight.
-  if (dicts.en.home.hero.eyebrow !== "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More") fail("home.hero.eyebrow", "must be the approved positioning line");
+  // OWNER DECISION PENDING: the positioning line "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More." conflicts with facts.json bannedClaims ("ai-powered"); until decided the eyebrow stays the approved "Available for WooCommerce".
+  if (dicts.en.home.hero.eyebrow !== "Available for WooCommerce") fail("home.hero.eyebrow", 'must be "Available for WooCommerce"');
   if (!dicts.en.home.hero.highlights.includes("Designed for WooCommerce")) fail("home.hero.highlights", 'must include "Designed for WooCommerce"');
 }
 

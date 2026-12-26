@@ -8,7 +8,11 @@ Source of truth: `src/data/plans.ts` generates the plan-derived keys (`currency`
 - New FAQ ids: q65 (how billing works), q66 (cancel), q67 (after trial), q68 (upgrade/downgrade), q69 (taxes), q70 (commission), q71 (price change). Rewritten: q09, q12, q17, q18, q19, q22, q26, q29, q53, q55, q56, q62, q63. Retired: q20 (-> q66), q27/q28/q54 (-> q26). he/es/ru translations of changed ids were removed (they fall back to English, flagged).
 
 ## CP bootstrap / pricing-check
-`scripts/pricing-check.mjs` compares the site catalog with `brand/content/facts.json` always. It compares with the Control Plane catalog only when `AICC_BOOTSTRAP_PHP` points at the CP bootstrap file; by default it prints "not compared" (the CP still holds the legacy annual catalog until the CP agent lands the monthly one). Expected CP source: a catalog with ids solo/growth/scale, USD, `price` 9.99/19.99/49.99 (or cents 999/1999/4999) and store limits 1/2/10. Enable the comparison once the CP bootstrap carries it.
+`scripts/pricing-check.mjs` compares the site catalog with `brand/content/facts.json` always. It compares with the Control Plane catalog when `AICC_BOOTSTRAP_PHP` points at the CP bootstrap file (`scripts/bootstrap-commercial-products.php` on `feat/monthly-integrated`): it reads ONLY the `$monthly_catalog = array( ... );` block (plan codes solo/growth/scale, `price` 9.99/19.99/49.99, `activation_limit` 1/2/10); the legacy annual block (solo/studio/agency 99/199/499, kept for historical orders) is ignored. Without the variable it prints "not compared".
+
+## Brand kit reconciliation (monthly integration)
+`brand/` of this repo is canonical and is copied byte-for-byte into the CP theme (`node scripts/sync-brand-kit.mjs --to <theme>`). Reconciled facts: first paid month starts when the free trial ends; payment grace 7 days (`paymentGraceDays`); upgrade takes effect immediately with a prorated charge; downgrade at the next paid-month boundary; cancel keeps access to the end of the paid month and can be resumed before it ends; taxes are calculated at payment, if applicable; refunds are only "described in the Terms and the refund policy" (no `moneyBackDays`, no window stated). `bannedClaims` are unchanged from the base plus the monthly additions, including `ai-powered` and `no subscription`.
+OWNER DECISION PENDING: the positioning line "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More." conflicts with `bannedClaims` ("ai-powered") and `noGenerativeAi`; the home hero eyebrow therefore stays "Available for WooCommerce" and `content:check` enforces that.
 
 ## facts.json (exact content used; bannedClaims elided because the copy gates scan this directory)
 
@@ -53,9 +57,11 @@ Source of truth: `src/data/plans.ts` generates the plan-derived keys (`currency`
   "commission": "none",
   "usageBilling": false,
   "annualPlans": false,
-  "taxes": "may apply depending on location; shown before payment",
+  "taxes": "calculated at payment, if applicable",
   "refundPolicy": "described in the Terms and the refund policy; this file states no refund window",
-  "planChange": "an upgrade shows its effective date and the charge before confirmation; a downgrade never silently removes a connected store",
+  "planChange": "an upgrade takes effect immediately with the prorated amount and effective date shown before confirmation; a downgrade takes effect at the next paid-month boundary and never silently removes a connected store",
+  "paymentGraceDays": 7,
+  "firstPaidMonthStarts": "when the free trial ends",
   "importMonths": 24,
   "attributionWindowHours": 24,
   "attributionCredit": "full order total",

@@ -24,7 +24,7 @@ export const en = {
       home: {
         title: "AI Commerce Copilot: recommendations for WooCommerce",
         description:
-          "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More. Designed for WooCommerce, starting at {priceSolo}/month, no sales commissions.",
+          "AI Commerce Copilot turns store data into product recommendations. Designed for WooCommerce, starting at {priceSolo}/month, no sales commissions.",
       },
       product: {
         title: "How AICC works: recommendations you can explain and control",
@@ -517,7 +517,7 @@ export const en = {
 
   home: {
     hero: {
-      eyebrow: "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More",
+      eyebrow: "Available for WooCommerce",
       // Monthly model (owner decision, final): the primary message is the price promise; the five supporting facts are the highlights list. No performance or revenue claim anywhere in the Hero.
       // "Try Live Demo" scrolls to the interactive demo on this page (#demo); the recorded video stays on the Product page.
       titleLead: "Smarter Recommendations.",

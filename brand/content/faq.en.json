@@ -254,12 +254,12 @@
     "q17": {
       "layer": "account", "topic": "billing",
       "q": "What happens when my trial or subscription ends?",
-      "a": "When a free trial ends without a subscription, or a canceled subscription reaches the end of the month you paid for, AICC pauses on your stores and WooCommerce is unaffected. Subscribe again and your stores return without reconnecting."
+      "a": "When a free trial ends without a subscription, or a canceled subscription reaches the end of the month you paid for, AICC pauses on your stores and WooCommerce is unaffected. If a monthly payment cannot be taken, we email you and your access continues for 7 days while you fix it. Subscribe again and your stores return without reconnecting."
     },
     "q18": {
       "layer": "account", "topic": "billing",
       "q": "Does my subscription renew automatically?",
-      "a": "A paid subscription renews every month until you cancel, and only after you chose a plan and agreed to monthly billing. A free trial never renews and never turns into a paid plan by itself."
+      "a": "A paid subscription is charged every month until you cancel, and only after you chose a plan and agreed to monthly billing. A free trial never renews and never turns into a paid plan by itself."
     },
     "q19": {
       "layer": "account", "topic": "billing",
@@ -342,13 +342,13 @@
       "layer": "sales", "topic": "billing",
       "legalReview": true,
       "q": "How does billing work?",
-      "a": "Plans are billed monthly in US dollars, with one subscription per account. You start with the 30-day free trial and no payment details. When you choose to subscribe, you pick a plan and agree to recurring monthly billing; your first verified payment starts your paid month, and the subscription renews each month until you cancel. There is no commission on your sales, no usage-based charge and no annual plan."
+      "a": "Plans are billed monthly in US dollars, with one subscription per account. You start with the 30-day free trial and no payment details. When you choose to subscribe, you pick a plan and agree to recurring monthly billing; your first paid month starts when your free trial ends, and you are charged monthly until you cancel. There is no commission on your sales, no usage-based charge and no annual plan."
     },
     "q66": {
       "layer": "account", "topic": "billing",
       "legalReview": true,
       "q": "Can I cancel?",
-      "a": "Yes. You can cancel future renewals from your account. Canceling stops the next charge, and your plan stays active until the end of the month you already paid for."
+      "a": "Yes. You can cancel future renewals from your account. Canceling stops the next charge, and your plan stays active until the end of the month you already paid for. You can resume before that month ends."
     },
     "q67": {
       "layer": "sales", "topic": "billing",
@@ -359,18 +359,18 @@
       "layer": "account", "topic": "plans",
       "legalReview": true,
       "q": "Can I upgrade or downgrade?",
-      "a": "Yes, between Solo, Growth and Scale. An upgrade shows its effective date and what you will be charged before you confirm it. A downgrade never silently removes a connected store: if your new plan has fewer slots than you have connected stores, you choose which stores to keep before the change takes effect."
+      "a": "Yes, between Solo, Growth and Scale. An upgrade takes effect immediately; the prorated amount and the effective date are shown before you confirm it. A downgrade takes effect at the start of your next paid month and never silently removes a connected store: if your new plan has fewer slots than you have connected stores, you choose which stores to keep before the change takes effect."
     },
     "q69": {
       "layer": "account", "topic": "billing",
       "legalReview": true,
       "q": "Are taxes included in the price?",
-      "a": "Taxes may apply depending on your location. If they do, they are shown before you pay."
+      "a": "Taxes are calculated at payment, if applicable."
     },
     "q70": {
       "layer": "sales", "topic": "billing",
       "q": "Does AICC take a commission on my sales?",
-      "a": "No. Your plan is a flat monthly price. AICC takes no percentage of your revenue, no per-order commission and no usage-based charge, and adds no hidden fees. Taxes may apply depending on your location and are shown before you pay."
+      "a": "No. Your plan is a flat monthly price. AICC takes no percentage of your revenue, no per-order commission and no usage-based charge, and adds no hidden fees. Taxes, if applicable, are calculated at payment."
     },
     "q71": {
       "layer": "account", "topic": "billing",

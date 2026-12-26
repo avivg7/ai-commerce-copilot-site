@@ -3,7 +3,7 @@
 Facts used here are only the approved ones: Solo $9.99, Growth $19.99, Scale $49.99 per month (USD), 1 / 2 / 10 connected stores, same features on every plan, 30-day free trial with no credit card, no sales commission, cancel future renewals. Paid purchase is not open yet: every offer below is "start the free trial" and "purchases open soon", never "buy now".
 
 ## 1. Positioning and message hierarchy
-1. Category line (eyebrow): AI-Powered Product Recommendations That Help eCommerce Businesses Sell More.
+1. Category line (eyebrow): OWNER DECISION PENDING. The line "AI-Powered Product Recommendations That Help eCommerce Businesses Sell More." conflicts with facts.json bannedClaims ("ai-powered") and noGenerativeAi; until decided the eyebrow stays "Available for WooCommerce".
 2. Headline: Smarter Recommendations. One Simple Monthly Price.
 3. Proof points, in this order: Starting at $9.99/month; No sales commissions; Designed for WooCommerce; Actionable recommendation insights; Simple setup and predictable pricing.
 4. Trust close: 30-day free trial, no credit card; the trial never turns into a paid plan unless the merchant chooses a plan and agrees to monthly billing.
