@@ -7,6 +7,7 @@ import { startUrl } from "@/lib/selfService";
 import { JOURNEY_PLAN_IDS } from "@/lib/ssJourney";
 import { localePath } from "@/lib/routes";
 import { withBase } from "@/lib/basePath";
+import { JourneyForward } from "./JourneyForward";
 
 /**
  * Release A: `/get-started/` (+ /he /es /ru) in a build WITHOUT the self-service journey page. The Control Plane pricing cards and its "Get started" link print this Site-owned path; a closed export used to answer 404.
@@ -18,7 +19,6 @@ import { withBase } from "@/lib/basePath";
  */
 export function JourneyRedirect({ locale, t }: { locale: Locale; t: Dictionary }) {
   const base = startUrl(locale);
-  const script = `(function(){try{var p=new URLSearchParams(location.search).get("plan");var ok=${JSON.stringify(JOURNEY_PLAN_IDS)};var u=${JSON.stringify(base)};if(p&&ok.indexOf(p)>-1)u+=(u.indexOf("?")>-1?"&":"?")+"plan="+p;var c=window.AbortController?new AbortController():null;var tm=setTimeout(function(){c&&c.abort()},5000);fetch(${JSON.stringify(SS_STATUS_PATH)},{method:"GET",credentials:"omit",cache:"no-store",headers:{Accept:"application/json"},signal:c?c.signal:undefined}).then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(tm);var m=j&&j.mode;if(m==="open"||m==="waitlist"||m==="paused"||m==="closed_cutoff")location.replace(u)}).catch(function(){})}catch(e){}})();`;
   return (
     <Section>
       <Container>
@@ -33,7 +33,7 @@ export function JourneyRedirect({ locale, t }: { locale: Locale; t: Dictionary }
             {t.common.nav.pricing}
           </LocaleLink>
         </p>
-        <script dangerouslySetInnerHTML={{ __html: script }} />
+        <JourneyForward target={base} statusPath={SS_STATUS_PATH} plans={JOURNEY_PLAN_IDS} />
       </Container>
     </Section>
   );

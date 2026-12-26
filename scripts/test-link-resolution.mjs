@@ -76,7 +76,7 @@ if (NO_JOURNEY) {
     if (!/data-aicc-redirect="signup"/.test(raw)) bad.push(`${l}/get-started/ is not the redirect page`);
     if (/aicc-jr\b/.test(raw)) bad.push(`${l}/get-started/ carries the self-service journey page in a build without self-service`);
     if (!/noindex/.test(raw)) bad.push(`${l}/get-started/ (redirect) must be noindex`);
-    const m = /\/(?:he\/|es\/|ru\/)?start\/"/.exec(raw);
+    const m = new RegExp(`target\\\\?":\\\\?"https://www\\.copilt\\.org${l === "en" ? "" : "/" + l}/start/\\\\?"`).exec(raw); // the forward target is a prop of the client component (in the page payload)
     if (!m) bad.push(`${l}/get-started/ does not lead to the Control Plane sign-up page /start/`);
   }
   console.log("redirect page /get-started/ present in four languages, noindex, leading to /start/ (no journey page)");
