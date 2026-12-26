@@ -11,9 +11,9 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Faq, JsonLd, PageHead } from "./shared";
 import { breadcrumbLd, faqLd, softwareLd } from "@/lib/jsonld";
 import { Button } from "@/components/ui/Button";
-import { COMMERCE_OPEN, getStartedUrl } from "@/lib/site";
+import { COMMERCE_OPEN } from "@/lib/site";
 import { SoonBandActions } from "@/components/ui/Soon";
-import { SS_INITIAL, SS_ON } from "@/lib/selfService";
+import { SS_INITIAL, SS_ON, getStartedHref } from "@/lib/selfService";
 import { EA_ON } from "@/lib/earlyAccess";
 import { SsBand, SsGetStartedSlot } from "@/components/ss/Ss";
 import { Fb, Pair, Ruled, SlotRows, Strip, Track } from "@/components/blocks/Blocks";
@@ -61,12 +61,12 @@ export function ProductPage({ locale, t }: { locale: Locale; t: Dictionary }) {
                 </span>
                 {EA_ON ? (
                   <span style={{ display: "contents" }} data-ea-after>
-                    <Button href={getStartedUrl(locale)} variant="primary" size="lg" {...tx("common.getStarted")} icon={<ArrowRight size={16} className="aicc-flip" aria-hidden="true" />}>{t.common.getStarted}</Button>
+                    <Button href={getStartedHref(locale)} variant="primary" size="lg" {...tx("common.getStarted")} icon={<ArrowRight size={16} className="aicc-flip" aria-hidden="true" />}>{t.common.getStarted}</Button>
                   </span>
                 ) : null}
               </>
             ) : (
-              <Button href={getStartedUrl(locale)} variant="primary" size="lg" {...tx("common.getStarted")} icon={<ArrowRight size={16} className="aicc-flip" aria-hidden="true" />}>{t.common.getStarted}</Button>
+              <Button href={getStartedHref(locale)} variant="primary" size="lg" {...tx("common.getStarted")} icon={<ArrowRight size={16} className="aicc-flip" aria-hidden="true" />}>{t.common.getStarted}</Button>
             )}
             <WatchDemo locale={locale} t={t} />
           </div>
@@ -301,7 +301,7 @@ export function ProductPage({ locale, t }: { locale: Locale; t: Dictionary }) {
               ) : COMMERCE_OPEN ? <p className="aicc-lead">{p.safetyCta.body}</p> : <p className="aicc-lead" {...tx("common.soon.band")}>{t.common.soon.band}</p>}
               {SS_ON ? null : COMMERCE_OPEN ? (
                 <div className="aicc-hero-actions">
-                  <Button href={getStartedUrl(locale)} variant="primary" size="lg" {...tx("common.getStarted")} icon={<ArrowRight size={16} className="aicc-flip" aria-hidden="true" />}>{t.common.getStarted}</Button>
+                  <Button href={getStartedHref(locale)} variant="primary" size="lg" {...tx("common.getStarted")} icon={<ArrowRight size={16} className="aicc-flip" aria-hidden="true" />}>{t.common.getStarted}</Button>
                   <Button href={localePath(locale, "pricing")} variant="ghost" size="lg" {...tx("common.seePricing")}>{t.common.seePricing}</Button>
                 </div>
               ) : (
@@ -406,7 +406,7 @@ export function ProductPage({ locale, t }: { locale: Locale; t: Dictionary }) {
               ) : COMMERCE_OPEN ? <p className="aicc-lead">{p.cta.body}</p> : <p className="aicc-lead" {...tx("common.soon.band")}>{t.common.soon.band}</p>}
               {SS_ON ? null : COMMERCE_OPEN ? (
                 <div className="aicc-hero-actions">
-                  <Button href={getStartedUrl(locale)} variant="primary" size="lg" {...tx("common.getStarted")} icon={<ArrowRight size={16} className="aicc-flip" aria-hidden="true" />}>{t.common.getStarted}</Button>
+                  <Button href={getStartedHref(locale)} variant="primary" size="lg" {...tx("common.getStarted")} icon={<ArrowRight size={16} className="aicc-flip" aria-hidden="true" />}>{t.common.getStarted}</Button>
                   <Button href={localePath(locale, "pricing")} variant="ghost" size="lg" {...tx("common.seePricing")}>{t.common.seePricing}</Button>
                 </div>
               ) : (

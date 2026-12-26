@@ -112,6 +112,8 @@ const URL_RULES = [
 
 /** Markup findings for one document. `ctx`: { origin, pathname, status, noindexAllowed, isError, isFixtureAlias }. `html` has already had the fixture origin rewritten to `origin`. */
 export function markupFindings(html, ctx) {
+  // Release A: the /get-started/ REDIRECT page (a build without the self-service journey page) is deliberately unlisted: it carries the marker data-aicc-redirect="signup" and may be noindex without a canonical. Only a page with that marker; a journey page is not exempt.
+  if (/data-aicc-redirect="signup"/.test(html)) ctx = { ...ctx, noindexAllowed: true };
   const out = [];
   const origin = ctx.origin || CANONICAL_ORIGIN;
   const head = (html.match(/<head\b[\s\S]*?<\/head>/i) || [""])[0];

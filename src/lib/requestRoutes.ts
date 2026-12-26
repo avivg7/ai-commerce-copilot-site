@@ -65,6 +65,19 @@ export function requestStaticParams(): { slug: string[] }[] {
 /** The self-service page a catch-all slug names, or null (always null unless this is a self-service build). */
 export function parseSsSlug(slug: string[] | undefined): { locale: Locale; route: SsRouteId } | null {
   if (!SS_ON) return null;
+  return matchSsSlug(slug);
+}
+
+/**
+ * Release A: the Control Plane pricing cards and header link "See how it works" / "Get started" to `/<lang>/get-started/` (a Site-owned path the production edge serves from this export). Only a self-service build carries the
+ * journey page, so every other (closed) build used to answer 404 for a link the Control Plane prints. This returns the same slug match WITHOUT the self-service condition: the page code then renders either the journey page
+ * (self-service build) or a tiny redirect page to the Control Plane sign-up (every other build). Nothing else links to it from this site's own pages in a non-self-service build.
+ */
+export function parseJourneySlug(slug: string[] | undefined): { locale: Locale; route: SsRouteId } | null {
+  return matchSsSlug(slug);
+}
+
+function matchSsSlug(slug: string[] | undefined): { locale: Locale; route: SsRouteId } | null {
   const parts = slug ?? [];
   let locale: Locale = DEFAULT_LOCALE;
   let rest = parts;
@@ -79,6 +92,6 @@ export function parseSsSlug(slug: string[] | undefined): { locale: Locale; route
 
 /** The { slug } params of the self-service pages for generateStaticParams (empty unless this is a self-service build). */
 export function ssStaticParams(): { slug: string[] }[] {
-  if (!SS_ON) return [];
+  // Release A: the path exists in EVERY build (the journey page in a self-service build, the redirect page otherwise): the Control Plane links to it.
   return LOCALES.flatMap((locale) => SS_ROUTE_IDS.map((id) => ({ slug: [...(locale === DEFAULT_LOCALE ? [] : [locale]), ...SS_ROUTES[id]] })));
 }

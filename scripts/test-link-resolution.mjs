@@ -66,6 +66,20 @@ if (JOURNEY) {
   }
   console.log(`journey links per language: ${[...journeyLinks].map(([k, n]) => `${k} x${n}`).join(", ")}`);
 }
-if (NO_JOURNEY) { const found = ["", "he", "es", "ru"].filter((l) => fs.existsSync(path.join(DIR, l, "get-started/index.html"))); if (found.length || journeyLinks.size) bad.push(`this build must carry NO journey page and no link to it (found pages: ${found.join(",") || "none"}, link languages: ${[...journeyLinks.keys()].join(",") || "none"})`); else console.log("no journey page and no link to it (not a self-service build)"); }
+if (NO_JOURNEY) {
+  // Release A: a build WITHOUT the self-service journey page still serves /get-started/ (the Control Plane pricing cards and the header link to it) as a small REDIRECT page to the existing sign-up: it must exist in all four languages,
+  // carry the redirect marker and none of the journey page, and every link to it must resolve. (A missing page here is exactly the 404 this test exists to catch.)
+  for (const l of ["en", "he", "es", "ru"]) {
+    const f = path.join(DIR, l === "en" ? "" : l, "get-started/index.html");
+    if (!fs.existsSync(f)) { bad.push(`the redirect page ${l === "en" ? "" : "/" + l}/get-started/ is missing from the export (every link to it would 404)`); continue; }
+    const raw = fs.readFileSync(f, "utf8");
+    if (!/data-aicc-redirect="signup"/.test(raw)) bad.push(`${l}/get-started/ is not the redirect page`);
+    if (/aicc-jr\b/.test(raw)) bad.push(`${l}/get-started/ carries the self-service journey page in a build without self-service`);
+    if (!/noindex/.test(raw)) bad.push(`${l}/get-started/ (redirect) must be noindex`);
+    const m = /\/(?:he\/|es\/|ru\/)?start\/"/.exec(raw);
+    if (!m) bad.push(`${l}/get-started/ does not lead to the Control Plane sign-up page /start/`);
+  }
+  console.log("redirect page /get-started/ present in four languages, noindex, leading to /start/ (no journey page)");
+}
 if (bad.length) { console.error(`FAIL test:link-resolution (${bad.length})\n  ` + [...new Set(bad)].slice(0, 40).join("\n  ")); process.exit(1); }
 console.log(`PASS test:link-resolution: no broken link${NO_START ? ", no link to /start/" : ""}`);

@@ -485,7 +485,7 @@ export const CASES = [
     .map((p) => o(`https://www.copilt.org${p}`, "404", 404, { note: "F-11: WordPress/WooCommerce private directory (their .htaccess does nothing under Caddy)" })),
   ...["/backup.sql", "/db.dump", "/site.zip", "/export.tar", "/export.tgz", "/a/b/data.gz", "/app.env", "/config.yml", "/config.yaml", "/settings.toml", "/id_rsa.pem", "/server.key", "/cert.p12", "/x.sqlite", "/x.sqlite3", "/run.sh", "/notes.swp", "/page.old", "/page.orig",
     "/wp-content/uploads/2026/10/bundle.zip", "/wp-content/uploads/2026/10/export.tar.gz", "/demo/backup.sql", "/_next/static/x.bak", "/he/backup.sql", "/Backup.SQL"].map((p) => o(`https://www.copilt.org${p}`, "404", 404, { note: "F-11: sensitive extension, never served from any static or WordPress root" })),
-  o("https://www.copilt.org/.well-known/security.txt", "404", 404, { note: "F-11: /.well-known/ is NOT blocked by the dotfile rule; this file does not exist in the static export, so the answer is the ordinary branded 404" }),
+  o("https://www.copilt.org/.well-known/security.txt", "static", 200, { note: "F-11: /.well-known/ is NOT blocked by the dotfile rule; public/.well-known/security.txt ships in the static export (commit 9c76375), so the static origin answers 200 (this row still said the file did not exist)" }),
   o("https://www.copilt.org/wp-content/uploads/backup.sql", "404", 404),
   o("https://www.copilt.org/wp-content/uploads/site.bak", "404", 404),
   o("https://www.copilt.org/wp-admin/includes/file.php", "404", 404, { peer: "operator", note: "even an operator reaches only the direct children of /wp-admin/" }),

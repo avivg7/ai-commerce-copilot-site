@@ -5,6 +5,7 @@ import type { Dictionary } from "@/i18n";
 import { localePath, type RouteId } from "@/lib/routes";
 import { isRequestRoute, type PageId } from "@/lib/requestRoutes";
 import { getStartedUrl } from "@/lib/site";
+import { getStartedHref } from "@/lib/selfService";
 import { LangMenu } from "@/components/brand/LangMenu";
 import { A11yTrigger } from "./A11yControl";
 import { kitAsset } from "@/lib/brand";
@@ -22,7 +23,7 @@ export function SiteHeader({ locale, route, t }: { locale: Locale; route: PageId
   const account = getStartedUrl(locale);
   // P37/P39: with self-service on, "Get started" is the account page (S0) until sign-up is KNOWN to work and then the sign-up page (SsGetStarted: a build with initial "link", or a run-time status of open / waitlist);
   // it is never a link to /start/ while that page may be a 404. "Sign in" and the Account link always stay on the account page (a returning customer signs in, not up).
-  const getStarted = account;
+  const getStarted = getStartedHref(locale);
   const nav: { route: RouteId | "account"; label: string }[] = [
     { route: "product", label: c.nav.product },
     { route: "pricing", label: c.nav.pricing },

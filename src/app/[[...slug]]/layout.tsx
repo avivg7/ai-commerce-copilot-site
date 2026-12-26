@@ -5,7 +5,7 @@ import { geistExt, geistLatin } from "../fonts";
 import { LOCALES, LOCALE_META, DEFAULT_LOCALE } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { allStaticParams, parseSlug } from "@/lib/routes";
-import { isRequestRoute, isSsRoute, parseRequestSlug, parseSsSlug, requestStaticParams, ssStaticParams } from "@/lib/requestRoutes";
+import { isRequestRoute, isSsRoute, parseRequestSlug, parseJourneySlug, requestStaticParams, ssStaticParams } from "@/lib/requestRoutes";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { BrandInit } from "@/components/brand/BrandInit";
@@ -35,7 +35,7 @@ export default async function RootLayout({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug } = await params;
-  const parsed = parseSlug(slug) ?? parseRequestSlug(slug) ?? parseSsSlug(slug) ?? { locale: DEFAULT_LOCALE, route: "home" as const };
+  const parsed = parseSlug(slug) ?? parseRequestSlug(slug) ?? parseJourneySlug(slug) ?? { locale: DEFAULT_LOCALE, route: "home" as const };
   const { locale, route } = parsed;
   const t = getDictionary(locale);
   const meta = LOCALE_META[locale];

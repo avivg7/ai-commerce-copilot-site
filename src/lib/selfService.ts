@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { EA_BUILD_MS, EA_END_UTC_MS, eaIsOver } from "./earlyAccess";
-import { SITE_URL, localizeAccountUrl, withBase, type PlanId } from "./site";
+import { COMMERCE_OPEN, SITE_URL, TRIAL_SIGNUP_OPEN, getStartedUrl, localizeAccountUrl, withBase, type PlanId } from "./site";
 import { journeyPath, withPlanParam } from "./ssJourney";
 import { parseSsInitial, SS_REG_CLOSE_MS } from "./ssStatus";
 
@@ -65,4 +65,16 @@ export function startUrl(locale: Locale, plan?: PlanId): string {
  */
 export function journeyUrl(locale: Locale, plan?: PlanId): string {
   return withPlanParam(withBase(journeyPath(locale)), plan);
+}
+
+/**
+ * Release A: where a plain "Get started" button (header, mobile menu, Product page, closing bands) leads in a build WITHOUT the self-service machinery.
+ *   paid checkout open (COMMERCE_OPEN)        the account page, as before (a purchase path);
+ *   free-trial sign-up published (TRIAL_SIGNUP_OPEN)   the Control Plane sign-up page /<lang>/start/ (the same page the plan cards link to);
+ *   otherwise (the default)                   this site's /<lang>/get-started/: a page that reads the live sign-up status and forwards to /start/ when sign-up is open, and says "isn't open yet" when it is not.
+ * It used to be the account page in every state, whose copy says "Purchases open soon" and which is not where a free trial starts. A self-service build uses its own slot (SsGetStartedSlot) and never calls this.
+ */
+export function getStartedHref(locale: Locale): string {
+  if (COMMERCE_OPEN) return getStartedUrl(locale);
+  return TRIAL_SIGNUP_OPEN ? startUrl(locale) : journeyUrl(locale);
 }

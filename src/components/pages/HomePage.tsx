@@ -4,12 +4,12 @@ import type { Dictionary } from "@/i18n";
 import { fbProps, txProps } from "@/i18n";
 import { Lb, Rich, type RichCtx } from "@/lib/rich";
 import { PLANS } from "@/data/plans";
-import { COMMERCE_OPEN, TRIAL_SIGNUP_OPEN, getStartedUrl } from "@/lib/site";
+import { COMMERCE_OPEN, TRIAL_SIGNUP_OPEN } from "@/lib/site";
 import { startUrl } from "@/lib/selfService";
 import { EA_ON, EA_OPEN } from "@/lib/earlyAccess";
 import { EaClosingLead, EaCta, EaHeroBadge, EaHeroSupport, EaStatusNote } from "@/components/ea/Ea";
 import { SoonBandActions } from "@/components/ui/Soon";
-import { SS_INITIAL, SS_ON } from "@/lib/selfService";
+import { SS_INITIAL, SS_ON, getStartedHref } from "@/lib/selfService";
 import { SsBand } from "@/components/ss/Ss";
 import { SsPricing } from "@/components/ss/SsPlans";
 import { localePath } from "@/lib/routes";
@@ -364,7 +364,7 @@ export function HomePage({ locale, t }: { locale: Locale; t: Dictionary }) {
                 <p className="aicc-lead aicc-lead--sub">{R(h.final.billing)}</p>
                 {COMMERCE_OPEN ? (
                   <div className="aicc-hero-actions">
-                    <Button href={getStartedUrl(locale)} variant="primary" size="lg" {...tx("common.getStarted")}>
+                    <Button href={getStartedHref(locale)} variant="primary" size="lg" {...tx("common.getStarted")}>
                       {t.common.getStarted}
                       {arrow}
                     </Button>

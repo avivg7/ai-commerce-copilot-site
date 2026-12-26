@@ -130,6 +130,12 @@ export function auditBuild({ outDir, origin = process.env.SEO_EXPECTED_ORIGIN ||
       if (canon.length) err(where, "a request page carries a canonical (it is unlisted)");
       continue;
     }
+    // Release A: /get-started/ in a build without the self-service journey page is a REDIRECT page to the sign-up (the Control Plane links to it): unlisted, noindex, no canonical, not in the sitemap
+    if (/data-aicc-redirect="signup"/.test(html)) {
+      if (!noindex) err(where, `the get-started redirect page must be noindex (found "${robots}")`);
+      if (canon.length) err(where, "the get-started redirect page carries a canonical (it is unlisted)");
+      continue;
+    }
     if (isError) {
       if (!noindex) err(where, "error page is indexable (needs <meta name=\"robots\" content=\"noindex\">)");
       if (canon.length) err(where, `error page carries a canonical (${canon[0].href})`);
