@@ -40,7 +40,11 @@ console.log("src/data/plans.ts :", PLANS.map((p) => `${p.id} $${fmt(p.priceCents
 }
 
 if (BOOTSTRAP && fs.existsSync(BOOTSTRAP)) {
-  const php = fs.readFileSync(BOOTSTRAP, "utf8");
+  const phpAll = fs.readFileSync(BOOTSTRAP, "utf8");
+  // The bootstrap also seeds the LEGACY annual products (same plan code "solo"): only the MONTHLY CATALOG block ($monthly_catalog = array( ... );) is the sellable catalog.
+  const at = phpAll.indexOf("$monthly_catalog = array(");
+  const php = at >= 0 ? phpAll.slice(at, phpAll.indexOf("\n\t\t);", at) + 1) : "";
+  if (!php) errors.push("Control Plane bootstrap has no $monthly_catalog block (the legacy annual catalog alone cannot be compared)");
   const found = {};
   const re = /'plan_code'\s*=>\s*'(\w+)'[\s\S]*?'price'\s*=>\s*'?(\d+(?:\.\d+)?)'?[\s\S]*?'activation_limit'\s*=>\s*(\d+)/g;
   let m;
