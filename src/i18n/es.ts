@@ -470,6 +470,11 @@ export const es: DeepPartial<Dictionary> = {
   },
 
   home: {
+    hero: {
+      eyebrow: "Disponible para WooCommerce",
+      ctaDemo: "Pruebe la demo en vivo",
+      ctaPlans: "Ver precios",
+    },
     connectorNote: "Un panel de ejemplo con el estilo de la administración de AICC",
 
     pillars: {

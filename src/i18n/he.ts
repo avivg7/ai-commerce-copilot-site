@@ -462,6 +462,11 @@ export const he: DeepPartial<Dictionary> = {
   },
 
   home: {
+    hero: {
+      eyebrow: "זמין ל־WooCommerce",
+      ctaDemo: "נסו דמו חי",
+      ctaPlans: "לצפייה במחירים",
+    },
 
     pillars: {
       label: "מה AI Commerce Copilot נותן לכם",

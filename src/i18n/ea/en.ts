@@ -17,7 +17,7 @@ export const eaEn = {
   // The public name of the offer, used by tests to prove that every surface in every language names it the same way.
   offerName: "Launch offer",
   meta: {
-    pricingDescription: "Every plan has the full AICC product. Regular prices: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} per month, priced by store count. No automatic renewal.",
+    pricingDescription: "Every plan has the full AICC product. Monthly prices: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} per month, priced by store count. Cancel future renewals at any time.",
   },
   // The slim announcement bar under the header, on every page. P34 (owner wording): one short line. The bar names the last day only; its link leads to the explanation, and the plan
   // cards and the explanation state the exact end instant (22:00 UTC on {lastDay}) and that requests are reviewed.

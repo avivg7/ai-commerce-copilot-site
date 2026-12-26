@@ -13,7 +13,7 @@ import type { DeepPartial } from "../merge";
 export const eaEs: DeepPartial<EaDict> = {
   offerName: "Oferta de lanzamiento",
   meta: {
-    pricingDescription: "Todos los planes incluyen el producto AICC completo. Precios regulares: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} al mes, según el número de tiendas. Sin renovación automática.",
+    pricingDescription: "Todos los planes incluyen el producto AICC completo. Precios mensuales: Solo {priceSolo}, Growth {priceGrowth}, Scale {priceScale} al mes, según el número de tiendas. Puede cancelar en cualquier momento.",
   },
   bar: {
     label: "Anuncio de la oferta de lanzamiento",

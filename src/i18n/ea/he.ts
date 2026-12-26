@@ -14,7 +14,7 @@ import type { DeepPartial } from "../merge";
 export const eaHe: DeepPartial<EaDict> = {
   offerName: "הצעת השקה",
   meta: {
-    pricingDescription: "בכל תוכנית יש את מוצר AICC המלא. מחירים רגילים: Solo ב־{priceSolo}, Growth ב־{priceGrowth}, Scale ב־{priceScale} לחודש, לפי מספר החנויות. ללא חידוש אוטומטי.",
+    pricingDescription: "בכל תוכנית יש את מוצר AICC המלא. מחירים חודשיים: Solo ב־{priceSolo}, Growth ב־{priceGrowth}, Scale ב־{priceScale} לחודש, לפי מספר החנויות. אפשר לבטל חידושים עתידיים בכל עת.",
   },
   bar: {
     label: "הודעה על הצעת ההשקה",
