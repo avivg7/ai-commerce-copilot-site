@@ -1,9 +1,9 @@
 # English Early Access pack and hero, as rendered (date tokens resolved). `node scripts/ea-check.mjs --update-snapshot` rewrites it; a diff here is a change of what the page says: read it as copy review.
 ## home.hero (every build)
 home.hero.eyebrow = Available for WooCommerce
-home.hero.titleLead = Smarter Recommendations.
-home.hero.titleAccent = One Simple Monthly Price.
-home.hero.lead = Turn your WooCommerce store data into product recommendations you can see, explain and control.
+home.hero.titleLead = Smarter Product Recommendations.
+home.hero.titleAccent = More Sales Opportunities.
+home.hero.lead = Intelligent product recommendations for WooCommerce stores, starting at {priceSolo}/month.
 home.hero.highlights.0 = Starting at {priceSolo}/month
 home.hero.highlights.1 = No sales commissions
 home.hero.highlights.2 = Designed for WooCommerce

@@ -520,9 +520,10 @@ export const en = {
       eyebrow: "Available for WooCommerce",
       // Monthly model (owner decision, final): the primary message is the price promise; the five supporting facts are the highlights list. No performance or revenue claim anywhere in the Hero.
       // "Try Live Demo" scrolls to the interactive demo on this page (#demo); the recorded video stays on the Product page.
-      titleLead: "Smarter Recommendations.",
-      titleAccent: "One Simple Monthly Price.",
-      lead: "Turn your WooCommerce store data into product recommendations you can see, explain and control.",
+      // Owner-approved positioning (2026-12-26): primary headline + supporting copy. "AI-Powered" is deliberately NOT used (facts.json bannedClaims "ai-powered" vs the pending owner decision).
+      titleLead: "Smarter Product Recommendations.",
+      titleAccent: "More Sales Opportunities.",
+      lead: "Intelligent product recommendations for WooCommerce stores, starting at {priceSolo}/month.",
       highlights: ["Starting at {priceSolo}/month", "No sales commissions", "Designed for WooCommerce", "Actionable recommendation insights", "Simple setup and predictable pricing"],
       highlightsLabel: "Why merchants choose AICC",
       ctaDemo: "Try Live Demo",
@@ -888,8 +889,8 @@ export const en = {
 
   pricing: {
     hero: {
-      title: "One simple monthly price. Pick how many stores.",
-      lead: "Solo {priceSolo}, Growth {priceGrowth} or Scale {priceScale} per month. Every plan includes everything AICC does; the only difference is how many stores you can connect. Start with a 30-day free trial, no credit card needed.",
+      title: "Smarter Recommendations. One Simple Monthly Price.",
+      lead: "Intelligent product recommendations for WooCommerce stores, starting at {priceSolo}/month. Solo {priceSolo}, Growth {priceGrowth} or Scale {priceScale} per month. Every plan includes everything AICC does; the only difference is how many stores you can connect. Start with a 30-day free trial, no credit card needed.",
     },
     assure: {
       label: "How pricing works",

@@ -65,7 +65,7 @@ export function HomePage({ locale, t }: { locale: Locale; t: Dictionary }) {
             <h1 id="hero-title" className="aicc-hero-title aicc-fade-up" style={{ ["--i" as string]: 1 }}>
               {h.hero.titleLead} <span className="aicc-text-gradient">{h.hero.titleAccent}</span>
             </h1>
-            <p className="aicc-hero-lead aicc-fade-up" style={{ ["--i" as string]: 2 }}>{h.hero.lead}</p>
+            <p className="aicc-hero-lead aicc-fade-up" style={{ ["--i" as string]: 2 }}>{R(h.hero.lead)}</p>
             <div className="aicc-hero-actions aicc-fade-up" style={{ ["--i" as string]: 3 }}>
               {/* P36 (owner correction): the launch offer is SUPPLEMENTARY. Try Live Demo and See Pricing are the two Hero actions in every mode (the P35 build replaced the demo with an inert status chip: never again).
                    A real "Request Free Access" link is added ONLY when the intake is open (EA_OPEN); an announce Hero is the ordinary P24 Hero plus the pill and the support lines. */}
