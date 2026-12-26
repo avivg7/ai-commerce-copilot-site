@@ -98,7 +98,9 @@ fi
 if [ "$KIND" = site ] && [ "$ENVN" = production ]; then
   [ ! -e "$WORK/tree/.well-known/aicc-stage-identity" ] || refuse "a production site must not carry the staging identity route"
   # error pages are noindex by design: the edge's 404.html / 50x.html AND Next's own not-found routes (_not-found/index.html, 404/index.html: found on the first real production deploy)
-  if find "$WORK/tree" -type f -name '*.html' ! -name '404.html' ! -name '50x.html' ! -path '*/_not-found/index.html' ! -path '*/404/index.html' -exec grep -qi 'noindex' {} + 2>/dev/null; then refuse "the production site tree contains a noindex robots meta outside the error pages"; fi
+  # Release A: the thin /get-started/ forwarder (one page per language) is noindex on purpose and carries the marker data-aicc-redirect="signup"; only a */get-started/index.html with that exact marker is exempt (same rule as release_tool.py site-check).
+  BAD_NOINDEX=$(find "$WORK/tree" -type f -name '*.html' ! -name '404.html' ! -name '50x.html' ! -path '*/_not-found/index.html' ! -path '*/404/index.html' -exec grep -li 'noindex' {} + 2>/dev/null | while IFS= read -r f; do if [ "${f%/get-started/index.html}" != "$f" ] && grep -q 'data-aicc-redirect="signup"' "$f"; then continue; fi; echo "$f"; done)
+  [ -z "$BAD_NOINDEX" ] || refuse "the production site tree contains a noindex robots meta outside the error pages (and the marked /get-started/ forwarders)"
   if [ -f "$WORK/tree/robots.txt" ] && grep -qiE '^Disallow:[[:space:]]*/[[:space:]]*$' "$WORK/tree/robots.txt"; then refuse "robots.txt blocks everything: this looks like a stage build"; fi
 fi
 echo "artifact OK: $KIND $ID ($(jq -r '.file_count' "$MAN") files, tarball sha256 $(jq -r '.tarball.sha256' "$MAN" | cut -c1-16)...)"
