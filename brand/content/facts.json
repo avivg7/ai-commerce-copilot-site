@@ -28,6 +28,7 @@
   "sameFeaturesOnEveryPlan": true,
   "billing": "monthly",
   "billingInterval": "month",
+  "pricingVersion": "pv-2026-12-monthly-1",
   "subscriptionsPerAccount": 1,
   "trialDays": 30,
   "trialRequiresPaymentDetails": false,

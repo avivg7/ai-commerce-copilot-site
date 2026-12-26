@@ -243,7 +243,7 @@
     "q53": {
       "layer": "sales", "topic": "billing",
       "q": "Can I try AICC without paying first?",
-      "a": "Yes. Every new account gets a 30-day free trial, and you don't need a credit card or any payment details to start. The trial never turns into a paid subscription on its own: nothing is charged unless you choose a plan and agree to monthly billing."
+      "a": "Yes. Every new account gets a 30-day free trial, and you don't need a credit card or any payment details to start. The trial never turns into a paid plan by itself: nothing is charged unless you choose a plan and agree to monthly billing."
     },
     "q56": {
       "layer": "sales", "topic": "billing",
@@ -258,14 +258,14 @@
     },
     "q18": {
       "layer": "account", "topic": "billing",
-      "q": "Does my subscription renew automatically?",
-      "a": "A paid subscription is charged every month until you cancel, and only after you chose a plan and agreed to monthly billing. A free trial never renews and never turns into a paid plan by itself."
+      "q": "Is my plan charged every month?",
+      "a": "A paid plan is charged every month until you cancel, and only after you chose a plan and agreed to monthly billing. A free trial ends on its own and never turns into a paid plan by itself."
     },
     "q19": {
       "layer": "account", "topic": "billing",
       "legalReview": true,
       "q": "Who handles my payment details?",
-      "a": "Payments are handled by an external payment provider, and AICC does not store your card number. You enter payment details only when you choose a plan, never to start the free trial."
+      "a": "AICC does not store card numbers; card details are handled by the payment provider. You enter payment details only when you choose a plan, never to start the free trial."
     },
     "q26": {
       "layer": "account", "topic": "billing",

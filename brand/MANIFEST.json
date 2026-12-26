@@ -83,12 +83,12 @@
       "bytes": 1135
     },
     "content/facts.json": {
-      "sha256": "7477ebb8e20f33713d041a8d37931ecc70fb98e0898b50a77d4becb9e8183348",
-      "bytes": 5614
+      "sha256": "7d81c98533c5236d1533b87f3f26f2e4c53c0cedd00afad8c894a93fddb9a017",
+      "bytes": 5658
     },
     "content/faq.en.json": {
-      "sha256": "4337818766e0c08f48497362accfdaa3cf42dfc67c49e3f4734864b1953376cb",
-      "bytes": 33433
+      "sha256": "55e941d9aec67225ab0ddf6f42cc7013cc13a510ddf69f72115b097693146f3f",
+      "bytes": 33397
     },
     "content/faq.es.json": {
       "sha256": "16fd390560f132acf8919f5ff829af5dab1a5c9af82ba4ddf5cf49bbb5cc5b03",
