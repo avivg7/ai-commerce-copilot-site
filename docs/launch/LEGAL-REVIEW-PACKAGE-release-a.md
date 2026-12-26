@@ -150,7 +150,7 @@ Bracketed items need counsel [C] or owner [O] input.
 | /he/, /es/, /ru/ legal and pricing pages | machine drafts | Mirror the English V4; stay held | C18 |
 | CP pricing page, checkout preview, My Account billing panel | Control Plane theme | Link to Terms/Privacy/Refund; checkout stays disabled ("Purchases open soon") | follows the above |
 
-Technical gate: Site `LEGAL-PENDING` counts (`pricing:check` 20, `content:check` 61) must reach 0, or the owner accepts the exception in writing. Publication path after approval: edit `scripts/legal-source/*.md`, run the legal build, re-baseline `scripts/legal-source-published/` through the publication gate (never by hand), update Site dictionaries and `AICC_LM_Legal_Config` version ids, regenerate, then explicit owner authorization. Paid commerce additionally stays closed until provider certification, tax readiness and COM-GATE-01 are satisfied (Release B).
+Technical gate: Site `LEGAL-PENDING` counts (`pricing:check` 20, `content:check` 61) must reach 0, or the owner accepts the exception in writing. Publication path after approval: edit `scripts/legal-source/*.md`, run the legal build, re-baseline `scripts/legal-source-published/` through the publication gate (never by hand), update Site dictionaries and `AICC_LM_Legal_Config` version ids, regenerate, then explicit owner authorization. Paid commerce additionally stays closed until the provider's approval is on record, tax readiness and COM-GATE-01 are satisfied (Release B).
 
 ---
 
