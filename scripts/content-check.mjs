@@ -27,9 +27,10 @@ const { ROUTES } = await loadTs("src/lib/routes.ts");
 const dicts = await loadDictionaries();
 
 const errors = [];
-// Text on the counsel-approved legal pages, the refund-page meta and the legacy launch-offer pack still states the retired annual model until the legal amendments are approved
-// (docs/monthly-legal-flags.md). It is REPORTED (count printed, first lines listed), never silently dropped, and it cannot fail the gate because the owner may not edit that text here.
-const PENDING_RE = /^(legal\.|meta\.pages\.refund\.|ea\.|out\/((he|es|ru)\/)?(terms|refund-policy|data-and-trust|privacy)\/)/;
+// Release A (2026-12-26): the approved monthly legal text is on every legal page and in the refund-page meta, so legal.*, meta.pages.refund.* and the rendered legal pages are checked like all other copy
+// (they can FAIL the gate). Only the legacy launch-offer pack (ea.*) still states the retired annual model: it is not shown when the rolling trial is the offer (registration closed 2026-12-24T00:00:00Z; builds at or
+// after 2026-12-31T22:00:00Z ignore it). It is REPORTED (count printed, first line listed), never silently dropped (docs/monthly-legal-flags.md).
+const PENDING_RE = /^ea\./;
 const pending = [];
 const fail = (where, msg) => (PENDING_RE.test(where) ? pending.push(`${where}: ${msg}`) : errors.push(`${where}: ${msg}`));
 
@@ -282,7 +283,7 @@ if (cpDir) {
 }
 
 console.log(`content:check  strings=${corpus.length}  faq=${Object.keys(faq.items).length} active, ${Object.keys(faq.retired).length} retired  rendered pages=${rendered}  banned=${banned.length}+${SHEET_RULES.length}  parity: ${parity}`);
-if (pending.length) console.log(`LEGAL-PENDING: ${pending.length} finding(s) in legal.* / meta.pages.refund.* / ea.* (retired annual model; see docs/monthly-legal-flags.md). First: ${pending[0].slice(0, 160)}`);
+if (pending.length) console.log(`LEGAL-PENDING: ${pending.length} finding(s) in ea.* (legacy launch-offer pack, retired annual model; see docs/monthly-legal-flags.md). First: ${pending[0].slice(0, 160)}`);
 if (errors.length) {
   console.error(`FAIL: ${errors.length} problem(s)`);
   errors.slice(0, 120).forEach((e) => console.error("  " + e));

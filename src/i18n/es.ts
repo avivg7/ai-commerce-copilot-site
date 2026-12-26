@@ -36,10 +36,6 @@ export const es: DeepPartial<Dictionary> = {
         title: "Términos del servicio",
         description: "Los términos para usar los planes de AICC y conectar tiendas.",
       },
-      refund: {
-        title: "Política de reembolso: garantía de devolución del dinero de 14 días",
-        description: "Una garantía de devolución del dinero de 14 días en su compra inicial de un plan, cuándo empieza y qué ocurre después de un reembolso.",
-      },
       accessibility: {
         title: "Declaración de accesibilidad",
         description: "Cómo aspiramos a cumplir el nivel AA de WCAG 2.2 en este sitio web, qué hemos hecho, las limitaciones conocidas y cómo informar de una barrera.",
@@ -832,11 +828,6 @@ export const es: DeepPartial<Dictionary> = {
           a: "Este sitio web no usa analítica, publicidad ni scripts de seguimiento, y no llama a servicios de terceros cuando lo visita. Guarda sus elecciones en su propio navegador: su idioma (una cookie llamada aicc_lang, conservada 1 año, y una entrada equivalente en el almacenamiento local), una entrada de almacenamiento local llamada aicc_lang_dismissed que recuerda que cerró una sugerencia de idioma, y sus ajustes de accesibilidad (almacenamiento local). Permanecen en su dispositivo y se usan solo para mostrar el sitio como usted eligió.",
           b: "La cookie de idioma se envía al servidor del sitio web con las solicitudes de página, como cualquier cookie. Nuestro proveedor de alojamiento puede conservar registros de servidor habituales, como la página solicitada y la dirección IP.",
         },
-        account: {
-          h: "Su cuenta y sus compras",
-          a: "Cuando compra o gestiona un plan, tratamos los datos necesarios para ello: su nombre, sus datos de facturación, su dirección de correo y el historial de pedidos de sus planes. Los usamos para vender y administrar planes, conectar sus tiendas y dar soporte.",
-          b: "Los pagos los gestiona un procesador de pagos externo, y AICC no recibe los datos de pago de sus compradores. Procesador de pagos: {paymentProcessor}",
-        },
         storeData: {
           h: "Datos de las tiendas que conecta",
           a: "Una vez conectada una tienda, AICC recibe lo siguiente para generar recomendaciones, medir el widget y mostrar su panel:",
@@ -875,13 +866,6 @@ export const es: DeepPartial<Dictionary> = {
         separate: {
           h: "Las tiendas se mantienen separadas",
           a: "Todo lo que AICC almacena está limitado a la única tienda a la que pertenece. Ninguna tienda puede ver los datos de otra, y los datos no se comparten entre sus tiendas.",
-        },
-        retention: {
-          h: "Cuánto tiempo pueden conservarse los datos",
-          a: "Los datos operativos (estado derivado del catálogo, historial de pedidos importado, configuración, sus reglas y lo que han aprendido las recomendaciones) se rigen por dos afirmaciones. **Nuestro objetivo de conservación (hasta 12 meses).** Pueden conservarse hasta 12 meses después de que termine el acceso a AICC, para que un comerciante que regresa pueda continuar en lugar de empezar desde cero.",
-          b: "**Lo que ocurre hoy (no se elimina nada automáticamente).** Todavía no existe la eliminación automática, así que los datos operativos pueden conservarse más de 12 meses hasta que se eliminen a petición.",
-          c: "Los registros de cuenta, compra, licencia, reembolso y auditoría siguen una conservación distinta, por motivos contables, legales y de seguridad. No forman parte de la cifra de 12 meses.",
-          d: "Si vuelve, AICC puede reconocer su tienda si todavía conserva su conexión con AICC; una reinstalación que haya perdido la conexión comienza como una tienda nueva. Cuando se reconoce una tienda que regresa, su historial vuelve a estar disponible y AICC actualiza su copia del catálogo. Si usted decidió importar su historial de pedidos, también se pone al día con los pedidos del intervalo transcurrido; si no lo hizo, no importa nada sin preguntar.",
         },
         requests: {
           h: "Solicitudes de eliminación y exportación",
@@ -924,25 +908,6 @@ export const es: DeepPartial<Dictionary> = {
           h: "Su cuenta",
           a: "Necesita una cuenta de AICC para comprar un plan. Guarde con seguridad sus datos de acceso; usted es responsable de lo que ocurra en su cuenta.",
         },
-        plans: {
-          h: "Planes, tiendas y duración",
-          a: "Un plan dura 365 días desde la compra. Cada plan le permite conectar un número de tiendas:",
-          b: [
-            "Plan Solo: 1 tienda, {priceSolo} al año.",
-            "Plan Growth: hasta 3 tiendas, {priceGrowth} al año.",
-            "Plan Scale: hasta 10 tiendas, {priceScale} al año.",
-          ],
-          c: "Todos los planes tienen todas las funciones. La tienda de pruebas y la de producción cuentan como tiendas distintas. Puede desconectar una tienda para liberar su cupo y conectar otra. No se puede ampliar un plan existente: un plan mayor es una compra aparte, con sus propios 365 días de duración y sus propios cupos de tienda; no se descuenta del precio ni sustituye su plan actual.",
-        },
-        fees: {
-          h: "Precios y renovación",
-          a: "Los precios están en dólares estadounidenses, por plan, por año. Los pagos los procesa un procesador de pagos externo. Procesador de pagos: {paymentProcessor}",
-          b: "La renovación es manual. No se cobra nada automáticamente y no se guarda ninguna autorización de cobro. Una renovación que usted compre suma 365 días a la más tardía de estas dos fechas: hoy o su fecha de fin actual.",
-        },
-        refunds: {
-          h: "Reembolsos",
-          a: "La garantía de devolución del dinero de 14 días en una compra inicial se describe en la [política de reembolso](route:refund-policy), junto con sus excepciones.",
-        },
         yourStore: {
           h: "Su tienda y sus compradores",
           a: "Usted es responsable de contar con la autorización necesaria para conectar su tienda y de informar a sus compradores sobre los datos que recoge su tienda, incluido cualquier aviso de cookies y configuración de consentimiento que exija la ley.",
@@ -978,63 +943,6 @@ export const es: DeepPartial<Dictionary> = {
         contact: {
           h: "Contacto",
           a: "¿Preguntas sobre estos términos? Dirección de soporte: {supportEmail}",
-        },
-      },
-    },
-    refund: {
-      title: "Política de reembolso",
-      intro: "Una garantía de devolución del dinero de 14 días en la compra inicial de un plan. Así funciona exactamente.",
-      s: {
-        guarantee: {
-          h: "La garantía",
-          a: "Si AICC no es lo que necesita, puede pedir que le devolvamos el dinero dentro de los 14 días siguientes a la compra inicial de un plan.",
-          b: "La garantía es una promesa nuestra. No sustituye ningún derecho que tenga por ley.",
-        },
-        start: {
-          h: "Cuándo empiezan los 14 días",
-          a: "Los 14 días empiezan cuando se recibe el pago y se emite su plan, no cuando se creó el pedido por primera vez.",
-        },
-        renewals: {
-          h: "Renovaciones",
-          a: "La garantía cubre la compra inicial. Las renovaciones manuales posteriores no están cubiertas automáticamente.",
-        },
-        duplicate: {
-          h: "Una compra realizada dos veces por error",
-          a: "Una compra realizada dos veces por error puede reembolsarse previa solicitud. Por ejemplo, dos planes adquiridos para la misma tienda en la misma ventana de transacción: una vez identificado el duplicado, da derecho a un reembolso incluso pasados los 14 días. Esto es independiente de la garantía de 14 días y no es una excepción a ella.",
-        },
-        how: {
-          h: "Cómo solicitarlo",
-          a: "Escriba a soporte desde el correo de su cuenta dentro de los 14 días e indique el pedido. Dirección de soporte: {supportEmail}",
-          b: "Procuramos responder en un día hábil y resolver con prontitud las solicitudes sencillas después. Es un objetivo de servicio, no un plazo contractual. Un reembolso aprobado se hace al método de pago original cuando el procesador de pagos lo permite.",
-        },
-        exceptions: {
-          h: "Excepciones",
-          a: [
-            "Abuso: ciclos repetidos de compra y reembolso que parecen buscar un uso sin pagar.",
-            "Contracargos: iniciar un contracargo con la tarjeta en lugar de contactar con nosotros puede suspender el plan mientras se resuelve.",
-            "Límites del procesador de pagos y de los impuestos sobre el importe o el método de un reembolso.",
-          ],
-        },
-        after: {
-          h: "Después de un reembolso completo",
-          a: "El plan se revoca y AICC deja de funcionar en sus tiendas conectadas. Su tienda WooCommerce sigue vendiendo: productos, pedidos, clientes y proceso de pago no se ven afectados.",
-          b: "Un plan revocado nunca se reactiva. Si vuelve, compra un plan nuevo.",
-        },
-        data: {
-          h: "Sus datos después de un reembolso",
-          a: "Los datos que AICC conserva sobre sus tiendas siguen la conservación descrita en la [política de privacidad](route:privacy).",
-          b: "**Nuestro objetivo de conservación (hasta 12 meses).** Los datos operativos pueden conservarse hasta 12 meses después de que termine el acceso.",
-          c: "**Lo que ocurre hoy (no se elimina nada automáticamente).** Todavía no existe la eliminación automática, así que los datos pueden conservarse más de 12 meses hasta que se eliminen a petición.",
-          d: "Los registros de cuenta y de compra siguen su propia conservación.",
-        },
-        nothingElse: {
-          h: "Planes y renovación",
-          a: "No se puede ampliar un plan existente: un plan mayor es una compra aparte, con su propio plazo de 365 días y sus propios cupos de tienda; no se descuenta del precio ni sustituye su plan actual.",
-          b: "AICC nunca renueva un plan automáticamente y no conserva ninguna autorización para volver a cobrarle, así que no hay nada que cancelar.",
-        },
-        rights: {
-          h: "Sus derechos",
-          a: "Nada en esta política limita los derechos que tenga según la ley del lugar donde vive. Procesador de pagos: {paymentProcessor}",
         },
       },
     },

@@ -50,9 +50,9 @@ export const en = {
         description: "The terms for using AICC plans and connecting stores.",
       },
       refund: {
-        title: "Refund policy: 14-day money-back guarantee",
+        title: "Refund policy: first payment, within 14 calendar days",
         description:
-          "A 14-day money-back guarantee on your initial purchase of a plan, when it starts, and what happens after a refund.",
+          "How a refund of the first paid payment of a merchant account works, when the 14 calendar days start, what is not covered and what happens after a refund.",
       },
       accessibility: {
         title: "Accessibility statement",
@@ -1029,7 +1029,7 @@ export const en = {
         account: {
           h: "Your account and purchases",
           a: "When you buy or manage a plan we process the details needed for that: your name, billing details, email address and the order history for your plans. We use them to sell and administer plans, to connect your stores and to give support.",
-          b: "Payments are handled by a third-party payment processor, and AICC does not receive your shoppers' payment details. Payment processor: {paymentProcessor}",
+          b: "Payments will be handled by third-party payment service providers, SUMIT and Upay. They are selected but not active, and no payment is taken today. Card details are entered with the provider; AICC's own systems are not designed to receive or store full card numbers, and AICC does not receive your shoppers' payment details. When paid plans are on sale we will hold the provider's transaction and subscription reference, the card brand, last four digits and expiry shown in My Account, the amount, currency, date and status of each payment, refund and dispute records, invoice references and the billing and tax details you give us, to take and refund payments, issue invoices and meet accounting and tax duties. The free trial asks for no payment method.",
         },
         storeData: {
           h: "Data from stores you connect",
@@ -1074,7 +1074,7 @@ export const en = {
           h: "How long data may be kept",
           a: "Operational data (catalog-derived state, imported order history, configuration, your rules and recommendation learning) is covered by two statements. **Our retention target (up to 12 months).** It may be kept for up to 12 months after AICC access ends, so a returning merchant can continue instead of starting from zero.",
           b: "**What happens today (nothing is deleted automatically).** No automatic deletion exists yet, so operational data may be kept longer than 12 months until it is deleted on request.",
-          c: "Account, purchase, license, refund and audit records follow separate retention, for accounting, legal and security reasons. They are not part of the 12-month figure.",
+          c: "Account, purchase, license, refund and audit records follow separate retention, for accounting, legal and security reasons. They are not part of the 12-month figure. Invoices, payment references and refund records are kept as long as accounting, tax and legal duties require, separately from product data retention.",
           d: "If you come back, AICC can recognize your store if it still has its AICC connection; a reinstall that lost the connection starts as a new store. When a returning store is recognized, its history is available again and AICC brings its copy of the catalog up to date. If you chose to import your order history, it also catches up on the orders from the gap; if you did not, it imports nothing without asking.",
         },
         requests: {
@@ -1121,22 +1121,25 @@ export const en = {
         },
         plans: {
           h: "Plans, stores and term",
-          a: "A plan lasts 365 days from purchase. Each plan lets you connect a number of stores:",
+          a: "A paid plan is a monthly subscription. Each plan lets you connect a number of stores:",
           b: [
-            "Solo: 1 store, {priceSolo} per year.",
-            "Growth: up to 3 stores, {priceGrowth} per year.",
-            "Scale: up to 10 stores, {priceScale} per year.",
+            "Solo: 1 store, {priceSolo} per month.",
+            "Growth: 2 stores, {priceGrowth} per month.",
+            "Scale: 10 stores, {priceScale} per month.",
           ],
-          c: "Every plan has every feature. Staging and production count as separate stores. You can disconnect a store to free its slot and connect another. There is no in-place upgrade: a larger plan is a separate purchase with its own 365-day term and store slots; it does not credit or replace your current plan.",
+          c: "Every plan has every feature. Prices are in US dollars per month, shown on the pricing page and in the checkout summary before you confirm. The subscription renews every month until you cancel. There is no annual commitment. Staging and production count as separate stores. You can disconnect a store to free its slot and connect another. Paid plans are not on sale yet; these terms apply to a paid plan from the day we sell it to you.",
+          d: "You can move to a plan with more stores at any time; the price difference for the rest of the period and the effective date are shown before you confirm, using the price you have been paying. You can move to fewer stores; if more stores are connected than the new plan allows, we ask you to choose which to keep and never disconnect a store without telling you first. We may change plan prices. We give at least 30 days' notice by e-mail before a new price applies to your next renewal, and you may cancel before then. A change never applies to a period you have already paid for.",
+          e: "No plan, price, billing cycle or entitlement of an existing merchant changes without that merchant's explicit action or the notice above, and there is no silent conversion to a monthly plan. A free trial and any Early Access keep the terms and end date they were granted under; they are not converted, re-priced or charged. A merchant who bought a legacy annual Studio or Agency license keeps the terms of that purchase until its term ends; it is not converted and no annual renewal is offered. Existing merchants are asked to accept these terms at their next paid action only.",
         },
         fees: {
-          h: "Fees and renewal",
-          a: "Prices are in US dollars, per plan, per year. Payments are processed by a third-party payment processor. Payment processor: {paymentProcessor}",
-          b: "Renewal is manual. Nothing is charged automatically, and no authorization to charge you again is stored. A renewal you buy adds 365 days to the later of today and your current end date.",
+          h: "Fees, billing and canceling",
+          a: "Prices are in US dollars per month. Payments will be processed by SUMIT and Upay, which we have selected as payment service providers; neither is active yet and no payment is taken today. Card details are entered with the payment provider, and AICC does not store payment card numbers. Applicable VAT or sales tax is calculated at payment where it applies and shown before you confirm, and AICC issues a tax invoice or receipt as the law requires.",
+          b: "A subscription starts only if you choose a plan and confirm by ticking an unticked renewal box that states the amount, the first charge date and the monthly schedule. By confirming, you authorize AICC and its payment provider to charge your payment method each month at the price of your plan then in force until you cancel. A free trial never turns into a paid plan by itself and a trial account is never charged. Each month is paid in advance, on the same day of the month or the last day of a shorter month, and we send a reminder before each renewal. All dates are UTC.",
+          c: "You can cancel future renewals at any time in My Account. Canceling stops the next charge and you keep access until the end of the period you have paid for. Canceling does not by itself entitle you to a refund of the current period, except as the refund policy states. Nothing in these terms limits a right to cancel or to a refund that the law gives you and that cannot be excluded. If a renewal payment fails we tell you and retry. For a grace period of 7 days your plan keeps working. If payment is not made by then, access ends and your stores are disconnected from the plan; your WooCommerce store is not affected and your data is kept as the privacy policy states. A payment confirmed late restores access without a new purchase. Please contact us before starting a chargeback; a chargeback can pause the account while it is resolved.",
         },
         refunds: {
           h: "Refunds",
-          a: "The 14-day money-back guarantee on an initial purchase is described in the [refund policy](route:refund-policy), together with its exceptions.",
+          a: "The first paid payment of a merchant account can be refunded in full if you ask within 14 calendar days of that payment. Renewals, plan changes and re-subscription are not covered, and the free trial does not start the 14 calendar days. The [refund policy](route:refund-policy) sets out how it works and its exceptions. Statutory rights prevail.",
         },
         yourStore: {
           h: "Your store and your shoppers",
@@ -1179,42 +1182,42 @@ export const en = {
 
     refund: {
       title: "Refund policy",
-      intro: "A 14-day money-back guarantee on the initial purchase of a plan. Here is exactly how it works.",
+      intro: "A full refund of your first paid payment if you ask within 14 calendar days. Here is exactly how it works.",
       s: {
         guarantee: {
-          h: "The guarantee",
-          a: "If AICC isn't right for you, you can ask for your money back within 14 days of the initial purchase of a plan.",
-          b: "The guarantee is a promise from us. It does not replace any right you have by law.",
+          h: "The first-payment refund",
+          a: "If AICC isn't right for you, you can ask for a full refund of the first paid payment of your merchant account within 14 calendar days of that payment. There is one such refund per merchant account: not per store, not per plan change and not per re-subscription after canceling. It covers the amount actually charged for that first monthly period, including any tax charged on it.",
+          b: "This is a promise from us. It is additional to, and never reduces, any right you have by law. If a statutory right gives you more, the statutory right applies.",
         },
         start: {
-          h: "When the 14 days start",
-          a: "The 14 days start when payment is received and your plan is issued, not when the order was first created.",
+          h: "When the 14 calendar days start",
+          a: "The 14 calendar days start when the first paid payment is received and your plan is issued, counted in UTC. The free trial does not count toward them and does not start them. A request sent on day 14 (UTC) is on time even if we process it later.",
         },
         renewals: {
-          h: "Renewals",
-          a: "The guarantee covers the initial purchase. Later manual renewals aren't automatically covered.",
+          h: "What is not covered",
+          a: "Renewals (the second month onward), upgrade or plan-change payments, re-subscription after a lapse, later paid periods and amounts already refunded are not covered. Duplicate or erroneous charges and your statutory rights are covered as described on this page.",
         },
         duplicate: {
-          h: "A purchase made twice by mistake",
-          a: "A purchase made twice by mistake can be refunded on request. For example, two plans bought for the same store in the same transaction window: once the duplicate is identified, it is eligible for a refund even after the 14 days. This is separate from the 14-day guarantee, and it is not an exception to it.",
+          h: "A duplicate or erroneous charge",
+          a: "A duplicate or erroneous charge (more than the confirmed price, or two charges for one period) is refunded in full, outside any window. For example, two plans bought for the same store in the same transaction window: once the duplicate is identified, it is eligible for a refund even after the 14 calendar days. This is separate from the first-payment refund, and it is not an exception to it.",
         },
         how: {
           h: "How to ask",
-          a: "Email support from your account email within the 14 days and name the order. Support address: {supportEmail}",
-          b: "We aim to reply within one business day and to resolve straightforward requests promptly after that. This is a service target, not a contractual deadline. An approved refund goes to the original payment method where the payment processor allows it.",
+          a: "Email support from your account email within the 14 calendar days and name the account and the payment. Support address: {supportEmail}",
+          b: "We aim to reply within one business day and to resolve straightforward requests promptly after that. This is a service target, not a contractual deadline. An approved refund is a full refund to the original payment method. Refunds are made by a person through the payment provider, not automatically, and how long the money takes depends on your bank or card issuer.",
         },
         exceptions: {
           h: "Exceptions",
           a: [
-            "Abuse: repeated purchase-and-refund cycles that look aimed at free use.",
-            "Chargebacks: starting a card chargeback instead of asking us can suspend the plan while it is resolved.",
-            "Payment-processor and tax limits on the amount or method of a refund.",
+            "Abuse: repeated first-subscription refunds across accounts, or use of the paid plan followed by a refund.",
+            "Chargebacks: please contact us before starting a card chargeback. A chargeback instead of asking us can pause the account while it is resolved.",
+            "Payment-provider and tax limits on the amount or method of a refund.",
           ],
         },
         after: {
           h: "After a full refund",
-          a: "The plan is revoked and AICC stops working on your connected stores. Your WooCommerce store keeps selling: products, orders, customers and checkout are unaffected.",
-          b: "A revoked plan is never revived. If you come back, you buy a new plan.",
+          a: "The paid period ends and access to the paid plan ends on refund. If your free trial is still running, it is untouched and your account returns to its free state. No further renewal is charged. Your WooCommerce store keeps selling: products, orders, customers and checkout are unaffected.",
+          b: "A refunded plan is never revived. If you come back, you buy a new plan.",
         },
         data: {
           h: "Your data after a refund",
@@ -1225,12 +1228,12 @@ export const en = {
         },
         nothingElse: {
           h: "Plans and renewal",
-          a: "There is no in-place upgrade: a larger plan is a separate purchase with its own 365-day term and store slots; it does not credit or replace your current plan.",
-          b: "AICC never renews a plan automatically and keeps no authorization to charge you again, so there is nothing to cancel.",
+          a: "A paid plan is a monthly subscription that renews each month until you cancel it. You can cancel future renewals at any time in My Account and keep access until the end of the period you have paid for.",
+          b: "Nothing is charged to a free trial or Early Access account, and nothing is charged automatically unless you have authorized a paid subscription as described in the [terms](route:terms). Plan changes are described there and are not covered by the first-payment refund.",
         },
         rights: {
           h: "Your rights",
-          a: "Nothing in this policy limits rights you have under the law where you live. Payment processor: {paymentProcessor}",
+          a: "Nothing in this policy limits rights you have under the law where you live. Paid plans are not on sale yet: SUMIT and Upay are selected as payment providers and neither is active.",
         },
       },
     },

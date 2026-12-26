@@ -1,5 +1,7 @@
 # Legal flags for the monthly model
 
+> **UPDATE 2026-12-26 (Release A legal, owner approval of `docs/launch/LEGAL-REVIEW-PACKAGE-release-a.md` as written, D1 = Option A):** the English `legal.terms` (plans, fees, refunds), `legal.refund.*`, `legal.privacy` (account, retention) and `meta.pages.refund.*` were rewritten to the approved monthly text; the he/es/ru versions of exactly those units were removed so they fall back to the English text (marked `lang="en"`, no unreviewed translation is published). `LEGAL-PENDING` for `legal.*` / `meta.pages.refund.*` and the per-year routing in `pricing:check` are gone (0, and a regression now FAILS the gate). Only the legacy launch-offer pack `ea.*` still reports (12 English findings, not shown on a rolling-trial build). The table below is kept as the record of what was replaced.
+
 Counsel-approved text was NOT edited (`src/data/legal.ts` text, `legal.*` and `meta.pages.refund.*` in every locale). The statements below contradict the approved monthly model and need counsel-approved replacements BEFORE this site is deployed. The only `legal.ts` change is the `LEGAL_REVIEW_KEYS` pointer list (new keys: `home.final.billing`, `home.pricing.confidence.trial`, `common.plan.trial`, `common.plan.renews`, `common.plan.billing`, `pricing.plansSection.note`).
 
 ## Release blocker (rendered today on /terms and /refund-policy)

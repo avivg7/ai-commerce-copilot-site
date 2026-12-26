@@ -1,6 +1,6 @@
 # Copilt (AICC) monthly billing: legal review package for Release A
 
-**STATUS: PROPOSED. FOR EXTERNAL LEGAL REVIEW. NOT APPROVED. NOT PUBLISHED.**
+**STATUS: APPROVED BY THE OWNER AS WRITTEN (2026-12-26), D1 = OPTION A. APPLIED TO THE LOCAL SOURCES; NOT PUBLISHED, NOT DEPLOYED.** (Original status: proposed, for external legal review.)
 Business proposals written in contract language so counsel can mark them up. Nothing here is legal advice or approved text. The counsel-approved V4 texts (`scripts/legal-source/`, `scripts/legal-source-published/`, Site `legal.*` dictionaries) are untouched and remain the only text in force. Do not publish, translate for publication, or rely on any clause below until counsel approves it and the owner authorizes publication in writing.
 
 Prepared 2026-12-26 from branch `feat/monthly-rc` (head c1ef3d3). Full clause drafts this package condenses: `docs/launch/proposed-terms-and-refund-amendment-monthly.md` (C1-C19, clauses 2.x/3.x), `docs/launch/legal-amendments-monthly-billing.md`, `docs/payments-refund-policy-matrix.md`, `docs/launch/monthly-release-scopes.md`.

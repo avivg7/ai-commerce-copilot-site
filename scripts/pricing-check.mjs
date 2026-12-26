@@ -76,7 +76,6 @@ if (BOOTSTRAP && fs.existsSync(BOOTSTRAP)) {
 // No literal price in any dictionary may differ from a plan price (copy uses {priceSolo} etc.).
 const dicts = await loadDictionaries();
 const prices = new Set(PLANS.map((p) => p.price));
-const legalPending = [];
 const walk = (o, path, cb) => {
   if (typeof o === "string") cb(o, path);
   else if (Array.isArray(o)) o.forEach((v, i) => walk(v, `${path}[${i}]`, cb));
@@ -84,8 +83,7 @@ const walk = (o, path, cb) => {
 };
 for (const [l, d] of Object.entries(dicts)) {
   walk(d, "", (s, p) => {
-    // the counsel-approved legal pages still say "per year / 365 days" until the amendments are approved: reported, listed in docs/monthly-legal-flags.md
-    if (/^legal\./.test(p) && /\b(per year|365)\b/.test(s)) { legalPending.push(`[${l}] ${p}`); return; }
+    // Release A (2026-12-26): the approved monthly legal text is in place, so legal.* is checked like every other string (no per-year / 365-day routing is left).
     for (const m of s.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)/g)) {
       if (!prices.has(Number(m[1].replace(/,/g, "")))) errors.push(`[${l}] ${p}: literal price "$${m[1]}" is not a plan price`);
       else errors.push(`[${l}] ${p}: hard-coded plan price "$${m[1]}"; use {price<Plan>} so plans.ts stays the only source`);
@@ -93,7 +91,6 @@ for (const [l, d] of Object.entries(dicts)) {
   });
 }
 
-if (legalPending.length) console.log(`LEGAL-PENDING: ${legalPending.length} legal.* string(s) still state the retired annual model (per year / 365 days): ${[...new Set(legalPending.map((x) => x.replace(/^\[\w+\] /, "")))].join(", ")}`);
 if (errors.length) {
   console.error("\nFAIL pricing:check");
   errors.forEach((e) => console.error("  " + e));
