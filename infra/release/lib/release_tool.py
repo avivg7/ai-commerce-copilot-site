@@ -428,7 +428,9 @@ def cmd_site_check(a):
             data = open(p, "rb").read()
             if noindex_re.search(data):
                 with_noindex += 1
-                if rel not in ERROR_PAGES:
+                # Release A: the thin /get-started/ forwarder (one page per language) is noindex on purpose and
+                # carries the marker data-aicc-redirect="signup"; only a page with that exact marker is exempt.
+                if rel not in ERROR_PAGES and b'data-aicc-redirect="signup"' not in data:
                     bad_noindex.append(rel)
             if NOINDEX_META.encode() in data:
                 stage_marked += 1
